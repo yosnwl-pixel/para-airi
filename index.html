@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calendario de Adviento · Para Airi</title>
+
+  <!-- Google Fonts: Playfair Display (títulos elegantes), Plus Jakarta Sans (interfaz) y Caveat (Polaroid) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS · ESTILO "NAVIDAD DE GALA"
+       ========================================================================= */
+    :root {
+      --crimson: #9B111E;
+      --crimson-bright: #B91C1C;
+      --crimson-glow: #D92638;
+      --burgundy: #5C0A14;
+      --burgundy-deep: #24050A;
+      --obsidian: #141414;
+      --obsidian-deep: #0B090A;
+      --cream: #FDFBF7;
+      --cream-warm: #F4EDE2;
+      --gold: #D4AF37;
+      --gold-mid: #C59B27;
+      --gold-light: #F0D98C;
+      --gold-dark: #8F6C18;
+      --ink-dark: #1A1215;
+      --ink-muted: #5E4E54;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      background-color: var(--obsidian-deep);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(155, 17, 30, 0.34) 0%, rgba(92, 10, 20, 0.28) 38%, rgba(11, 9, 10, 0.98) 80%),
+        linear-gradient(180deg, #1E060B 0%, #141414 55%, #0B090A 100%);
+      background-attachment: fixed;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Clases clave para el atajo secreto de 5 toques sin selección ni zoom táctil */
+    .secret-trigger {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      cursor: default;
+    }
+
+    /* =========================================================================
+       2. LIENZOS AMBIENTALES (DESTELLOS DORADOS Y CONFETI)
+       ========================================================================= */
+    #sparkle-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #sparkle-canvas {
+      z-index: 1;
+    }
+
+    #confetti-canvas {
+      z-index: 95;
+    }
+
+    /* =========================================================================
+       3. PANTALLA 1: PORTADA ("PARA AIRI")
+       ========================================================================= */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(155, 17, 30, 0.38) 0%, rgba(45, 7, 13, 0.78) 46%, rgba(11, 9, 10, 0.97) 85%);
+      overflow-y: auto;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-screen.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 382px;
+      margin: auto;
+      padding: 22px 20px 18px;
+      border-radius: 26px;
+      text-align: center;
+      color: var(--ink-dark);
+      background: linear-gradient(168deg, #FFFFFF 0%, var(--cream) 58%, var(--cream-warm) 100%);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(212, 175, 55, 0.55),
+        inset 0 0 0 7px rgba(253, 251, 247, 0.95),
+        inset 0 0 0 8px rgba(197, 155, 39, 0.25);
+    }
+
+    /* Esquinas doradas en escuadra */
+    .corner-accent {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(197, 155, 39, 0.78);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 3px; }
+    .corner-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 3px; }
+    .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 3px; }
+    .corner-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 3px; }
+
+    /* Emblema pequeño de regalo negro y rojo */
+    .cover-badge {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #242124 0%, var(--obsidian) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--crimson-bright);
+      border: 2px solid var(--cream);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.45);
+    }
+
+    .cover-eyebrow {
+      margin: 0 0 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .cover-title {
+      margin: 0 0 5px;
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 10vw, 44px);
+      line-height: 1.05;
+      color: var(--obsidian);
+      display: inline-block;
+      padding: 2px 10px;
+    }
+
+    .cover-title-para {
+      font-weight: 700;
+    }
+
+    .cover-title-airi {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .cover-subtitle {
+      margin: 0 0 15px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    /* Marco compacto de foto de portada */
+    .cover-photo-frame {
+      margin: 0 auto 16px;
+      padding: 5px;
+      border-radius: 17px;
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      box-shadow:
+        0 12px 24px rgba(26, 18, 21, 0.14),
+        inset 0 1px 3px rgba(26, 18, 21, 0.08);
+    }
+
+    .cover-photo-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 196px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #3A0710 0%, #141414 100%);
+    }
+
+    .cover-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cover-photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, transparent 65%),
+        linear-gradient(155deg, var(--burgundy) 0%, #1B090C 60%, var(--obsidian) 100%);
+    }
+
+    .fallback-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      color: var(--gold-light);
+    }
+
+    .fallback-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+
+    .fallback-sub {
+      font-size: 10.5px;
+      color: rgba(253, 251, 247, 0.72);
+      margin-top: 3px;
+    }
+
+    /* Botón dorado champán ÁBRELO */
+    .btn-gold {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 48%, var(--gold-mid) 100%);
+      color: #190B0E;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      box-shadow:
+        0 10px 24px rgba(197, 155, 39, 0.36),
+        0 3px 0 #8F6C18,
+        inset 0 1px 1px rgba(255, 252, 232, 0.9);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 12px rgba(197, 155, 39, 0.3), 0 1px 0 #8F6C18;
+    }
+
+    .cover-footer {
+      margin: 12px 0 0;
+      font-size: 11px;
+      color: #7D6A70;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       4. PANTALLA 2: TABLERO DEL CALENDARIO (24 CAJITAS)
+       ========================================================================= */
+    .board-app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+      min-height: 100vh;
+    }
+
+    .board-header {
+      margin-bottom: 18px;
+    }
+
+    .board-header-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back-cover {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-back-cover:hover {
+      background: rgba(253, 251, 247, 0.14);
+      border-color: rgba(212, 175, 55, 0.58);
+    }
+
+    .board-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(27px, 7.5vw, 33px);
+      line-height: 1.06;
+      text-align: center;
+      color: var(--cream);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .board-title-airi {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .board-title-heart {
+      color: var(--crimson-glow);
+      font-size: 0.72em;
+      margin-left: 3px;
+    }
+
+    .board-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .board-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .counter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--crimson-glow);
+      box-shadow: 0 0 8px rgba(217, 38, 56, 0.85);
+    }
+
+    .board-date-status {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(240, 217, 140, 0.82);
+      letter-spacing: 0.03em;
+    }
+
+    /* Cuadrícula móvil de 3 columnas (0 huecos: Día 1 ocupa 2 cols + 22 cajas = 24 celdas + Día 24 fila completa) */
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 102px;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 420px) {
+      .advent-grid {
+        grid-auto-rows: 112px;
+        gap: 11px;
+      }
+    }
+
+    /* =========================================================================
+       5. CAJAS DE REGALO CON LAZOS DE SATÍN Y MOÑO CENTRADO
+       ========================================================================= */
+    .gift-box {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.46),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0) 48%, rgba(0, 0, 0, 0.22) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .gift-box:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.56),
+        0 0 0 1px rgba(212, 175, 55, 0.48);
+    }
+
+    .gift-box:active {
+      transform: scale(0.96);
+    }
+
+    .gift-box.span-2 {
+      grid-column: span 2;
+    }
+
+    /* Temas de envoltorio */
+    .theme-crimson {
+      background: linear-gradient(145deg, #B91C1C 0%, #860D19 100%);
+      --ribbon-v: linear-gradient(90deg, #B88F24 0%, #F1DC92 50%, #A9801D 100%);
+      --ribbon-h: linear-gradient(180deg, #B88F24 0%, #F1DC92 50%, #A9801D 100%);
+      --bow-main: #E7CA6F;
+      --bow-shade: #9E771A;
+      --num-color: #FDFBF7;
+    }
+
+    .theme-obsidian-red {
+      background: linear-gradient(145deg, #252225 0%, #141414 100%);
+      border-color: rgba(212, 175, 55, 0.3);
+      --ribbon-v: linear-gradient(90deg, #8F0E1B 0%, #CF2230 50%, #7F0B16 100%);
+      --ribbon-h: linear-gradient(180deg, #8F0E1B 0%, #CF2230 50%, #7F0B16 100%);
+      --bow-main: #C31B29;
+      --bow-shade: #750A14;
+      --num-color: #FDFBF7;
+    }
+
+    .theme-obsidian-gold {
+      background: linear-gradient(145deg, #221E21 0%, #111011 100%);
+      border-color: rgba(212, 175, 55, 0.35);
+      --ribbon-v: linear-gradient(90deg, #B08722 0%, #EED88E 50%, #A1781A 100%);
+      --ribbon-h: linear-gradient(180deg, #B08722 0%, #EED88E 50%, #A1781A 100%);
+      --bow-main: #E5C86B;
+      --bow-shade: #987119;
+      --num-color: #F0D98C;
+    }
+
+    .theme-burgundy {
+      background: linear-gradient(145deg, #6B0E1A 0%, #440710 100%);
+      border-color: rgba(212, 175, 55, 0.24);
+      --ribbon-v: linear-gradient(90deg, #BA9126 0%, #F0DA91 50%, #A67E1D 100%);
+      --ribbon-h: linear-gradient(180deg, #BA9126 0%, #F0DA91 50%, #A67E1D 100%);
+      --bow-main: #E6C96E;
+      --bow-shade: #9C751B;
+      --num-color: #FDFBF7;
+    }
+
+    .theme-cream {
+      background: linear-gradient(145deg, #FDFBF7 0%, #EAE0D0 100%);
+      border-color: rgba(255, 255, 255, 0.78);
+      --ribbon-v: linear-gradient(90deg, #8B0E1A 0%, #C41A28 50%, #7E0B16 100%);
+      --ribbon-h: linear-gradient(180deg, #8B0E1A 0%, #C41A28 50%, #7E0B16 100%);
+      --bow-main: #B01522;
+      --bow-shade: #730913;
+      --num-color: #460810;
+    }
+
+    /* Caja 24: Gran caja dorada en las 3 columnas */
+    .theme-finale {
+      grid-column: 1 / -1;
+      min-height: 118px;
+      padding: 16px 20px;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #F3DE96 0%, #D4AF37 46%, #B48920 100%);
+      border: 1.5px solid rgba(255, 249, 224, 0.85);
+      box-shadow:
+        0 14px 30px rgba(197, 155, 39, 0.36),
+        inset 0 1px 2px rgba(255, 253, 240, 0.9);
+      --ribbon-v: linear-gradient(90deg, #7E0B16 0%, #BA1826 50%, #700812 100%);
+      --ribbon-h: linear-gradient(180deg, #7E0B16 0%, #BA1826 50%, #700812 100%);
+      --bow-main: #A81320;
+      --bow-shade: #6B0811;
+      --num-color: #24070B;
+    }
+
+    .theme-finale::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 253, 236, 0.46) 50%, transparent 100%);
+      transform: rotate(15deg);
+      animation: goldSweep 5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes goldSweep {
+      0%, 55% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Lazos y moño */
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 11px;
+      transform: translateX(-50%);
+      background: var(--ribbon-v);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 11px;
+      transform: translateY(-50%);
+      background: var(--ribbon-h);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .theme-finale .ribbon-v { left: 72%; width: 14px; }
+    .theme-finale .ribbon-h { height: 14px; }
+
+    .ribbon-bow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .theme-finale .ribbon-bow {
+      left: 72%;
+      width: 48px;
+      height: 48px;
+    }
+
+    .day-num {
+      position: relative;
+      z-index: 4;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 23px;
+      line-height: 1;
+      color: var(--num-color);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+    }
+
+    .theme-cream .day-num,
+    .theme-finale .day-num {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .day-tag-start {
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      z-index: 4;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(20, 20, 20, 0.35);
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 217, 140, 0.35);
+    }
+
+    .finale-left {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .finale-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: rgba(36, 7, 11, 0.14);
+      border: 1.5px solid rgba(36, 7, 11, 0.26);
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 800;
+      color: #24070B;
+      line-height: 1;
+    }
+
+    .finale-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .finale-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #5C0A14;
+    }
+
+    .finale-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #24070B;
+    }
+
+    /* Insignias de estado */
+    .box-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .box-badge-locked {
+      width: 22px;
+      height: 22px;
+      background: rgba(14, 10, 12, 0.52);
+      border: 1px solid rgba(240, 217, 140, 0.32);
+      color: var(--gold-light);
+      backdrop-filter: blur(2px);
+    }
+
+    .box-badge-opened {
+      width: 24px;
+      height: 24px;
+      background: rgba(20, 14, 16, 0.84);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Estados de la caja */
+    .gift-box.is-locked {
+      filter: saturate(0.76) brightness(0.8);
+    }
+
+    .gift-box.is-today {
+      animation: todayGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes todayGlow {
+      0%, 100% {
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 0 0 1.5px rgba(240, 217, 140, 0.65), 0 0 14px rgba(212, 175, 55, 0.28);
+      }
+      50% {
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.56), 0 0 0 2.5px rgba(240, 217, 140, 0.98), 0 0 26px rgba(212, 175, 55, 0.52);
+      }
+    }
+
+    .gift-box.is-opened {
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1.5px rgba(212, 175, 55, 0.52);
+    }
+
+    @keyframes shakeNoCheat {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      18% { transform: translateX(-5px) rotate(-1.8deg); }
+      36% { transform: translateX(5px) rotate(1.8deg); }
+      54% { transform: translateX(-4px) rotate(-1.2deg); }
+      72% { transform: translateX(4px) rotate(1.2deg); }
+      88% { transform: translateX(-2px) rotate(-0.4deg); }
+    }
+
+    .gift-box.is-shaking {
+      animation: shakeNoCheat 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+
+    .board-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 11px;
+      color: rgba(253, 251, 247, 0.44);
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       6. PÍLDORA FLOTANTE DE MODO PRUEBA (OCULTA POR DEFECTO)
+       ========================================================================= */
+    .preview-pill-bar {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      background: rgba(20, 14, 16, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .preview-pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .preview-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .btn-exit-preview {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-exit-preview:hover {
+      background: var(--crimson-bright);
+    }
+
+    .btn-exit-preview:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       7. MODAL DE SORPRESA DIARIA
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(9, 5, 7, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.is-closed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #1E1115 0%, #120B0D 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      transform: translateY(0) scale(1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .modal-overlay.is-closed .modal-dialog {
+      opacity: 0;
+      transform: translateY(24px) scale(0.95);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid rgba(253, 251, 247, 0.08);
+    }
+
+    .modal-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(155, 17, 30, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.08);
+      color: var(--cream);
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(253, 251, 247, 0.18);
+    }
+
+    .modal-body {
+      padding: 20px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-body::-webkit-scrollbar { width: 5px; }
+    .modal-body::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(253, 251, 247, 0.08);
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    .modal-footer-note {
+      font-size: 11px;
+      color: rgba(253, 251, 247, 0.62);
+      line-height: 1.3;
+    }
+
+    .btn-modal-done {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(253, 251, 247, 0.1);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-modal-done:hover {
+      background: rgba(253, 251, 247, 0.18);
+    }
+
+    /* Plantillas internas del modal */
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.18;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .modal-message-box {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(253, 251, 247, 0.05);
+      border: 1px solid rgba(253, 251, 247, 0.09);
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #F2E7DA;
+      text-align: center;
+    }
+
+    /* --- Polaroid (Día 1: photo-audio) --- */
+    .polaroid-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      margin: 8px auto 0;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 22px;
+      border-radius: 3px;
+      background: rgba(212, 175, 55, 0.56);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .polaroid-card {
+      background: #FFFDF9;
+      padding: 12px 12px 16px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+      transform: rotate(-1deg);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #231317;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--cream);
+      background: linear-gradient(155deg, var(--burgundy) 0%, #7E1020 52%, #B68436 100%);
+    }
+
+    .polaroid-caption-block {
+      margin-top: 11px;
+      text-align: center;
+    }
+
+    .polaroid-date {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .polaroid-caption {
+      margin: 0;
+      font-family: var(--font-hand);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #261419;
+    }
+
+    /* --- Reproductor HTML5 Real (oscuro, dorado y rojo carmesí) --- */
+    .audio-player-card {
+      border-radius: 18px;
+      padding: 14px 15px;
+      background: linear-gradient(155deg, #211418 0%, #140D10 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .audio-player-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .audio-play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      border: 1.5px solid rgba(240, 217, 140, 0.55);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(155, 17, 30, 0.45);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      touch-action: manipulation;
+    }
+
+    .audio-play-btn:hover { filter: brightness(1.08); }
+    .audio-play-btn:active { transform: scale(0.94); }
+
+    .audio-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .audio-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-timer {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(253, 251, 247, 0.75);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .audio-eq {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      height: 22px;
+      margin-bottom: 8px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--crimson-glow) 100%);
+      opacity: 0.34;
+      transition: opacity 0.2s ease;
+    }
+
+    .audio-player-card.is-playing .eq-bar {
+      opacity: 1;
+      animation: eqPulse 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.32); }
+      100% { transform: scaleY(1.14); }
+    }
+
+    .audio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--crimson-glow) 0%,
+        var(--gold) var(--seek-pct, 0%),
+        rgba(253, 251, 247, 0.16) var(--seek-pct, 0%),
+        rgba(253, 251, 247, 0.16) 100%
+      );
+      outline: none;
+      cursor: pointer;
+    }
+
+    .audio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .audio-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .audio-error-note {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+      font-size: 11px;
+      color: rgba(240, 217, 140, 0.85);
+      text-align: center;
+    }
+
+    /* --- Música con Vinilo (Día 2: music) --- */
+    .vinyl-card {
+      width: 100%;
+      max-width: 332px;
+      margin: 0 auto;
+      padding: 22px 18px;
+      border-radius: 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #2D0812 0%, #160A0D 65%, #10080A 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .vinyl-svg {
+      width: 162px;
+      height: 162px;
+      margin: 0 auto;
+      animation: spinVinyl 7s linear infinite;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+    }
+
+    .vinyl-svg.is-paused { animation-play-state: paused; }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-artist {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--gold-light);
+    }
+
+    .btn-vinyl-toggle {
+      margin-top: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(253, 251, 247, 0.78);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.08);
+    }
+
+    .btn-crimson-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(155, 17, 30, 0.42);
+    }
+
+    /* --- Vale Canjeable (Día 3: voucher) --- */
+    .ticket-card {
+      position: relative;
+      padding: 24px 22px;
+      border-radius: 16px;
+      text-align: center;
+      color: #241217;
+      background: linear-gradient(160deg, #FFFFFF 0%, #F4E9D6 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .ticket-notch {
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #170E11;
+      border: 2px solid var(--gold);
+      transform: translateY(-50%);
+    }
+    .ticket-notch-l { left: -14px; }
+    .ticket-notch-r { right: -14px; }
+
+    .ticket-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(155, 17, 30, 0.12);
+      color: var(--crimson);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ticket-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1F0D12;
+    }
+
+    .ticket-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #5C434A;
+      line-height: 1.5;
+    }
+
+    .ticket-fine {
+      padding-top: 11px;
+      border-top: 1px dashed rgba(155, 17, 30, 0.26);
+      font-size: 11px;
+      font-weight: 600;
+      color: #82646C;
+      margin: 0;
+    }
+
+    .voucher-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 2.5px solid #147A4B;
+      background: rgba(255, 253, 248, 0.94);
+      color: #147A4B;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-10deg);
+      animation: stampIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampIn {
+      0% { opacity: 0; transform: scale(2) rotate(-18deg); }
+      75% { opacity: 1; transform: scale(0.92) rotate(-9deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+    }
+
+    .btn-voucher-redeemed {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: #17412E;
+      border: 1px solid #2F7D5A;
+      color: #B4F4D5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* --- Carta (Día 4 y Días 6–23: letter) --- */
+    .letter-wrap {
+      position: relative;
+      padding-top: 12px;
+    }
+
+    .letter-pin {
+      position: relative;
+      z-index: 2;
+      width: 20px;
+      height: 20px;
+      margin: 0 auto -10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #FFF4CE 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      border: 1px solid rgba(255, 245, 212, 0.9);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.42);
+    }
+
+    .letter-sheet {
+      padding: 24px 20px 22px;
+      border-radius: 14px;
+      color: #2B181E;
+      background:
+        repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(197, 155, 39, 0.14) 28px),
+        linear-gradient(165deg, #FFFDF8 0%, #F5EAD7 100%);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    .letter-kicker {
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .letter-greeting {
+      margin: 0 0 10px;
+      font-family: var(--font-hand);
+      font-size: 31px;
+      font-weight: 700;
+      color: #1E0D12;
+    }
+
+    .letter-paragraphs p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 28px;
+      font-weight: 500;
+      color: #362228;
+    }
+
+    .letter-paragraphs p:last-child { margin-bottom: 0; }
+
+    .letter-sign {
+      margin: 16px 0 0;
+      text-align: right;
+      font-family: var(--font-hand);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    /* --- Video (Día 5: video) --- */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: linear-gradient(145deg, #251017 0%, #12090C 100%);
+    }
+
+    .video-box iframe,
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .video-play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--crimson-bright);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 0 24px rgba(185, 28, 28, 0.52);
+    }
+
+    /* --- Gran Final (Día 24: finale) --- */
+    .finale-modal-card {
+      padding: 24px 18px;
+      border-radius: 20px;
+      text-align: center;
+      color: #24070B;
+      background: linear-gradient(135deg, #F4DF9A 0%, var(--gold) 48%, #B2851E 100%);
+      border: 1.5px solid rgba(255, 249, 224, 0.88);
+      box-shadow: 0 18px 40px rgba(197, 155, 39, 0.38);
+    }
+
+    .finale-modal-kicker {
+      margin: 0 0 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .finale-modal-title {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #23060B;
+    }
+
+    .finale-modal-sub {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5A1B20;
+    }
+
+    .finale-modal-body {
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255, 253, 248, 0.88);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #2C151B;
+    }
+
+    .finale-modal-sign {
+      margin: 14px 0 0;
+      font-family: var(--font-hand);
+      font-size: 27px;
+      font-weight: 700;
+      color: #790C1C;
+    }
+
+    .btn-confetti-again {
+      align-self: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.46);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       8. TOAST FLOTANTE
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, 0);
+      z-index: 90;
+      width: calc(100% - 28px);
+      max-width: 390px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(24, 11, 15, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.4;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, -14px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Lienzos ambientales de destellos dorados y confeti -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       1. PANTALLA DE PORTADA (PORTADA LIMPIA CON FOTO Y ATAJO SECRETO)
+       ======================================================================= -->
+  <section id="cover-screen" class="cover-screen" aria-label="Portada del calendario">
+    <div class="cover-card">
+      <span class="corner-accent corner-tl" aria-hidden="true"></span>
+      <span class="corner-accent corner-tr" aria-hidden="true"></span>
+      <span class="corner-accent corner-bl" aria-hidden="true"></span>
+      <span class="corner-accent corner-br" aria-hidden="true"></span>
+
+      <!-- Pequeña insignia de regalo negro y rojo -->
+      <div class="cover-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="26" width="42" height="28" rx="4" fill="#B91C1C" />
+          <rect x="8" y="19" width="48" height="9" rx="3" fill="#9B111E" />
+          <rect x="28.5" y="19" width="7" height="35" fill="#F0D98C" />
+          <path d="M32 19C25.5 19 19.5 14.8 21.2 10.4C22.8 6.4 29 9.2 32 15.2C35 9.2 41.2 6.4 42.8 10.4C44.5 14.8 38.5 19 32 19Z" fill="#F0D98C" />
+        </svg>
+        <span class="cover-badge-dot"></span>
+      </div>
+
+      <p class="cover-eyebrow">CALENDARIO DE ADVIENTO · 2026</p>
+
+      <!-- Título con atajo secreto de 5 toques -->
+      <h1 id="cover-secret-title" class="cover-title secret-trigger">
+        <span class="cover-title-para">Para </span><span class="cover-title-airi">Airi</span>
+      </h1>
+
+      <p class="cover-subtitle">Un calendario hecho especialmente para ti</p>
+
+      <!-- Marco compacto con la foto de portada (fotos/portada.jpg) -->
+      <div class="cover-photo-frame">
+        <div class="cover-photo-inner">
+          <img
+            id="cover-photo-img"
+            src="fotos/portada.jpg"
+            alt="Portada Para Airi"
+            class="cover-photo-img"
+          />
+          <div id="cover-photo-fallback" class="cover-photo-fallback" hidden>
+            <div class="fallback-ring" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <span class="fallback-title">Portada (fotos/portada.jpg)</span>
+            <span class="fallback-sub">Tu foto se verá aquí en Netlify</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón principal dorado champán -->
+      <button id="btn-open-calendar" type="button" class="btn-gold">ÁBRELO</button>
+
+      <p class="cover-footer">24 mañanas · del 1 al 24 de diciembre</p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. PANTALLA DEL TABLERO PRINCIPAL (24 CAJITAS)
+       ======================================================================= -->
+  <main id="board-app" class="board-app" aria-label="Tablero del calendario de adviento">
+    <header class="board-header">
+      <div class="board-header-top">
+        <button id="btn-back-cover" type="button" class="btn-back-cover" aria-label="Volver a la portada">
+          <span aria-hidden="true">←</span>
+          <span>Portada</span>
+        </button>
+
+        <!-- Título del tablero (también activa el atajo secreto de 5 toques) -->
+        <h2 id="board-secret-title" class="board-title secret-trigger">
+          Para <span class="board-title-airi">Airi</span><span class="board-title-heart">♥</span>
+        </h2>
+
+        <!-- Espaciador simétrico derecho -->
+        <div aria-hidden="true"></div>
+      </div>
+
+      <div class="board-meta">
+        <div class="board-counter-pill">
+          <span class="counter-dot" aria-hidden="true"></span>
+          <span id="opened-counter-text">0 de 24 sorpresas abiertas</span>
+        </div>
+        <p id="december-status-text" class="board-date-status"></p>
+      </div>
+    </header>
+
+    <!-- Cuadrícula de 3 columnas con las 24 cajas de regalo -->
+    <section id="advent-grid" class="advent-grid" aria-label="24 puertas del calendario de adviento"></section>
+
+    <footer class="board-footer">
+      Hecho con amor para ti · Diciembre 2026
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       3. PÍLDORA FLOTANTE DE MODO PRUEBA (OCULTA PARA AIRI POR DEFECTO)
+       Solo aparece al hacer 5 toques rápidos en "Para Airi" o usar ?preview=1 / #preview
+       ======================================================================= -->
+  <aside id="preview-pill-bar" class="preview-pill-bar" hidden aria-label="Modo Prueba activo">
+    <span class="preview-pill-status">
+      <span class="preview-pill-dot" aria-hidden="true"></span>
+      <span>Modo Prueba activo</span>
+    </span>
+    <button id="btn-exit-preview" type="button" class="btn-exit-preview">Salir</button>
+  </aside>
+
+  <!-- =======================================================================
+       4. MODAL DE SORPRESA DIARIA
+       ======================================================================= -->
+  <div id="surprise-modal" class="modal-overlay is-closed" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span id="modal-badge" class="modal-pill">Día 1</span>
+        <button id="modal-close-btn" type="button" class="modal-close-btn" aria-label="Cerrar sorpresa">&times;</button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <span id="modal-footer-note" class="modal-footer-note">Guarda este enlace para mañana ♥</span>
+        <button id="modal-done-btn" type="button" class="btn-modal-done">Volver al tablero</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       5. NOTIFICACIÓN TOAST
+       ======================================================================= -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: CONFIGURACIÓN EDITABLE + LÓGICA DEL CALENDARIO
+       ======================================================================= -->
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN DE LA PORTADA (EDITA AQUÍ SI CAMBIAS LA FOTO INICIAL)
+       ========================================================================= */
+    const COVER_CONFIG = {
+      photoUrl: 'fotos/portada.jpg'
+    };
+
+    /* =========================================================================
+       CONTENIDO DE LOS 24 DÍAS (EDITA AQUÍ CADA CAJITA CUANDO QUIERAS)
+       -------------------------------------------------------------------------
+       Tipos disponibles ('type'):
+         - 'photo-audio' : Foto Polaroid con fecha y pie + Reproductor MP3 real + mensaje
+         - 'music'       : Disco de vinilo giratorio + botón Spotify/YouTube + nota
+         - 'voucher'     : Vale canjeable con borde dorado, sello "¡PROMETIDO!" y confeti
+         - 'letter'      : Carta en papel crema con chincheta dorada y firma
+         - 'video'       : Reproductor para enlace de YouTube o archivo .mp4 local
+         - 'finale'      : Tarjeta dorada especial del Día 24 con lluvia de confeti
+       ========================================================================= */
+    const DAYS_DATA = {
+      1: {
+        type: 'photo-audio',
+        title: 'El inicio de todo',
+        badge: 'Día 1 · Inauguración',
+        photoUrl: 'fotos/dia1.jpg',
+        photoDate: '30/05/2025',
+        photoCaption: 'Cuando toda nuestra historia inició',
+        audioUrl: 'audios/dia1.mp3',
+        audioLabel: 'Escucha mi nota de voz para ti',
+        message:
+          '¡Bienvenida a tu calendario de adviento, Airi! Desde hoy y hasta el 24 de diciembre tendrás una sorpresa cada mañana. Quise inaugurar el día 1 con nuestra primera foto juntos, porque aquí empezó nuestra historia. Guarda este enlace... y ni intentes abrir las demás antes de tiempo 😉',
+        footerNote: 'Mañana a las 12:00 AM se abre la cajita 2 ✨'
+      },
+      2: {
+        type: 'music',
+        badge: 'Día 2 · Nuestra canción',
+        title: 'Nuestra canción especial',
+        artist: 'Artista · Edita aquí el nombre de la canción',
+        songUrl: 'https://open.spotify.com/',
+        buttonText: 'Escuchar en Spotify / YouTube',
+        message:
+          'Cada vez que suena esta canción me acuerdo automáticamente de ti. Ponla hoy mientras te preparas y piensa un poquito en mí.',
+        footerNote: 'Mañana te espera la cajita 3 ✨'
+      },
+      3: {
+        type: 'voucher',
+        badge: 'Día 3 · Vale especial',
+        kicker: 'VALE POR...',
+        title: 'Una cena donde tú elijas ♥',
+        subtitle: 'Tú eliges el lugar, la comida y el postre. Sin discutir nada.',
+        finePrint: 'Válido sin fecha de vencimiento · Canjeable con un abrazo',
+        extraNote: 'Tómale captura cuando lo canjees para cobrármelo.',
+        footerNote: 'Guarda tu vale y vuelve mañana ✨'
+      },
+      4: {
+        type: 'letter',
+        badge: 'Día 4 · Carta para ti',
+        kicker: 'UNA NOTA PARA TU DÍA',
+        greeting: 'Para mi Airi,',
+        paragraphs: [
+          'Quería que hoy tuvieras una pausa bonita para recordarte lo especial que eres para mí y lo mucho que disfruto cada momento contigo.',
+          'Puedes editar esta carta cuando quieras agregando tus propias palabras o recuerdos favoritos.'
+        ],
+        signature: 'Con todo mi amor ♥',
+        footerNote: 'Mañana se abre la cajita 5 ✨'
+      },
+      5: {
+        type: 'video',
+        badge: 'Día 5 · Video sorpresa',
+        title: 'Un recuerdo en movimiento',
+        videoUrl: '', // Pega aquí un enlace de YouTube o un archivo local ej: 'videos/dia5.mp4'
+        buttonText: 'Abrir video completo',
+        message:
+          'Aquí podrás poner un video especial de ustedes, un clip divertido o un mensaje grabado mirando a la cámara.',
+        footerNote: 'Mañana seguimos abriendo sorpresas ✨'
+      },
+      24: {
+        type: 'finale',
+        badge: 'Día 24 · El Gran Día',
+        kicker: '★ NOCHEBUENA · 24 DE DICIEMBRE ★',
+        title: '¡Feliz Navidad, Airi!',
+        subtitle: 'Llegamos al gran día de nuestra cuenta regresiva',
+        message:
+          'Abriste las 24 sorpresas de este calendario hecho solo para ti. Aquí irá tu gran cierre de Nochebuena: tu carta más especial, un video compilado del año o la pista para encontrar tu regalo físico.',
+        signature: 'Gracias por ser mi persona favorita ♥',
+        footerNote: '¡Feliz Nochebuena, Airi! ♥'
+      }
+    };
+
+    // Completar automáticamente los días 6 al 23 con tarjetas de carta limpias y editables
+    for (let d = 6; d <= 23; d++) {
+      if (!DAYS_DATA[d]) {
+        DAYS_DATA[d] = {
+          type: 'letter',
+          badge: `Día ${d} · Diciembre`,
+          kicker: `CAJITA DEL DÍA ${d}`,
+          greeting: 'Para Airi,',
+          paragraphs: [
+            `Sorpresa del día ${d} en preparación ✨`,
+            'Cuando quieras llenar este día, solo edita este bloque en DAYS_DATA y puedes cambiarlo a foto con audio, música, vale, carta o video.'
+          ],
+          signature: 'Próximamente ♥',
+          footerNote: 'Vuelve mañana por otra sorpresa ✨'
+        };
+      }
+    }
+
+    /* =========================================================================
+       ORDEN FIJO DESORDENADO DE LAS 24 CAJAS (3 COLUMNAS, SIN HUECOS)
+       - Día 1 ocupa 2 columnas (destacado) + 22 días de 1 columna = 24 celdas exactas (8 filas × 3)
+       - Día 24 ocupa las 3 columnas completas en la fila 9 como gran caja dorada
+       ========================================================================= */
+    const BOARD_SLOTS = [
+      { day: 1,  theme: 'crimson',       span2: true, heartBow: true },
+      { day: 14, theme: 'cream' },
+
+      { day: 7,  theme: 'obsidian-gold' },
+      { day: 19, theme: 'burgundy' },
+      { day: 3,  theme: 'crimson' },
+
+      { day: 12, theme: 'cream' },
+      { day: 22, theme: 'obsidian-red' },
+      { day: 5,  theme: 'burgundy' },
+
+      { day: 16, theme: 'obsidian-gold' },
+      { day: 2,  theme: 'crimson' },
+      { day: 9,  theme: 'cream' },
+
+      { day: 20, theme: 'burgundy' },
+      { day: 6,  theme: 'obsidian-red' },
+      { day: 15, theme: 'crimson' },
+
+      { day: 11, theme: 'cream' },
+      { day: 4,  theme: 'obsidian-gold' },
+      { day: 18, theme: 'burgundy' },
+
+      { day: 8,  theme: 'crimson' },
+      { day: 21, theme: 'cream' },
+      { day: 13, theme: 'obsidian-red' },
+
+      { day: 17, theme: 'burgundy' },
+      { day: 10, theme: 'obsidian-gold' },
+      { day: 23, theme: 'crimson' },
+
+      // Fila 9: Día 24 en ancho completo (3 columnas)
+      { day: 24, theme: 'finale' }
+    ];
+
+    /* =========================================================================
+       ESTADO GLOBAL Y CLAVES DE ALMACENAMIENTO LOCAL
+       ========================================================================= */
+    const TARGET_YEAR = 2026;
+    const STORAGE_OPENED_KEY = 'airi_adviento_2026_abiertas_v3';
+    const STORAGE_VOUCHERS_KEY = 'airi_adviento_2026_vales_v3';
+
+    let previewMode = false;
+    let openedDoors = new Set();
+    let redeemedVouchers = new Set();
+    let activeAudioEl = null;
+    let toastTimeout = null;
+    let secretTapTimestamps = [];
+
+    /* =========================================================================
+       LÓGICA DE FECHAS REALES (DICIEMBRE 2026) Y MODO PRUEBA SECRETO
+       ========================================================================= */
+    function isDayUnlocked(day) {
+      if (previewMode) return true;
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 11 = Diciembre
+      const date = now.getDate();
+      return year > TARGET_YEAR || (year === TARGET_YEAR && month === 11 && date >= day);
+    }
+
+    function isTodayDecemberDay(day) {
+      const now = new Date();
+      return (
+        now.getFullYear() === TARGET_YEAR &&
+        now.getMonth() === 11 &&
+        now.getDate() === day
+      );
+    }
+
+    function checkUrlPreviewTrigger() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryMatch = params.get('preview') === '1';
+        const hash = (window.location.hash || '').toLowerCase();
+        const hashMatch = hash === '#preview' || hash === '#preview=1';
+        return queryMatch || hashMatch;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setPreviewMode(enabled, notify = true) {
+      previewMode = Boolean(enabled);
+      const pillBar = document.getElementById('preview-pill-bar');
+      if (pillBar) {
+        pillBar.hidden = !previewMode;
+      }
+      renderBoard();
+      if (notify) {
+        showToast(
+          previewMode
+            ? '🔓 Modo Prueba activado: ya puedes abrir todas las cajitas'
+            : '🔒 Modo Prueba desactivado'
+        );
+      }
+    }
+
+    /**
+     * Atajo secreto de 5 toques rápidos (dentro de 2.5 segundos) sobre "Para Airi".
+     * Usa ventana deslizante de timestamps para evitar falsos reinicios o dobles disparos.
+     */
+    function handleSecretTap() {
+      const now = Date.now();
+      if (
+        secretTapTimestamps.length > 0 &&
+        now - secretTapTimestamps[secretTapTimestamps.length - 1] < 45
+      ) {
+        return;
+      }
+      secretTapTimestamps = secretTapTimestamps.filter((t) => now - t <= 2500);
+      secretTapTimestamps.push(now);
+
+      if (secretTapTimestamps.length >= 5) {
+        secretTapTimestamps = [];
+        setPreviewMode(!previewMode, true);
+      }
+    }
+
+    /* =========================================================================
+       ALMACENAMIENTO LOCAL Y UTILIDADES
+       ========================================================================= */
+    function loadProgress() {
+      try {
+        const savedOpened = JSON.parse(localStorage.getItem(STORAGE_OPENED_KEY) || '[]');
+        if (Array.isArray(savedOpened)) openedDoors = new Set(savedOpened);
+        const savedVouchers = JSON.parse(localStorage.getItem(STORAGE_VOUCHERS_KEY) || '[]');
+        if (Array.isArray(savedVouchers)) redeemedVouchers = new Set(savedVouchers);
+      } catch (e) {
+        // Fallback silencioso en memoria si el navegador bloquea localStorage
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_OPENED_KEY, JSON.stringify(Array.from(openedDoors)));
+        localStorage.setItem(STORAGE_VOUCHERS_KEY, JSON.stringify(Array.from(redeemedVouchers)));
+      } catch (e) {
+        // Silencioso en navegación privada estricta
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const rem = total % 60;
+      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('is-hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('is-hidden');
+      }, 3300);
+    }
+
+    /* =========================================================================
+       PORTADA: CARGA DE FOTO REAL CON FALLBACK ELEGANTE
+       ========================================================================= */
+    function initCoverPhoto() {
+      const img = document.getElementById('cover-photo-img');
+      const fallback = document.getElementById('cover-photo-fallback');
+      if (!img || !fallback) return;
+
+      const showFallback = () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+
+      const showImage = () => {
+        img.hidden = false;
+        fallback.hidden = true;
+      };
+
+      img.addEventListener('error', showFallback);
+      img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) showImage();
+      });
+
+      img.src = COVER_CONFIG.photoUrl;
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+      }
+    }
+
+    /* =========================================================================
+       RENDERIZADO DEL TABLERO DE 24 CAJAS Y ESTADO DE DICIEMBRE
+       ========================================================================= */
+    function getDecemberStatusText() {
+      if (previewMode) {
+        return 'Modo Prueba activo · Todas las cajitas disponibles';
+      }
+      const now = new Date();
+      const dec1 = new Date(TARGET_YEAR, 11, 1, 0, 0, 0, 0);
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (todayMidnight < dec1) {
+        const diffDays = Math.ceil((dec1 - todayMidnight) / (1000 * 60 * 60 * 24));
+        return diffDays === 1
+          ? 'Falta 1 día para abrir la primera cajita'
+          : `Faltan ${diffDays} días para el 1 de diciembre`;
+      }
+
+      if (now.getFullYear() === TARGET_YEAR && now.getMonth() === 11 && now.getDate() <= 24) {
+        return `Hoy es ${now.getDate()} de diciembre · ¡Tienes sorpresa disponible!`;
+      }
+
+      return '¡Feliz Navidad! Las 24 sorpresas están desbloqueadas';
+    }
+
+    function createBowSVG(withHeart) {
+      return `
+        <svg class="ribbon-bow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M31 32C22 28 11 19 14 14C17 9 27 16 32 29Z" fill="var(--bow-main)" stroke="var(--bow-shade)" stroke-width="1.2"/>
+          <path d="M33 32C42 28 53 19 50 14C47 9 37 16 32 29Z" fill="var(--bow-main)" stroke="var(--bow-shade)" stroke-width="1.2"/>
+          <path d="M31 33C21 35 12 43 15 47C18 51 27 44 32 34Z" fill="var(--bow-shade)" opacity="0.92"/>
+          <path d="M33 33C43 35 52 43 49 47C46 51 37 44 32 34Z" fill="var(--bow-shade)" opacity="0.92"/>
+          <rect x="27" y="27" width="10" height="10" rx="3.5" fill="var(--bow-main)" stroke="var(--bow-shade)" stroke-width="1.2"/>
+          ${
+            withHeart
+              ? '<path d="M32 35.3C32 35.3 27.2 32.3 27.2 29.5C27.2 28 28.4 27 29.7 27C30.7 27 31.5 27.6 32 28.4C32.5 27.6 33.3 27 34.3 27C35.6 27 36.8 28 36.8 29.5C36.8 32.3 32 35.3 32 35.3Z" fill="#780914"/>'
+              : ''
+          }
+        </svg>
+      `;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('advent-grid');
+      const counterText = document.getElementById('opened-counter-text');
+      const statusText = document.getElementById('december-status-text');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      BOARD_SLOTS.forEach((slot) => {
+        const unlocked = isDayUnlocked(slot.day);
+        const opened = openedDoors.has(slot.day);
+        const today = isTodayDecemberDay(slot.day);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let classes = `gift-box theme-${slot.theme}`;
+        if (slot.span2) classes += ' span-2';
+        if (opened) {
+          classes += ' is-opened';
+        } else if (!unlocked) {
+          classes += ' is-locked';
+        } else if (today || (previewMode && slot.day === 1)) {
+          classes += ' is-today';
+        }
+
+        btn.className = classes;
+        btn.setAttribute(
+          'aria-label',
+          `Cajita ${slot.day} de diciembre${opened ? ', abierta' : unlocked ? ', disponible' : ', bloqueada'}`
+        );
+
+        let badgeHTML = '';
+        if (opened) {
+          badgeHTML = `
+            <span class="box-badge box-badge-opened" title="Sorpresa abierta" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+          `;
+        } else if (!unlocked) {
+          badgeHTML = `
+            <span class="box-badge box-badge-locked" title="Bloqueada hasta el ${slot.day} de diciembre" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </span>
+          `;
+        }
+
+        if (slot.day === 24) {
+          btn.innerHTML = `
+            <span class="ribbon-v" aria-hidden="true"></span>
+            <span class="ribbon-h" aria-hidden="true"></span>
+            ${createBowSVG(false)}
+            ${badgeHTML}
+            <div class="finale-left">
+              <span class="finale-num-badge">24</span>
+              <div class="finale-text-group">
+                <span class="finale-label">24 · EL GRAN DÍA</span>
+                <span class="finale-sub">Nochebuena · Para Airi ✨</span>
+              </div>
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="ribbon-v" aria-hidden="true"></span>
+            <span class="ribbon-h" aria-hidden="true"></span>
+            ${createBowSVG(Boolean(slot.heartBow))}
+            ${slot.day === 1 ? '<span class="day-tag-start">Día 1</span>' : ''}
+            ${badgeHTML}
+            <span class="day-num">${slot.day}</span>
+          `;
+        }
+
+        btn.addEventListener('click', () => handleBoxClick(slot.day, btn));
+        grid.appendChild(btn);
+      });
+
+      if (counterText) {
+        counterText.textContent = `${openedDoors.size} de 24 sorpresas abiertas`;
+      }
+      if (statusText) {
+        statusText.textContent = getDecemberStatusText();
+      }
+    }
+
+    function handleBoxClick(day, btnEl) {
+      if (!isDayUnlocked(day)) {
+        btnEl.classList.remove('is-shaking');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('is-shaking');
+        showToast(`¡Sin trampas, Airi! 😉 Esta cajita se abre el ${day} de diciembre.`);
+        return;
+      }
+
+      if (!openedDoors.has(day)) {
+        openedDoors.add(day);
+        saveProgress();
+        renderBoard();
+      }
+
+      openDayModal(day);
+    }
+
+    /* =========================================================================
+       PLANTILLAS DEL MODAL (PHOTO-AUDIO, MUSIC, VOUCHER, LETTER, VIDEO, FINALE)
+       ========================================================================= */
+    function buildAudioPlayerHTML(data) {
+      const heights = [8, 16, 12, 20, 14, 10, 19, 22, 13, 17, 11, 20, 15, 9, 18, 14, 10, 16, 12, 8];
+      const barsHTML = heights
+        .map((h, i) => `<span class="eq-bar" style="height:${h}px; animation-delay:${(i * 0.055).toFixed(2)}s"></span>`)
+        .join('');
+
+      return `
+        <div id="audio-player-card" class="audio-player-card">
+          <audio id="day-audio-el" src="${escapeHTML(data.audioUrl)}" preload="metadata" playsinline></audio>
+          <div class="audio-player-row">
+            <button id="audio-play-btn" type="button" class="audio-play-btn" aria-label="Reproducir o pausar nota de voz">
+              <svg id="audio-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              <svg id="audio-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" hidden>
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </button>
+
+            <div class="audio-body">
+              <div class="audio-header">
+                <span class="audio-label">${escapeHTML(data.audioLabel || 'Nota de voz para ti')}</span>
+                <span id="audio-timer" class="audio-timer">0:00 / 0:00</span>
+              </div>
+              <div class="audio-eq" aria-hidden="true">${barsHTML}</div>
+              <input
+                id="audio-range"
+                type="range"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+                class="audio-range"
+                aria-label="Progreso del audio"
+              />
+            </div>
+          </div>
+          <p id="audio-error-note" class="audio-error-note" hidden></p>
+        </div>
+      `;
+    }
+
+    function buildModalBodyHTML(dayNum, data) {
+      // 1. FOTO POLAROID + AUDIO REAL (Día 1)
+      if (data.type === 'photo-audio') {
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+
+            <div class="polaroid-wrap">
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <div class="polaroid-card">
+                <div class="polaroid-frame">
+                  <img
+                    id="modal-polaroid-img"
+                    src="${escapeHTML(data.photoUrl)}"
+                    alt="${escapeHTML(data.photoCaption || data.title)}"
+                    class="polaroid-img"
+                  />
+                  <div id="modal-polaroid-fallback" class="polaroid-fallback" hidden>
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:8px; color:#F0D98C">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    <strong style="font-size:12px; color:#F0D98C;">${escapeHTML(data.photoUrl)}</strong>
+                    <span style="font-size:10.5px; opacity:0.82; margin-top:3px;">Tu foto aparecerá aquí en Netlify</span>
+                  </div>
+                </div>
+                <div class="polaroid-caption-block">
+                  ${data.photoDate ? `<span class="polaroid-date">${escapeHTML(data.photoDate)}</span>` : ''}
+                  <p class="polaroid-caption">${escapeHTML(data.photoCaption || '')}</p>
+                </div>
+              </div>
+            </div>
+
+            ${data.audioUrl ? buildAudioPlayerHTML(data) : ''}
+
+            ${data.message ? `<div class="modal-message-box">${escapeHTML(data.message)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // 2. MÚSICA CON DISCO DE VINILO (Día 2)
+      if (data.type === 'music') {
+        return `
+          <div class="modal-stack">
+            <div class="vinyl-card">
+              <svg id="vinyl-svg" class="vinyl-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="100" cy="100" r="96" fill="#120F12" stroke="#2F2830" stroke-width="2" />
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#251F26" stroke-width="1" />
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#1E191F" stroke-width="1.2" />
+                <circle cx="100" cy="100" r="58" fill="none" stroke="#282129" stroke-width="1" />
+                <path d="M32 32 A96 96 0 0 1 168 32 L126 74 A36 36 0 0 0 74 74 Z" fill="#FFFFFF" opacity="0.06" />
+                <circle cx="100" cy="100" r="35" fill="#9B111E" stroke="#D4AF37" stroke-width="2.5" />
+                <circle cx="100" cy="100" r="27" fill="none" stroke="#F0D98C" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75" />
+                <text x="100" y="92" text-anchor="middle" fill="#FDFBF7" font-size="8" font-family="Playfair Display, serif" font-style="italic">Para Airi</text>
+                <text x="100" y="114" text-anchor="middle" fill="#F0D98C" font-size="7" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.4">♥ 2026</text>
+                <circle cx="100" cy="100" r="5.5" fill="#120F12" stroke="#D4AF37" stroke-width="1.2" />
+              </svg>
+
+              <h3 id="modal-title-el" class="modal-title" style="margin-top:14px; font-size:21px;">
+                ${escapeHTML(data.title)}
+              </h3>
+              <p class="vinyl-artist">${escapeHTML(data.artist || '')}</p>
+
+              <div>
+                <button id="btn-vinyl-toggle" type="button" class="btn-vinyl-toggle">Pausar vinilo</button>
+              </div>
+
+              <a
+                href="${escapeHTML(data.songUrl || '#')}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-crimson-link"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                </svg>
+                <span>${escapeHTML(data.buttonText || 'Abrir canción')}</span>
+              </a>
+            </div>
+
+            ${data.message ? `<div class="modal-message-box">${escapeHTML(data.message)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // 3. VALE CANJEABLE (Día 3)
+      if (data.type === 'voucher') {
+        const redeemed = redeemedVouchers.has(dayNum);
+        return `
+          <div class="modal-stack">
+            <div class="ticket-card">
+              <span class="ticket-notch ticket-notch-l" aria-hidden="true"></span>
+              <span class="ticket-notch ticket-notch-r" aria-hidden="true"></span>
+
+              <span class="ticket-kicker">${escapeHTML(data.kicker || 'VALE POR...')}</span>
+              <h3 id="modal-title-el" class="ticket-title">${escapeHTML(data.title)}</h3>
+              <p class="ticket-sub">${escapeHTML(data.subtitle || '')}</p>
+              <p class="ticket-fine">${escapeHTML(data.finePrint || '')}</p>
+
+              <div id="voucher-stamp" class="voucher-stamp" ${redeemed ? '' : 'hidden'}>
+                ¡PROMETIDO!
+              </div>
+            </div>
+
+            <button
+              id="btn-redeem-voucher"
+              type="button"
+              class="${redeemed ? 'btn-voucher-redeemed' : 'btn-gold'}"
+            >
+              ${redeemed ? '✓ Vale canjeado y prometido' : 'Canjear vale ♥'}
+            </button>
+
+            ${
+              data.extraNote
+                ? `<p style="margin:0; text-align:center; font-size:11.5px; color:rgba(253,251,247,0.62);">${escapeHTML(data.extraNote)}</p>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      // 4. VIDEO (Día 5)
+      if (data.type === 'video') {
+        let playerHTML = `
+          <div class="video-placeholder">
+            <div class="video-play-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </div>
+            <strong style="font-size:13px; color:#FDFBF7;">Espacio listo para tu video</strong>
+            <span style="font-size:11px; color:rgba(240,217,140,0.82); margin-top:4px;">
+              Soporta YouTube o archivo .mp4 local
+            </span>
+          </div>
+        `;
+
+        const url = (data.videoUrl || '').trim();
+        if (url) {
+          if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) {
+            playerHTML = `<video controls playsinline preload="metadata"><source src="${escapeHTML(url)}" /></video>`;
+          } else {
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+              playerHTML = `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" title="${escapeHTML(data.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+          }
+        }
+
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <div class="video-box">${playerHTML}</div>
+            ${
+              url
+                ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="btn-crimson-link">${escapeHTML(data.buttonText || 'Abrir video')}</a>`
+                : ''
+            }
+            ${data.message ? `<div class="modal-message-box">${escapeHTML(data.message)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // 5. GRAN FINAL DORADO (Día 24)
+      if (data.type === 'finale') {
+        return `
+          <div class="modal-stack">
+            <div class="finale-modal-card">
+              <p class="finale-modal-kicker">${escapeHTML(data.kicker || 'EL GRAN DÍA')}</p>
+              <h3 id="modal-title-el" class="finale-modal-title">${escapeHTML(data.title)}</h3>
+              <p class="finale-modal-sub">${escapeHTML(data.subtitle || '')}</p>
+              <div class="finale-modal-body">${escapeHTML(data.message || '')}</div>
+              <p class="finale-modal-sign">${escapeHTML(data.signature || '')}</p>
+            </div>
+            <button id="btn-confetti-again" type="button" class="btn-confetti-again">
+              ✨ Lanzar confeti otra vez
+            </button>
+          </div>
+        `;
+      }
+
+      // 6. CARTA EN PAPEL CREMA (Día 4 y Días 6–23 por defecto)
+      const paragraphs = Array.isArray(data.paragraphs)
+        ? data.paragraphs
+        : [data.message || `Sorpresa del día ${dayNum} en preparación ✨`];
+      const paragraphsHTML = paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join('');
+
+      return `
+        <div class="letter-wrap">
+          <div class="letter-pin" aria-hidden="true"></div>
+          <article class="letter-sheet">
+            <p class="letter-kicker">${escapeHTML(data.kicker || `DÍA ${dayNum}`)}</p>
+            <h3 id="modal-title-el" class="letter-greeting">${escapeHTML(data.greeting || 'Para Airi,')}</h3>
+            <div class="letter-paragraphs">${paragraphsHTML}</div>
+            <p class="letter-sign">${escapeHTML(data.signature || 'Con amor ♥')}</p>
+          </article>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       APERTURA, CIERRE Y CONTROLES DEL MODAL
+       ========================================================================= */
+    function stopAndResetAudio() {
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
+        } catch (e) {}
+        activeAudioEl = null;
+      }
+    }
+
+    function openDayModal(dayNum) {
+      stopAndResetAudio();
+
+      const data = DAYS_DATA[dayNum] || {
+        type: 'letter',
+        badge: `Día ${dayNum}`,
+        greeting: 'Para Airi,',
+        paragraphs: [`Sorpresa del día ${dayNum} en preparación ✨`]
+      };
+
+      const modal = document.getElementById('surprise-modal');
+      const badge = document.getElementById('modal-badge');
+      const body = document.getElementById('modal-body');
+      const footerNote = document.getElementById('modal-footer-note');
+
+      badge.textContent = data.badge || `Día ${dayNum} · Diciembre`;
+      footerNote.textContent = data.footerNote || 'Guarda este enlace para mañana ♥';
+      body.innerHTML = buildModalBodyHTML(dayNum, data);
+      body.scrollTop = 0;
+
+      modal.classList.remove('is-closed');
+      document.body.style.overflow = 'hidden';
+
+      if (data.type === 'photo-audio') {
+        wirePolaroidFallback();
+        if (data.audioUrl) wireRealAudioPlayer(data.audioUrl);
+      } else if (data.type === 'music') {
+        wireVinylToggle();
+      } else if (data.type === 'voucher') {
+        wireVoucherRedeem(dayNum);
+      } else if (data.type === 'finale') {
+        launchConfetti(140);
+        document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
+      }
+    }
+
+    function closeDayModal() {
+      stopAndResetAudio();
+      const modal = document.getElementById('surprise-modal');
+      modal.classList.add('is-closed');
+      document.body.style.overflow = '';
+    }
+
+    function wirePolaroidFallback() {
+      const img = document.getElementById('modal-polaroid-img');
+      const fallback = document.getElementById('modal-polaroid-fallback');
+      if (!img || !fallback) return;
+
+      const onError = () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+
+      img.addEventListener('error', onError);
+      if (img.complete && img.naturalWidth === 0) onError();
+    }
+
+    function wireRealAudioPlayer(audioUrl) {
+      const audioEl = document.getElementById('day-audio-el');
+      const cardEl = document.getElementById('audio-player-card');
+      const playBtn = document.getElementById('audio-play-btn');
+      const iconPlay = document.getElementById('audio-icon-play');
+      const iconPause = document.getElementById('audio-icon-pause');
+      const timerEl = document.getElementById('audio-timer');
+      const rangeEl = document.getElementById('audio-range');
+      const errorNoteEl = document.getElementById('audio-error-note');
+      if (!audioEl || !cardEl || !playBtn || !timerEl || !rangeEl) return;
+
+      activeAudioEl = audioEl;
+      let loadFailed = false;
+
+      const setPlayingUI = (playing) => {
+        cardEl.classList.toggle('is-playing', playing);
+        iconPlay.hidden = playing;
+        iconPause.hidden = !playing;
+      };
+
+      const syncProgress = () => {
+        const cur = audioEl.currentTime || 0;
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+        timerEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+        rangeEl.value = pct;
+        rangeEl.style.setProperty('--seek-pct', `${pct}%`);
+      };
+
+      const handleAudioMissing = () => {
+        loadFailed = true;
+        setPlayingUI(false);
+        if (errorNoteEl) {
+          errorNoteEl.textContent = `No se encontró ${audioUrl} en esta vista previa`;
+          errorNoteEl.hidden = false;
+        }
+      };
+
+      audioEl.addEventListener('loadedmetadata', () => {
+        loadFailed = false;
+        if (errorNoteEl) errorNoteEl.hidden = true;
+        syncProgress();
+      });
+
+      audioEl.addEventListener('durationchange', syncProgress);
+      audioEl.addEventListener('timeupdate', syncProgress);
+      audioEl.addEventListener('play', () => setPlayingUI(true));
+      audioEl.addEventListener('pause', () => setPlayingUI(false));
+      audioEl.addEventListener('ended', () => {
+        setPlayingUI(false);
+        audioEl.currentTime = 0;
+        syncProgress();
+      });
+      audioEl.addEventListener('error', handleAudioMissing);
+
+      playBtn.addEventListener('click', () => {
+        if (loadFailed) {
+          handleAudioMissing();
+          return;
+        }
+        if (audioEl.paused) {
+          const playPromise = audioEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => handleAudioMissing());
+          }
+        } else {
+          audioEl.pause();
+        }
+      });
+
+      rangeEl.addEventListener('input', () => {
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+        const pct = Number(rangeEl.value) || 0;
+        rangeEl.style.setProperty('--seek-pct', `${pct}%`);
+        if (dur > 0) {
+          audioEl.currentTime = (pct / 100) * dur;
+          timerEl.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(dur)}`;
+        }
+      });
+    }
+
+    function wireVinylToggle() {
+      const vinyl = document.getElementById('vinyl-svg');
+      const btn = document.getElementById('btn-vinyl-toggle');
+      if (!vinyl || !btn) return;
+      btn.addEventListener('click', () => {
+        const paused = vinyl.classList.toggle('is-paused');
+        btn.textContent = paused ? 'Reanudar vinilo' : 'Pausar vinilo';
+      });
+    }
+
+    function wireVoucherRedeem(dayNum) {
+      const btn = document.getElementById('btn-redeem-voucher');
+      const stamp = document.getElementById('voucher-stamp');
+      if (!btn || !stamp) return;
+
+      btn.addEventListener('click', () => {
+        if (redeemedVouchers.has(dayNum)) {
+          showToast('Este vale ya está prometido para ti ♥');
+          return;
+        }
+        redeemedVouchers.add(dayNum);
+        saveProgress();
+        stamp.hidden = false;
+        btn.className = 'btn-voucher-redeemed';
+        btn.textContent = '✓ Vale canjeado y prometido';
+        launchConfetti(90);
+        showToast('¡Vale canjeado! Tómale captura para cobrármelo ♥');
+      });
+    }
+
+    /* =========================================================================
+       CANVAS AMBIENTAL (DESTELLOS DORADOS) Y CONFETI CELEBRATORIO
+       ========================================================================= */
+    function initSparkleCanvas() {
+      const canvas = document.getElementById('sparkle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+      const particles = [];
+
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      };
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const total = Math.min(42, Math.max(20, Math.floor(window.innerWidth / 22)));
+      for (let i = 0; i < total; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vy: Math.random() * 0.35 + 0.14,
+          vx: (Math.random() - 0.5) * 0.22,
+          alpha: Math.random() * 0.45 + 0.14,
+          gold: Math.random() > 0.4
+        });
+      }
+
+      const loop = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.012) * 0.12;
+          if (p.y > h + 6) {
+            p.y = -6;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -6) p.x = w + 6;
+          if (p.x > w + 6) p.x = -6;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(240, 217, 140, ${p.alpha})`
+            : `rgba(253, 251, 247, ${p.alpha * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      };
+
+      requestAnimationFrame(loop);
+    }
+
+    let confettiPieces = [];
+    let confettiActive = false;
+
+    function launchConfetti(count) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#B91C1C', '#D4AF37', '#FDFBF7', '#F0D98C', '#9B111E'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6.8 + 2.8;
+        confettiPieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 70,
+          y: canvas.height * 0.44 + (Math.random() - 0.5) * 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.4,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+
+      if (!confettiActive) {
+        confettiActive = true;
+        const step = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiPieces = confettiPieces.filter((c) => c.life > 0.02 && c.y < canvas.height + 24);
+          for (const c of confettiPieces) {
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.16;
+            c.vx *= 0.99;
+            c.rot += c.vRot;
+            c.life -= 0.0085;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, c.life);
+            ctx.translate(c.x, c.y);
+            ctx.rotate((c.rot * Math.PI) / 180);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx.restore();
+          }
+
+          if (confettiPieces.length > 0) {
+            requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiActive = false;
+          }
+        };
+        requestAnimationFrame(step);
+      }
+    }
+
+    /* =========================================================================
+       ARRANQUE GENERAL DE LA APLICACIÓN
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      initCoverPhoto();
+      initSparkleCanvas();
+
+      // Activar automáticamente si la URL tiene ?preview=1 o #preview; si no, totalmente oculto
+      if (checkUrlPreviewTrigger()) {
+        setPreviewMode(true, false);
+      } else {
+        renderBoard();
+      }
+
+      // Conectar el atajo secreto de 5 toques en ambos títulos "Para Airi"
+      document.getElementById('cover-secret-title')?.addEventListener('click', handleSecretTap);
+      document.getElementById('board-secret-title')?.addEventListener('click', handleSecretTap);
+
+      // Botón "Salir" de la píldora flotante de Modo Prueba
+      document.getElementById('btn-exit-preview')?.addEventListener('click', () => {
+        setPreviewMode(false, true);
+      });
+
+      // Navegación entre Portada y Tablero
+      const cover = document.getElementById('cover-screen');
+      document.getElementById('btn-open-calendar')?.addEventListener('click', () => {
+        cover.classList.add('is-hidden');
+        setTimeout(() => {
+          cover.hidden = true;
+        }, 520);
+      });
+
+      document.getElementById('btn-back-cover')?.addEventListener('click', () => {
+        cover.hidden = false;
+        void cover.offsetWidth;
+        cover.classList.remove('is-hidden');
+      });
+
+      // Cierre del modal (botón ×, botón volver, clic fuera o tecla Escape)
+      const modal = document.getElementById('surprise-modal');
+      document.getElementById('modal-close-btn')?.addEventListener('click', closeDayModal);
+      document.getElementById('modal-done-btn')?.addEventListener('click', closeDayModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeDayModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('is-closed')) {
+          closeDayModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>================================================= */
+    function initSnowCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const flakes = [];
+
+      const resize = () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      };
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(44, Math.max(22, Math.floor(window.innerWidth / 22)));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 0.6,
+          vy: Math.random() * 0.38 + 0.14,
+          vx: (Math.random() - 0.5) * 0.24,
+          alpha: Math.random() * 0.42 + 0.14,
+          gold: Math.random() > 0.48
+        });
+      }
+
+      const tick = () => {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.12;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x < -6) f.x = width + 6;
+          if (f.x > width + 6) f.x = -6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.gold
+            ? `rgba(229, 200, 123, ${f.alpha})`
+            : `rgba(253, 248, 241, ${f.alpha * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    }
+
+    let confettiList = [];
+    let confettiRunning = false;
+
+    function launchConfetti(amount) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#B91C2E', '#E5C87B', '#FDF8F1', '#C9A24B', '#A31628'];
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6.8 + 2.8;
+        confettiList.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 70,
+          y: canvas.height * 0.44 + (Math.random() - 0.5) * 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.4,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        const step = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiList = confettiList.filter((p) => p.life > 0.02 && p.y < canvas.height + 24);
+          for (const p of confettiList) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.16;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= 0.0085;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+
+          if (confettiList.length > 0) {
+            requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiRunning = false;
+          }
+        };
+        requestAnimationFrame(step);
+      }
+    }
+
+    /* =========================================================================
+       ARRANQUE GENERAL DE LA APLICACIÓN
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      initCoverPhoto();
+      initPreviewTools();
+      renderGrid();
+      initSnowCanvas();
+
+      // Navegación entre Portada y Tablero
+      const coverEl = document.getElementById('cover-screen');
+      const btnOpen = document.getElementById('btn-open-calendar');
+      const btnBack = document.getElementById('btn-back-cover');
+
+      btnOpen?.addEventListener('click', () => {
+        coverEl.classList.add('is-hidden');
+        setTimeout(() => {
+          coverEl.hidden = true;
+        }, 560);
+      });
+
+      btnBack?.addEventListener('click', () => {
+        coverEl.hidden = false;
+        void coverEl.offsetWidth;
+        coverEl.classList.remove('is-hidden');
+      });
+
+      // Cierre del modal (botón X, botón volver, clic fuera o tecla Escape)
+      const modalEl = document.getElementById('surprise-modal');
+      document.getElementById('modal-close-btn')?.addEventListener('click', closeDayModal);
+      document.getElementById('modal-done-btn')?.addEventListener('click', closeDayModal);
+      modalEl?.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeDayModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('is-closed')) {
+          closeDayModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>ner('keydown', (e) => {
+        if (e.key === 'Escape') cerrarModal();
+      });
+    });
+  </script>
+</body>
+</html>
