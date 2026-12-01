@@ -1712,6 +1712,14 @@
         signature: 'Tuyo siempre ♥',
         footerNote: 'Mañana te espera la puerta 5 ✨'
       },
+      5: {
+        type: 'photo',
+        title: 'Un recuerdo preciado',
+        photoUrl: 'fotos/dia5.webp',
+        photoCaption: 'Sorpresa en tu casa 🤎',
+        message: 'Este día es un recuerdo bastante preciado porque me encantó ver tu reacción ante el hecho de que, bueno, estaba en tu casa de total sorpresa y disfruté muchísimo ese día, qué bonito día de verdad jaja',
+        footerNote: 'Mañana te espera la puerta 6 ✨'
+      },
       24: {
         type: 'finale',
         kicker: '★ EL GRAN DÍA · 24 DE DICIEMBRE ★',
@@ -1723,13 +1731,13 @@
       }
     };
 
-    // Días 5 al 23: placeholders limpios listos para personalizar cuando quieras
-    for (let day = 5; day <= 23; day++) {
+    // Días 6 al 23: placeholders limpios listos para personalizar cuando quieras
+    for (let day = 6; day <= 23; day++) {
       if (!DAYS_DATA[day]) {
         DAYS_DATA[day] = {
           type: 'placeholder',
           title: `Sorpresa del día ${day}`,
-          message: 'Sorpresa en preparación...',
+          message: 'Sorpresa en camino para ti, mi amor ✨',
           footerNote: 'Vuelve mañana por otra sorpresa ✨'
         };
       }
@@ -2107,8 +2115,8 @@
     }
 
     function buildModalBodyHTML(day, data) {
-      // 1. FOTO POLAROID + NOTA DE VOZ REAL (Día 1)
-      if (data.type === 'photo_audio') {
+      // 1. FOTO POLAROID + NOTA DE VOZ REAL (Día 1) O SOLO FOTO POLAROID (Día 5)
+      if (data.type === 'photo_audio' || data.type === 'photo') {
         return `
           <div class="modal-stack">
             <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
@@ -2136,7 +2144,7 @@
               </div>
             </div>
 
-            ${data.audioUrl ? buildAudioPlayerHTML(data) : ''}
+            ${data.type === 'photo_audio' && data.audioUrl ? buildAudioPlayerHTML(data) : ''}
 
             ${data.message ? `<div class="modal-message-box">${escapeHTML(data.message)}</div>` : ''}
           </div>
@@ -2319,9 +2327,9 @@
       modal.classList.remove('is-closed');
       document.body.style.overflow = 'hidden';
 
-      if (data.type === 'photo_audio') {
+      if (data.type === 'photo_audio' || data.type === 'photo') {
         wirePolaroidFallback();
-        if (data.audioUrl) wireRealAudioPlayer(data.audioUrl);
+        if (data.type === 'photo_audio' && data.audioUrl) wireRealAudioPlayer(data.audioUrl);
       } else if (data.type === 'song') {
         wireVinylToggle();
       } else if (data.type === 'voucher') {
