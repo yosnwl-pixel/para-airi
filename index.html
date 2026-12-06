@@ -3,31 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Calendario de Adviento · Para Airi</title>
+  <title>Para Airi · Calendario de Adviento 2026</title>
 
-  <!-- Google Fonts: Playfair Display (títulos), Plus Jakarta Sans (interfaz) y Caveat (notas a mano) -->
+  <!-- Google Fonts: Playfair Display (elegancia editorial), Plus Jakarta Sans (UI limpia) y Caveat (notas Polaroid) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS · PALETA "NAVIDAD DE GALA" (ROJO, NEGRO MATE Y ORO)
+       1. TOKENS DE DISEÑO · PALETA "NAVIDAD DE GALA"
        ========================================================================= */
     :root {
-      --crimson: #9B1B26;
-      --crimson-bright: #B91C1C;
-      --crimson-deep: #78101A;
-      --burgundy: #4A0E17;
-      --obsidian: #121011;
-      --obsidian-card: #1C1819;
-      --cream: #FAF5EE;
-      --cream-warm: #F0E6D8;
-      --gold: #D4AF37;
-      --gold-light: #F2DA8E;
-      --gold-dark: #9B771E;
-      --ink-dark: #1A1315;
-      --ink-muted: #5C4B50;
+      --red-deep: #9E1122;
+      --red-bright: #B91C2E;
+      --red-dark: #740B18;
+      --burgundy: #5E0B15;
+      --black-matte: #141214;
+      --black-soft: #1D1A1D;
+      --cream: #FBF7F0;
+      --cream-warm: #F2E8D9;
+      --gold: #C9A24D;
+      --gold-light: #DFC070;
+      --gold-pale: #F5E5B4;
+      --gold-dark: #937025;
+      --ink-dark: #181316;
+      --ink-muted: #5B4A50;
 
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -42,28 +43,28 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
       width: 100%;
+      min-height: 100%;
       overflow-x: hidden;
       font-family: var(--font-sans);
       color: var(--cream);
-      background-color: var(--obsidian);
+      background-color: var(--black-matte);
       -webkit-font-smoothing: antialiased;
     }
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(155, 27, 38, 0.36) 0%, rgba(74, 14, 23, 0.34) 36%, rgba(18, 16, 17, 0.99) 80%),
-        linear-gradient(180deg, #1E080D 0%, var(--obsidian) 55%, #0D0B0C 100%);
+        radial-gradient(circle at 50% 0%, rgba(158, 17, 34, 0.36) 0%, rgba(94, 11, 21, 0.42) 34%, rgba(20, 18, 20, 0.99) 78%),
+        linear-gradient(180deg, #24070D 0%, var(--black-matte) 56%, #0F0D0F 100%);
       background-attachment: fixed;
     }
 
     button {
       font-family: inherit;
-      border: none;
-      background: none;
-      padding: 0;
       color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
       cursor: pointer;
     }
 
@@ -76,8 +77,8 @@
       display: none !important;
     }
 
-    /* Evita selección accidental o zoom al hacer los 5 toques rápidos secretos */
-    .secret-trigger {
+    /* Evita selección o zoom accidental al tocar 5 veces el título secreto */
+    .secret-title-trigger {
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -86,7 +87,7 @@
     }
 
     /* =========================================================================
-       2. LIENZOS AMBIENTALES (POLVO DORADO Y CONFETI)
+       2. LIENZOS AMBIENTALES (PARTÍCULAS / NIEVE SUAVE Y CONFETI)
        ========================================================================= */
     #ambient-canvas,
     #confetti-canvas {
@@ -101,7 +102,7 @@
     #confetti-canvas { z-index: 95; }
 
     /* =========================================================================
-       3. PANTALLA 1: PORTADA ("PARA AIRI")
+       3. PANTALLA DE PORTADA ("PARA AIRI")
        ========================================================================= */
     .cover-screen {
       position: fixed;
@@ -111,9 +112,9 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(155, 27, 38, 0.38) 0%, rgba(74, 14, 23, 0.72) 45%, rgba(18, 16, 17, 0.98) 85%);
       overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(158, 17, 34, 0.4) 0%, rgba(94, 11, 21, 0.72) 45%, rgba(20, 18, 20, 0.98) 84%);
       transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -126,44 +127,44 @@
     .cover-card {
       position: relative;
       width: 100%;
-      max-width: 386px;
+      max-width: 390px;
       margin: auto;
-      padding: 24px 22px 20px;
-      border-radius: 26px;
+      padding: 26px 22px 22px;
+      border-radius: 28px;
       text-align: center;
       color: var(--ink-dark);
       background: linear-gradient(168deg, #FFFDF9 0%, var(--cream) 58%, var(--cream-warm) 100%);
       box-shadow:
-        0 28px 66px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(212, 175, 55, 0.55),
-        inset 0 0 0 7px rgba(250, 245, 238, 0.94),
-        inset 0 0 0 8px rgba(212, 175, 55, 0.28);
+        0 28px 68px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(201, 162, 77, 0.6),
+        inset 0 0 0 7px rgba(251, 247, 240, 0.94),
+        inset 0 0 0 8px rgba(201, 162, 77, 0.28);
     }
 
-    /* Esquinas doradas en escuadra */
-    .corner-accent {
+    /* Escuadras doradas en las 4 esquinas */
+    .corner-bracket {
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(212, 175, 55, 0.78);
+      width: 15px;
+      height: 15px;
+      border-color: rgba(201, 162, 77, 0.8);
       border-style: solid;
       pointer-events: none;
     }
-    .corner-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 3px; }
-    .corner-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 3px; }
-    .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 3px; }
-    .corner-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 3px; }
+    .cb-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 3px; }
+    .cb-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 3px; }
+    .cb-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 3px; }
+    .cb-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 3px; }
 
-    /* Emblema regalo negro mate y rojo */
+    /* Ícono superior: cuadrado negro mate con regalo rojo/dorado y punto rojo */
     .cover-emblem {
       position: relative;
-      width: 50px;
-      height: 50px;
-      margin: 0 auto 12px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #272123 0%, var(--obsidian) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.62);
-      box-shadow: 0 8px 18px rgba(18, 16, 17, 0.25);
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--black-soft) 0%, var(--black-matte) 100%);
+      border: 1px solid rgba(201, 162, 77, 0.65);
+      box-shadow: 0 10px 22px rgba(20, 18, 20, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -173,18 +174,19 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
-      background: var(--crimson-bright);
-      border: 2px solid var(--cream);
+      background: var(--red-bright);
+      border: 2.5px solid var(--cream);
+      box-shadow: 0 2px 6px rgba(158, 17, 34, 0.5);
     }
 
     .cover-eyebrow {
-      margin: 0 0 6px;
-      font-size: 10px;
+      margin: 0 0 7px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold-dark);
     }
@@ -192,9 +194,9 @@
     .cover-title {
       margin: 0 0 6px;
       font-family: var(--font-serif);
-      font-size: clamp(38px, 10.5vw, 46px);
+      font-size: clamp(40px, 11vw, 48px);
       line-height: 1.04;
-      color: var(--obsidian);
+      color: var(--black-matte);
       display: inline-block;
       padding: 2px 10px;
     }
@@ -202,30 +204,31 @@
     .cover-title-para {
       font-style: italic;
       font-weight: 400;
+      color: var(--black-matte);
     }
 
     .cover-title-airi {
       font-weight: 800;
-      color: var(--crimson);
+      color: var(--red-deep);
     }
 
     .cover-subtitle {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       font-size: 14px;
       font-weight: 500;
       color: var(--ink-muted);
-      line-height: 1.38;
+      line-height: 1.4;
     }
 
-    /* Marco fotográfico compacto con ribete dorado */
+    /* Marco fotográfico compacto y elegante con borde dorado */
     .cover-photo-frame {
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
       padding: 6px;
       border-radius: 18px;
       background: #FFFDF9;
-      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border: 1.5px solid rgba(201, 162, 77, 0.72);
       box-shadow:
-        0 12px 26px rgba(26, 19, 21, 0.14),
+        0 14px 28px rgba(24, 19, 22, 0.14),
         inset 0 0 0 1px rgba(255, 255, 255, 0.9);
     }
 
@@ -233,10 +236,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      max-height: 196px;
+      max-height: 200px;
       border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(155deg, var(--burgundy) 0%, var(--obsidian) 100%);
+      background: linear-gradient(155deg, var(--burgundy) 0%, var(--black-matte) 100%);
     }
 
     .cover-photo-img {
@@ -253,55 +256,56 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
       text-align: center;
       color: var(--cream);
       background:
-        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, transparent 65%),
-        linear-gradient(155deg, var(--burgundy) 0%, #240A10 58%, var(--obsidian) 100%);
+        radial-gradient(circle at 50% 25%, rgba(223, 192, 112, 0.2) 0%, transparent 65%),
+        linear-gradient(155deg, var(--burgundy) 0%, #24080E 60%, var(--black-matte) 100%);
     }
 
-    .fallback-circle {
-      width: 42px;
-      height: 42px;
+    .fallback-emblem {
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(223, 192, 112, 0.58);
+      color: var(--gold-pale);
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
-      color: var(--gold-light);
     }
 
-    .fallback-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-light);
+    .fallback-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold-pale);
     }
 
-    .fallback-sub {
+    .fallback-path {
       font-size: 10.5px;
-      color: rgba(250, 245, 238, 0.72);
+      color: rgba(251, 247, 240, 0.68);
       margin-top: 3px;
     }
 
-    /* Botón dorado champán ÁBRELO */
+    /* Botón dorado champán prominente */
     .btn-gold {
       width: 100%;
       min-height: 52px;
       padding: 15px 24px;
       border-radius: 16px;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 48%, #B78A22 100%);
-      color: #1A0B0E;
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-light) 32%, var(--gold) 70%, #AE8327 100%);
+      color: #190B0E;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       box-shadow:
-        0 10px 26px rgba(183, 138, 34, 0.38),
-        0 3px 0 #8E6917,
-        inset 0 1px 1px rgba(255, 252, 232, 0.9);
+        0 10px 26px rgba(174, 131, 39, 0.36),
+        0 3px 0 #8A6518,
+        inset 0 1px 1px rgba(255, 253, 238, 0.92);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
       touch-action: manipulation;
     }
@@ -313,24 +317,24 @@
 
     .btn-gold:active {
       transform: translateY(2px);
-      box-shadow: 0 4px 12px rgba(183, 138, 34, 0.3), 0 1px 0 #8E6917;
+      box-shadow: 0 4px 12px rgba(174, 131, 39, 0.28), 0 1px 0 #8A6518;
     }
 
     .cover-footer {
-      margin: 13px 0 0;
-      font-size: 11px;
+      margin: 14px 0 0;
+      font-size: 11.5px;
       color: #7D6A70;
       letter-spacing: 0.03em;
     }
 
     /* =========================================================================
-       4. PANTALLA 2: TABLERO DEL CALENDARIO (CUADRÍCULA BENTO 4×8 SIN HUECOS)
+       4. TABLERO DEL CALENDARIO (CUADRÍCULA BENTO SIN HUECOS)
        ========================================================================= */
     .board-app {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 468px;
+      max-width: 472px;
       margin: 0 auto;
       padding: 18px 14px 96px;
       min-height: 100vh;
@@ -351,12 +355,12 @@
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 36px;
-      padding: 7px 12px;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.07);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(251, 247, 240, 0.07);
+      border: 1px solid rgba(201, 162, 77, 0.34);
       color: var(--cream);
       font-size: 11.5px;
       font-weight: 600;
@@ -365,14 +369,14 @@
     }
 
     .btn-back-cover:hover {
-      background: rgba(250, 245, 238, 0.14);
-      border-color: rgba(212, 175, 55, 0.58);
+      background: rgba(251, 247, 240, 0.14);
+      border-color: rgba(223, 192, 112, 0.62);
     }
 
     .board-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(28px, 7.6vw, 35px);
+      font-size: clamp(29px, 7.8vw, 36px);
       line-height: 1.06;
       text-align: center;
       color: var(--cream);
@@ -383,7 +387,7 @@
     .board-title-para {
       font-style: italic;
       font-weight: 400;
-      color: #F3E8DB;
+      color: #F4EAE0;
     }
 
     .board-title-airi {
@@ -392,17 +396,17 @@
     }
 
     .board-title-heart {
-      color: var(--crimson-bright);
-      font-size: 0.72em;
+      color: var(--red-bright);
+      font-size: 0.7em;
       margin-left: 4px;
     }
 
     .board-meta {
-      margin-top: 9px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       text-align: center;
     }
 
@@ -410,10 +414,10 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.06);
-      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: rgba(251, 247, 240, 0.06);
+      border: 1px solid rgba(201, 162, 77, 0.28);
       font-size: 11.5px;
       font-weight: 600;
       color: var(--cream);
@@ -423,51 +427,51 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--crimson-bright);
-      box-shadow: 0 0 8px rgba(185, 28, 28, 0.85);
+      background: var(--red-bright);
+      box-shadow: 0 0 8px rgba(185, 28, 46, 0.9);
     }
 
     .date-status-text {
       margin: 0;
       font-size: 11px;
       font-weight: 500;
-      color: rgba(242, 218, 142, 0.82);
-      letter-spacing: 0.03em;
+      color: rgba(223, 192, 112, 0.88);
+      letter-spacing: 0.02em;
     }
 
-    /* Cuadrícula Bento exacta: 4 columnas × 8 filas (32 celdas = 24 cajas sin huecos) */
+    /* Cuadrícula Bento exacta: 4 columnas × 7 filas + fila 8 panorámica para el Día 24 (cero huecos) */
     .advent-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(8, 86px);
+      grid-template-rows: repeat(7, 86px) 128px;
       gap: 9px;
       width: 100%;
     }
 
     @media (min-width: 400px) {
       .advent-grid {
-        grid-template-rows: repeat(8, 94px);
+        grid-template-rows: repeat(7, 94px) 136px;
         gap: 10px;
       }
     }
 
     @media (min-width: 500px) {
       .advent-grid {
-        grid-template-rows: repeat(8, 102px);
+        grid-template-rows: repeat(7, 102px) 144px;
         gap: 11px;
       }
     }
 
     /* =========================================================================
-       5. CAJAS DE REGALO CON LAZOS DE SATÍN Y MOÑO
+       5. CAJAS DE REGALO (CINTAS DE SATÍN, MOÑO Y ESTADOS)
        ========================================================================= */
     .gift-box {
       position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: flex-start;
-      padding: 8px 10px;
-      border-radius: 14px;
+      padding: 9px 11px;
+      border-radius: 15px;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
@@ -484,7 +488,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.22) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%, rgba(0, 0, 0, 0.24) 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -493,84 +497,85 @@
       transform: translateY(-2px) scale(1.015);
       box-shadow:
         0 12px 24px rgba(0, 0, 0, 0.58),
-        0 0 0 1px rgba(212, 175, 55, 0.48);
+        0 0 0 1px rgba(223, 192, 112, 0.5);
     }
 
     .gift-box:active {
       transform: scale(0.96);
     }
 
-    /* Variantes de color */
+    /* Variantes de color de la paleta Navidad de Gala */
     .theme-rojo {
-      background: linear-gradient(145deg, var(--crimson-bright) 0%, var(--crimson-deep) 100%);
-      --ribbon-v: linear-gradient(90deg, #B88F24 0%, var(--gold-light) 50%, #A9801D 100%);
-      --ribbon-h: linear-gradient(180deg, #B88F24 0%, var(--gold-light) 50%, #A9801D 100%);
-      --bow-main: #E7CA6F;
-      --bow-shade: #9E771A;
+      background: linear-gradient(145deg, var(--red-bright) 0%, var(--red-dark) 100%);
+      --ribbon-v: linear-gradient(90deg, #B58C31 0%, var(--gold-pale) 50%, #A47B24 100%);
+      --ribbon-h: linear-gradient(180deg, #B58C31 0%, var(--gold-pale) 50%, #A47B24 100%);
+      --bow-main: #E7CC7D;
+      --bow-shade: #9E7722;
       --num-color: var(--cream);
     }
 
     .theme-rubi {
-      background: linear-gradient(145deg, #C82030 0%, var(--crimson) 100%);
-      --ribbon-v: linear-gradient(90deg, #E5D7C6 0%, #FFFBF5 50%, #D9C7B2 100%);
-      --ribbon-h: linear-gradient(180deg, #E5D7C6 0%, #FFFBF5 50%, #D9C7B2 100%);
-      --bow-main: #F7EFE5;
+      background: linear-gradient(145deg, #C72034 0%, var(--red-deep) 100%);
+      --ribbon-v: linear-gradient(90deg, #E8DCCB 0%, #FFFDF9 50%, #DBC9B5 100%);
+      --ribbon-h: linear-gradient(180deg, #E8DCCB 0%, #FFFDF9 50%, #DBC9B5 100%);
+      --bow-main: #FAF3E9;
       --bow-shade: #CEBBA6;
-      --num-color: #FFFBF7;
+      --num-color: #FFFDF9;
     }
 
     .theme-negro-rojo {
-      background: linear-gradient(145deg, #252022 0%, var(--obsidian) 100%);
-      border-color: rgba(212, 175, 55, 0.3);
-      --ribbon-v: linear-gradient(90deg, var(--crimson-deep) 0%, #D32232 50%, #750B15 100%);
-      --ribbon-h: linear-gradient(180deg, var(--crimson-deep) 0%, #D32232 50%, #750B15 100%);
-      --bow-main: #C31B29;
-      --bow-shade: #750A14;
+      background: linear-gradient(145deg, #272227 0%, var(--black-matte) 100%);
+      border-color: rgba(201, 162, 77, 0.3);
+      --ribbon-v: linear-gradient(90deg, var(--red-dark) 0%, #D12136 50%, #740A17 100%);
+      --ribbon-h: linear-gradient(180deg, var(--red-dark) 0%, #D12136 50%, #740A17 100%);
+      --bow-main: #C31B2E;
+      --bow-shade: #750A16;
       --num-color: var(--cream);
     }
 
     .theme-negro-oro {
-      background: linear-gradient(145deg, #282224 0%, var(--obsidian-card) 100%);
-      border-color: rgba(212, 175, 55, 0.32);
-      --ribbon-v: linear-gradient(90deg, #B08722 0%, var(--gold-light) 50%, #9E761A 100%);
-      --ribbon-h: linear-gradient(180deg, #B08722 0%, var(--gold-light) 50%, #9E761A 100%);
-      --bow-main: #E5C86B;
-      --bow-shade: #987119;
-      --num-color: var(--gold-light);
+      background: linear-gradient(145deg, #2B252A 0%, var(--black-soft) 100%);
+      border-color: rgba(201, 162, 77, 0.34);
+      --ribbon-v: linear-gradient(90deg, #AE8529 0%, var(--gold-pale) 50%, #997220 100%);
+      --ribbon-h: linear-gradient(180deg, #AE8529 0%, var(--gold-pale) 50%, #997220 100%);
+      --bow-main: #E4C776;
+      --bow-shade: #987120;
+      --num-color: var(--gold-pale);
     }
 
     .theme-borgona {
-      background: linear-gradient(145deg, #62111D 0%, var(--burgundy) 100%);
-      border-color: rgba(212, 175, 55, 0.24);
-      --ribbon-v: linear-gradient(90deg, #BA9126 0%, var(--gold-light) 50%, #A67E1D 100%);
-      --ribbon-h: linear-gradient(180deg, #BA9126 0%, var(--gold-light) 50%, #A67E1D 100%);
-      --bow-main: #E6C96E;
-      --bow-shade: #9C751B;
+      background: linear-gradient(145deg, #75111E 0%, var(--burgundy) 100%);
+      border-color: rgba(201, 162, 77, 0.25);
+      --ribbon-v: linear-gradient(90deg, #B78F32 0%, var(--gold-pale) 50%, #A37B24 100%);
+      --ribbon-h: linear-gradient(180deg, #B78F32 0%, var(--gold-pale) 50%, #A37B24 100%);
+      --bow-main: #E6CA79;
+      --bow-shade: #9B7421;
       --num-color: var(--cream);
     }
 
     .theme-crema {
-      background: linear-gradient(145deg, var(--cream) 0%, #E7D8C5 100%);
-      border-color: rgba(255, 255, 255, 0.72);
-      --ribbon-v: linear-gradient(90deg, #860D19 0%, var(--crimson-bright) 50%, #780A15 100%);
-      --ribbon-h: linear-gradient(180deg, #860D19 0%, var(--crimson-bright) 50%, #780A15 100%);
-      --bow-main: #AE1422;
-      --bow-shade: #700812;
+      background: linear-gradient(145deg, var(--cream) 0%, #E7D9C6 100%);
+      border-color: rgba(255, 255, 255, 0.74);
+      --ribbon-v: linear-gradient(90deg, #860D1C 0%, var(--red-bright) 50%, #780A17 100%);
+      --ribbon-h: linear-gradient(180deg, #860D1C 0%, var(--red-bright) 50%, #780A17 100%);
+      --bow-main: #B11527;
+      --bow-shade: #6F0814;
       --num-color: var(--burgundy);
     }
 
-    /* Caja 24: Grande (2×2) en dorado metálico con brillo animado */
+    /* Caja 24 panorámica dorada en la parte inferior */
     .theme-dorado {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 48%, #AE811D 100%);
-      border: 1.5px solid rgba(255, 249, 224, 0.82);
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-light) 35%, var(--gold) 70%, #A97F23 100%);
+      border: 1.5px solid rgba(255, 250, 228, 0.85);
       box-shadow:
-        0 12px 28px rgba(197, 155, 39, 0.36),
-        inset 0 1px 2px rgba(255, 253, 240, 0.9);
-      --ribbon-v: linear-gradient(90deg, #7C0B16 0%, var(--crimson-bright) 50%, #6F0812 100%);
-      --ribbon-h: linear-gradient(180deg, #7C0B16 0%, var(--crimson-bright) 50%, #6F0812 100%);
-      --bow-main: #A81320;
-      --bow-shade: #6B0811;
-      --num-color: #24070B;
+        0 14px 30px rgba(201, 162, 77, 0.34),
+        inset 0 1px 2px rgba(255, 253, 240, 0.92);
+      --ribbon-v: linear-gradient(90deg, #7B0B18 0%, var(--red-bright) 50%, #6D0814 100%);
+      --ribbon-h: linear-gradient(180deg, #7B0B18 0%, var(--red-bright) 50%, #6D0814 100%);
+      --bow-main: #AA1425;
+      --bow-shade: #6A0813;
+      --num-color: #24060B;
+      padding: 14px 16px;
     }
 
     .theme-dorado::after {
@@ -578,9 +583,9 @@
       position: absolute;
       top: -50%;
       left: -120%;
-      width: 72%;
+      width: 64%;
       height: 200%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 253, 236, 0.46) 50%, transparent 100%);
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 253, 238, 0.48) 50%, transparent 100%);
       transform: rotate(15deg);
       animation: goldShimmer 4.8s ease-in-out infinite;
       pointer-events: none;
@@ -592,7 +597,7 @@
       100% { left: 165%; }
     }
 
-    /* Cintas y moño */
+    /* Cintas de satín y moño central */
     .ribbon-v {
       position: absolute;
       top: 0;
@@ -604,6 +609,7 @@
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.32);
       z-index: 2;
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .ribbon-h {
@@ -617,6 +623,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
       z-index: 2;
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .theme-dorado .ribbon-v { width: 15px; }
@@ -632,6 +639,7 @@
       z-index: 3;
       pointer-events: none;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38));
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .theme-dorado .ribbon-bow {
@@ -639,43 +647,66 @@
       height: 48px;
     }
 
+    /* Efecto sutil de cinta abierta cuando la caja ya fue abierta */
+    .gift-box.is-opened .ribbon-v,
+    .gift-box.is-opened .ribbon-h {
+      opacity: 0.42;
+    }
+
+    .gift-box.is-opened .ribbon-bow {
+      opacity: 0.52;
+      transform: translate(-50%, -50%) scale(0.86);
+    }
+
     .day-num {
       position: relative;
       z-index: 4;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 20px;
+      font-size: 21px;
       line-height: 1;
       color: var(--num-color);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.36);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
     }
 
     .theme-crema .day-num,
     .theme-dorado .day-num {
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .theme-dorado .day-num {
-      font-size: 42px;
-      line-height: 0.92;
+      font-size: 38px;
+      line-height: 0.94;
       letter-spacing: -0.02em;
     }
 
     .box-top-label {
       position: absolute;
-      top: 9px;
-      left: 11px;
-      right: 28px;
+      top: 12px;
+      left: 16px;
       z-index: 4;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--burgundy);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    /* Insignias de estado en esquina superior derecha */
+    .box-sub-label {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      z-index: 4;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      font-weight: 600;
+      color: #460B13;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Insignias de estado (candado / check de abierta) */
     .box-badge {
       position: absolute;
       top: 7px;
@@ -689,21 +720,26 @@
     }
 
     .box-badge-locked {
-      width: 21px;
-      height: 21px;
-      background: rgba(14, 10, 12, 0.5);
-      border: 1px solid rgba(242, 218, 142, 0.3);
-      color: var(--gold-light);
+      width: 22px;
+      height: 22px;
+      background: rgba(20, 14, 17, 0.56);
+      border: 1px solid rgba(223, 192, 112, 0.34);
+      color: var(--gold-pale);
       backdrop-filter: blur(2px);
     }
 
     .box-badge-opened {
-      width: 22px;
-      height: 22px;
-      background: rgba(18, 14, 16, 0.84);
-      border: 1.5px solid var(--gold);
-      color: var(--gold-light);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      width: 23px;
+      height: 23px;
+      background: rgba(20, 16, 19, 0.88);
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-pale);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .theme-dorado .box-badge {
+      top: 10px;
+      right: 12px;
     }
 
     .gift-box.is-locked {
@@ -711,25 +747,25 @@
     }
 
     .gift-box.is-available {
-      animation: availableGlow 2.6s ease-in-out infinite;
+      animation: availablePulse 2.5s ease-in-out infinite;
     }
 
-    @keyframes availableGlow {
+    @keyframes availablePulse {
       0%, 100% {
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 0 0 1.5px rgba(242, 218, 142, 0.58), 0 0 12px rgba(212, 175, 55, 0.22);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 0 0 1.5px rgba(245, 229, 180, 0.62), 0 0 14px rgba(201, 162, 77, 0.25);
       }
       50% {
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.56), 0 0 0 2.5px rgba(242, 218, 142, 0.95), 0 0 24px rgba(212, 175, 55, 0.45);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.56), 0 0 0 2.5px rgba(245, 229, 180, 0.96), 0 0 24px rgba(223, 192, 112, 0.52);
       }
     }
 
     .gift-box.is-opened {
       box-shadow:
         0 6px 14px rgba(0, 0, 0, 0.42),
-        inset 0 0 0 1.5px rgba(212, 175, 55, 0.52);
+        inset 0 0 0 1.5px rgba(223, 192, 112, 0.55);
     }
 
-    @keyframes shakeNoCheat {
+    @keyframes shakeLocked {
       0%, 100% { transform: translateX(0) rotate(0deg); }
       18% { transform: translateX(-5px) rotate(-2deg); }
       36% { transform: translateX(5px) rotate(2deg); }
@@ -739,33 +775,33 @@
     }
 
     .gift-box.is-shaking {
-      animation: shakeNoCheat 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+      animation: shakeLocked 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
     }
 
     .board-footer {
       text-align: center;
       margin-top: 22px;
       font-size: 11px;
-      color: rgba(250, 245, 238, 0.42);
+      color: rgba(251, 247, 240, 0.44);
       letter-spacing: 0.03em;
     }
 
     /* =========================================================================
-       6. PÍLDORA FLOTANTE DE MODO PRUEBA (100% OCULTA PARA AIRI POR DEFECTO)
+       6. PÍLDORA FLOTANTE DE MODO PRUEBA (OCULTA POR DEFECTO)
        ========================================================================= */
     .preview-pill-bar {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 55;
+      z-index: 60;
       display: inline-flex;
       align-items: center;
       gap: 12px;
       padding: 8px 10px 8px 16px;
       border-radius: 999px;
-      background: rgba(18, 16, 17, 0.94);
-      border: 1px solid rgba(212, 175, 55, 0.58);
+      background: rgba(20, 18, 20, 0.95);
+      border: 1px solid rgba(223, 192, 112, 0.62);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -777,7 +813,7 @@
       gap: 8px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--gold-light);
+      color: var(--gold-pale);
       white-space: nowrap;
     }
 
@@ -790,9 +826,10 @@
     }
 
     .btn-exit-preview {
+      min-height: 32px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--crimson);
+      background: var(--red-deep);
       color: var(--cream);
       font-size: 11.5px;
       font-weight: 700;
@@ -801,7 +838,7 @@
       touch-action: manipulation;
     }
 
-    .btn-exit-preview:hover { background: var(--crimson-bright); }
+    .btn-exit-preview:hover { background: var(--red-bright); }
     .btn-exit-preview:active { transform: scale(0.95); }
 
     /* =========================================================================
@@ -810,12 +847,12 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 70;
+      z-index: 75;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      background: rgba(9, 6, 7, 0.86);
+      background: rgba(10, 7, 9, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 1;
@@ -829,14 +866,14 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 430px;
+      max-width: 432px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       border-radius: 26px;
-      background: linear-gradient(180deg, #1E1316 0%, var(--obsidian) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      background: linear-gradient(180deg, #211418 0%, var(--black-matte) 100%);
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.86);
       overflow: hidden;
       transform: translateY(0) scale(1);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
@@ -853,7 +890,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 14px 18px 12px;
-      border-bottom: 1px solid rgba(250, 245, 238, 0.08);
+      border-bottom: 1px solid rgba(251, 247, 240, 0.08);
     }
 
     .modal-pill {
@@ -861,9 +898,9 @@
       align-items: center;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(155, 27, 38, 0.28);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      color: var(--gold-light);
+      background: rgba(158, 17, 34, 0.28);
+      border: 1px solid rgba(201, 162, 77, 0.44);
+      color: var(--gold-pale);
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -874,7 +911,7 @@
       width: 38px;
       height: 38px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.08);
+      background: rgba(251, 247, 240, 0.08);
       color: var(--cream);
       font-size: 22px;
       line-height: 1;
@@ -885,7 +922,7 @@
       touch-action: manipulation;
     }
 
-    .modal-close-btn:hover { background: rgba(250, 245, 238, 0.18); }
+    .modal-close-btn:hover { background: rgba(251, 247, 240, 0.18); }
 
     .modal-body {
       padding: 20px 18px;
@@ -895,7 +932,7 @@
 
     .modal-body::-webkit-scrollbar { width: 5px; }
     .modal-body::-webkit-scrollbar-thumb {
-      background: rgba(212, 175, 55, 0.35);
+      background: rgba(201, 162, 77, 0.38);
       border-radius: 999px;
     }
 
@@ -905,30 +942,30 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 18px;
-      border-top: 1px solid rgba(250, 245, 238, 0.08);
+      border-top: 1px solid rgba(251, 247, 240, 0.08);
       background: rgba(0, 0, 0, 0.24);
     }
 
     .modal-footer-note {
       font-size: 11px;
-      color: rgba(250, 245, 238, 0.65);
+      color: rgba(251, 247, 240, 0.65);
       line-height: 1.3;
     }
 
     .btn-modal-done {
-      padding: 9px 14px;
+      min-height: 36px;
+      padding: 8px 14px;
       border-radius: 12px;
-      background: rgba(250, 245, 238, 0.1);
-      color: var(--gold-light);
+      background: rgba(251, 247, 240, 0.1);
+      color: var(--gold-pale);
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       touch-action: manipulation;
     }
 
-    .btn-modal-done:hover { background: rgba(250, 245, 238, 0.18); }
+    .btn-modal-done:hover { background: rgba(251, 247, 240, 0.18); }
 
-    /* Plantillas internas del modal */
     .modal-stack {
       display: flex;
       flex-direction: column;
@@ -948,19 +985,19 @@
     .modal-message-box {
       padding: 15px 16px;
       border-radius: 16px;
-      background: rgba(250, 245, 238, 0.05);
-      border: 1px solid rgba(250, 245, 238, 0.09);
+      background: rgba(251, 247, 240, 0.05);
+      border: 1px solid rgba(251, 247, 240, 0.1);
       font-size: 13.5px;
-      line-height: 1.62;
-      color: #F2E7DA;
+      line-height: 1.64;
+      color: #F3E9DC;
       text-align: center;
     }
 
-    /* --- Polaroid (Día 1: photo_audio) --- */
+    /* --- Polaroid (photo_audio y photo) --- */
     .polaroid-wrap {
       position: relative;
       width: 100%;
-      max-width: 332px;
+      max-width: 334px;
       margin: 8px auto 0;
     }
 
@@ -972,7 +1009,7 @@
       width: 82px;
       height: 22px;
       border-radius: 3px;
-      background: rgba(212, 175, 55, 0.56);
+      background: rgba(201, 162, 77, 0.58);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
       z-index: 4;
       pointer-events: none;
@@ -982,7 +1019,7 @@
       background: #FFFDF9;
       padding: 12px 12px 18px;
       border-radius: 6px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
       transform: rotate(-1deg);
     }
 
@@ -992,7 +1029,7 @@
       aspect-ratio: 4 / 3;
       border-radius: 3px;
       overflow: hidden;
-      background: #231317;
+      background: #231418;
     }
 
     .polaroid-img {
@@ -1011,7 +1048,7 @@
       padding: 16px;
       text-align: center;
       color: var(--cream);
-      background: linear-gradient(155deg, var(--burgundy) 0%, var(--crimson) 52%, #B68436 100%);
+      background: linear-gradient(155deg, var(--burgundy) 0%, var(--red-deep) 52%, #B48334 100%);
     }
 
     .polaroid-caption {
@@ -1024,13 +1061,68 @@
       color: #261419;
     }
 
-    /* --- Reproductor HTML5 Real --- */
+    /* --- Tarjeta dedicada de Nota de Voz (audio) --- */
+    .voice-hero-card {
+      padding: 22px 16px 18px;
+      border-radius: 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(158, 17, 34, 0.34) 0%, rgba(29, 26, 29, 0.92) 72%);
+      border: 1px solid rgba(201, 162, 77, 0.42);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .voice-emblem-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--red-bright) 0%, var(--burgundy) 100%);
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 10px 24px rgba(158, 17, 34, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+    }
+
+    .voice-emblem-ring::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(223, 192, 112, 0.42);
+      opacity: 0.45;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .voice-hero-card.is-playing .voice-emblem-ring::after {
+      animation: voicePulseRing 1.5s ease-out infinite;
+    }
+
+    @keyframes voicePulseRing {
+      0% { transform: scale(0.95); opacity: 0.78; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    .voice-kicker {
+      margin: 0 0 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* --- Reproductor HTML5 Personalizado (photo_audio y audio) --- */
     .audio-player-card {
       border-radius: 18px;
       padding: 14px 15px;
-      background: linear-gradient(155deg, #23161A 0%, #140E10 100%);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: linear-gradient(155deg, #25171C 0%, #150F12 100%);
+      border: 1px solid rgba(201, 162, 77, 0.44);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      text-align: left;
     }
 
     .audio-player-row {
@@ -1040,17 +1132,17 @@
     }
 
     .audio-play-btn {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 999px;
-      background: linear-gradient(145deg, var(--crimson-bright) 0%, var(--crimson) 100%);
-      border: 1.5px solid rgba(242, 218, 142, 0.58);
+      background: linear-gradient(145deg, var(--red-bright) 0%, var(--red-deep) 100%);
+      border: 1.5px solid rgba(245, 229, 180, 0.65);
       color: var(--cream);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(155, 27, 38, 0.45);
+      box-shadow: 0 6px 16px rgba(158, 17, 34, 0.48);
       transition: transform 0.16s ease, filter 0.16s ease;
       touch-action: manipulation;
     }
@@ -1071,7 +1163,7 @@
     .audio-label {
       font-size: 12px;
       font-weight: 700;
-      color: var(--gold-light);
+      color: var(--gold-pale);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1080,7 +1172,7 @@
     .audio-timer {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(250, 245, 238, 0.75);
+      color: rgba(251, 247, 240, 0.78);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -1090,26 +1182,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 3px;
-      height: 22px;
+      height: 24px;
       margin-bottom: 8px;
     }
 
     .eq-bar {
       width: 3px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--gold-light) 0%, var(--crimson-bright) 100%);
+      background: linear-gradient(180deg, var(--gold-pale) 0%, var(--red-bright) 100%);
       opacity: 0.34;
       transition: opacity 0.2s ease;
     }
 
     .audio-player-card.is-playing .eq-bar {
       opacity: 1;
-      animation: eqPulse 0.65s ease-in-out infinite alternate;
+      animation: eqBounce 0.64s ease-in-out infinite alternate;
     }
 
-    @keyframes eqPulse {
+    @keyframes eqBounce {
       0% { transform: scaleY(0.32); }
-      100% { transform: scaleY(1.14); }
+      100% { transform: scaleY(1.15); }
     }
 
     .audio-range {
@@ -1120,10 +1212,10 @@
       border-radius: 999px;
       background: linear-gradient(
         90deg,
-        var(--crimson-bright) 0%,
-        var(--gold) var(--seek-pct, 0%),
-        rgba(250, 245, 238, 0.16) var(--seek-pct, 0%),
-        rgba(250, 245, 238, 0.16) 100%
+        var(--red-bright) 0%,
+        var(--gold-light) var(--seek-pct, 0%),
+        rgba(251, 247, 240, 0.16) var(--seek-pct, 0%),
+        rgba(251, 247, 240, 0.16) 100%
       );
       outline: none;
       cursor: pointer;
@@ -1132,42 +1224,42 @@
     .audio-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 999px;
-      background: var(--gold-light);
-      border: 2px solid var(--crimson);
+      background: var(--gold-pale);
+      border: 2px solid var(--red-deep);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     .audio-range::-moz-range-thumb {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 999px;
-      background: var(--gold-light);
-      border: 2px solid var(--crimson);
+      background: var(--gold-pale);
+      border: 2px solid var(--red-deep);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     .audio-error-note {
       margin: 10px 0 0;
       padding-top: 8px;
-      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+      border-top: 1px dashed rgba(201, 162, 77, 0.28);
       font-size: 11px;
-      color: rgba(242, 218, 142, 0.85);
+      color: rgba(245, 229, 180, 0.88);
       text-align: center;
     }
 
-    /* --- Canción con Disco de Vinilo Giratorio (Día 2: song) --- */
+    /* --- Canción con Disco de Vinilo Giratorio (song) --- */
     .vinyl-card {
       width: 100%;
-      max-width: 334px;
+      max-width: 336px;
       margin: 0 auto;
       padding: 24px 18px 20px;
       border-radius: 22px;
       text-align: center;
-      background: linear-gradient(180deg, #2D0912 0%, #170B0E 65%, #11090B 100%);
-      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: linear-gradient(180deg, #320913 0%, #190C10 65%, #120B0D 100%);
+      border: 1px solid rgba(201, 162, 77, 0.36);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52);
     }
 
@@ -1186,8 +1278,16 @@
       to { transform: rotate(360deg); }
     }
 
+    .vinyl-song-name {
+      margin: 15px 0 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
     .vinyl-artist {
-      margin: 5px 0 0;
+      margin: 4px 0 0;
       font-size: 13px;
       font-weight: 600;
       color: var(--gold-light);
@@ -1197,11 +1297,11 @@
       margin-top: 12px;
       font-size: 11.5px;
       font-weight: 600;
-      color: rgba(250, 245, 238, 0.8);
-      padding: 6px 13px;
+      color: rgba(251, 247, 240, 0.82);
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.08);
-      border: 1px solid rgba(250, 245, 238, 0.1);
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(251, 247, 240, 0.12);
     }
 
     .btn-crimson-link {
@@ -1214,21 +1314,21 @@
       margin-top: 16px;
       padding: 12px 18px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson) 100%);
-      border: 1px solid rgba(242, 218, 142, 0.38);
+      background: linear-gradient(135deg, var(--red-bright) 0%, var(--red-deep) 100%);
+      border: 1px solid rgba(245, 229, 180, 0.42);
       color: var(--cream);
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      box-shadow: 0 10px 22px rgba(155, 27, 38, 0.44);
+      box-shadow: 0 10px 22px rgba(158, 17, 34, 0.44);
       transition: filter 0.18s ease, transform 0.18s ease;
     }
 
     .btn-crimson-link:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* --- Vale Canjeable (Día 3: voucher) --- */
+    /* --- Vale Canjeable (voucher) --- */
     .ticket-card {
       position: relative;
       padding: 26px 22px 22px;
@@ -1247,7 +1347,7 @@
       width: 24px;
       height: 24px;
       border-radius: 999px;
-      background: #170F12;
+      background: #181013;
       border: 2px solid var(--gold);
       transform: translateY(-50%);
     }
@@ -1260,8 +1360,8 @@
       gap: 6px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(155, 27, 38, 0.12);
-      color: var(--crimson);
+      background: rgba(158, 17, 34, 0.12);
+      color: var(--red-deep);
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.2em;
@@ -1283,28 +1383,30 @@
       margin: 0 0 15px;
       font-size: 13px;
       color: #5C434A;
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     .ticket-code {
       padding-top: 12px;
-      border-top: 1.5px dashed rgba(155, 27, 38, 0.28);
+      border-top: 1.5px dashed rgba(158, 17, 34, 0.28);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.22em;
-      color: var(--crimson);
+      color: var(--red-deep);
       margin: 0;
     }
 
+    /* Sello ¡PROMETIDO! en rojo intenso y dorado */
     .voucher-stamp {
       position: absolute;
       top: 14px;
       right: 14px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
-      border: 2.5px solid #147A4B;
-      background: rgba(255, 253, 248, 0.94);
-      color: #147A4B;
+      border: 2.5px solid var(--red-deep);
+      box-shadow: 0 0 0 1.5px var(--gold), 0 4px 12px rgba(158, 17, 34, 0.24);
+      background: rgba(255, 253, 248, 0.96);
+      color: var(--red-deep);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.16em;
@@ -1324,16 +1426,16 @@
       min-height: 50px;
       padding: 13px 18px;
       border-radius: 15px;
-      background: #17412E;
-      border: 1px solid #2F7D5A;
-      color: #B4F4D5;
+      background: rgba(158, 17, 34, 0.24);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-pale);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    /* --- Carta Romántica (Día 4: letter) --- */
+    /* --- Carta Romántica (letter) --- */
     .letter-wrap {
       position: relative;
       padding-top: 12px;
@@ -1346,19 +1448,19 @@
       height: 22px;
       margin: 0 auto -11px;
       border-radius: 999px;
-      background: radial-gradient(circle at 35% 35%, #FFF4CE 0%, var(--gold) 55%, var(--gold-dark) 100%);
-      border: 1.5px solid rgba(255, 245, 212, 0.92);
+      background: radial-gradient(circle at 35% 35%, #FFF6D6 0%, var(--gold-light) 48%, var(--gold-dark) 100%);
+      border: 1.5px solid rgba(255, 248, 224, 0.94);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
     }
 
     .letter-sheet {
       padding: 26px 22px 24px;
       border-radius: 15px;
-      color: #2B181E;
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #2A171D;
+      border: 1px solid rgba(201, 162, 77, 0.46);
       background:
-        repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(212, 175, 55, 0.14) 28px),
-        linear-gradient(165deg, #FFFDF8 0%, #F5EAD7 100%);
+        repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(201, 162, 77, 0.14) 28px),
+        linear-gradient(165deg, #FFFDF9 0%, #F6ECD9 100%);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
     }
 
@@ -1368,7 +1470,7 @@
       font-weight: 800;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--crimson);
+      color: var(--red-deep);
     }
 
     .letter-title {
@@ -1383,10 +1485,11 @@
 
     .letter-body p {
       margin: 0 0 12px;
-      font-size: 15px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
       line-height: 28px;
       font-weight: 500;
-      color: #362228;
+      color: #342026;
     }
 
     .letter-body p:last-child { margin-bottom: 0; }
@@ -1397,43 +1500,43 @@
       font-family: var(--font-hand);
       font-size: 27px;
       font-weight: 700;
-      color: var(--crimson);
+      color: var(--red-deep);
     }
 
-    /* --- Placeholder limpio (Días 5 al 23) --- */
+    /* --- Placeholder (Días 7–23) --- */
     .placeholder-card {
       text-align: center;
-      padding: 18px 14px;
+      padding: 22px 16px;
       border-radius: 18px;
-      background: rgba(250, 245, 238, 0.04);
-      border: 1px dashed rgba(212, 175, 55, 0.34);
+      background: rgba(251, 247, 240, 0.04);
+      border: 1px dashed rgba(201, 162, 77, 0.36);
     }
 
     .placeholder-icon {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       margin: 0 auto 12px;
       border-radius: 16px;
-      background: rgba(155, 27, 38, 0.22);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-light);
+      background: rgba(158, 17, 34, 0.22);
+      border: 1px solid rgba(201, 162, 77, 0.42);
+      color: var(--gold-pale);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* --- Gran Final Dorado (Día 24) --- */
-    .finale-modal-card {
+    /* --- Día 24: Celebración Dorada (day24) --- */
+    .day24-card {
       padding: 26px 20px;
       border-radius: 20px;
       text-align: center;
       color: #24070B;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 48%, #B2851E 100%);
-      border: 1.5px solid rgba(255, 249, 224, 0.88);
-      box-shadow: 0 18px 40px rgba(197, 155, 39, 0.38);
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-light) 35%, var(--gold) 72%, #AC8122 100%);
+      border: 1.5px solid rgba(255, 250, 228, 0.9);
+      box-shadow: 0 18px 40px rgba(201, 162, 77, 0.38);
     }
 
-    .finale-modal-kicker {
+    .day24-kicker {
       margin: 0 0 6px;
       font-size: 10.5px;
       font-weight: 800;
@@ -1442,7 +1545,7 @@
       color: var(--burgundy);
     }
 
-    .finale-modal-title {
+    .day24-title {
       margin: 0 0 4px;
       font-family: var(--font-serif);
       font-size: 30px;
@@ -1451,23 +1554,23 @@
       color: #23060B;
     }
 
-    .finale-modal-sub {
+    .day24-sub {
       margin: 0 0 15px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #5A1B20;
     }
 
-    .finale-modal-body {
+    .day24-body {
       padding: 15px;
       border-radius: 14px;
-      background: rgba(255, 253, 248, 0.88);
+      background: rgba(255, 253, 248, 0.9);
       font-size: 13.5px;
       line-height: 1.62;
       color: #2C151B;
     }
 
-    .finale-modal-sign {
+    .day24-sign {
       margin: 15px 0 0;
       font-family: var(--font-hand);
       font-size: 27px;
@@ -1477,11 +1580,12 @@
 
     .btn-confetti-again {
       align-self: center;
-      padding: 10px 18px;
+      min-height: 38px;
+      padding: 9px 18px;
       border-radius: 999px;
-      background: rgba(250, 245, 238, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.46);
-      color: var(--gold-light);
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(223, 192, 112, 0.48);
+      color: var(--gold-pale);
       font-size: 12px;
       font-weight: 600;
     }
@@ -1499,8 +1603,8 @@
       max-width: 392px;
       padding: 12px 16px;
       border-radius: 16px;
-      background: rgba(24, 12, 15, 0.96);
-      border: 1px solid rgba(212, 175, 55, 0.58);
+      background: rgba(24, 13, 16, 0.96);
+      border: 1px solid rgba(223, 192, 112, 0.6);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.72);
       text-align: center;
       font-size: 13px;
@@ -1519,7 +1623,7 @@
   </style>
 </head>
 <body>
-  <!-- Lienzos ambientales de polvo dorado y confeti celebratorio -->
+  <!-- Lienzos ambientales de partículas suaves y confeti celebratorio -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
@@ -1528,54 +1632,54 @@
        ======================================================================= -->
   <section id="cover-screen" class="cover-screen" aria-label="Portada del calendario">
     <div class="cover-card">
-      <span class="corner-accent corner-tl" aria-hidden="true"></span>
-      <span class="corner-accent corner-tr" aria-hidden="true"></span>
-      <span class="corner-accent corner-bl" aria-hidden="true"></span>
-      <span class="corner-accent corner-br" aria-hidden="true"></span>
+      <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+      <span class="corner-bracket cb-tr" aria-hidden="true"></span>
+      <span class="corner-bracket cb-bl" aria-hidden="true"></span>
+      <span class="corner-bracket cb-br" aria-hidden="true"></span>
 
-      <!-- Emblema regalo negro mate, rojo y dorado -->
+      <!-- Ícono regalo negro mate con detalle rojo y dorado + punto de notificación -->
       <div class="cover-emblem" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="11" y="26" width="42" height="28" rx="4" fill="#B91C1C" />
-          <rect x="8" y="19" width="48" height="9" rx="3" fill="#9B1B26" />
-          <rect x="28.5" y="19" width="7" height="35" fill="#F2DA8E" />
-          <path d="M32 19C25.5 19 19.5 14.8 21.2 10.4C22.8 6.4 29 9.2 32 15.2C35 9.2 41.2 6.4 42.8 10.4C44.5 14.8 38.5 19 32 19Z" fill="#F2DA8E" />
+          <rect x="11" y="26" width="42" height="28" rx="4" fill="#B91C2E" />
+          <rect x="8" y="19" width="48" height="9" rx="3" fill="#9E1122" />
+          <rect x="28.5" y="19" width="7" height="35" fill="#DFC070" />
+          <path d="M32 19C25.5 19 19.5 14.8 21.2 10.4C22.8 6.4 29 9.2 32 15.2C35 9.2 41.2 6.4 42.8 10.4C44.5 14.8 38.5 19 32 19Z" fill="#DFC070" />
         </svg>
         <span class="cover-emblem-dot"></span>
       </div>
 
       <p class="cover-eyebrow">CALENDARIO DE ADVIENTO · 2026</p>
 
-      <!-- Título con atajo oculto de 5 toques -->
-      <h1 id="cover-secret-title" class="cover-title secret-trigger">
+      <!-- Título con atajo secreto de 5 toques rápidos -->
+      <h1 id="cover-secret-title" class="cover-title secret-title-trigger">
         <span class="cover-title-para">Para </span><span class="cover-title-airi">Airi</span>
       </h1>
 
       <p class="cover-subtitle">Un calendario hecho especialmente para ti</p>
 
-      <!-- Marco fotográfico compacto con ribete dorado -->
+      <!-- Marco de foto compacto con borde dorado -->
       <div class="cover-photo-frame">
         <div class="cover-photo-inner">
           <img
             id="cover-photo-img"
             src="fotos/portada.jpg"
-            alt="Foto de portada para Airi"
+            alt="Portada del calendario para Airi"
             class="cover-photo-img"
           />
           <div id="cover-photo-fallback" class="cover-photo-fallback" hidden>
-            <div class="fallback-circle" aria-hidden="true">
+            <div class="fallback-emblem" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                 <circle cx="12" cy="13" r="4" />
               </svg>
             </div>
-            <span class="fallback-title">Nuestra portada ♥</span>
-            <span class="fallback-sub">fotos/portada.jpg</span>
+            <span class="fallback-label">Nuestra portada ♥</span>
+            <span class="fallback-path">fotos/portada.jpg</span>
           </div>
         </div>
       </div>
 
-      <!-- Botón dorado prominente -->
+      <!-- Botón principal dorado champán -->
       <button id="btn-open-calendar" type="button" class="btn-gold">ÁBRELO</button>
 
       <p class="cover-footer">24 mañanas · del 1 al 24 de diciembre</p>
@@ -1593,12 +1697,11 @@
           <span>Portada</span>
         </button>
 
-        <!-- Título del tablero (también activa el atajo secreto de 5 toques) -->
-        <h2 id="board-secret-title" class="board-title secret-trigger">
+        <!-- Título centrado (también activa el Modo Prueba con 5 toques rápidos) -->
+        <h2 id="board-secret-title" class="board-title secret-title-trigger">
           <span class="board-title-para">Para </span><span class="board-title-airi">Airi</span><span class="board-title-heart">♥</span>
         </h2>
 
-        <!-- Espaciador simétrico -->
         <div aria-hidden="true"></div>
       </div>
 
@@ -1611,7 +1714,7 @@
       </div>
     </header>
 
-    <!-- Cuadrícula Bento 4×8 generada desde JS -->
+    <!-- Cuadrícula Bento 4×8 generada dinámicamente -->
     <section id="advent-grid" class="advent-grid" aria-label="24 cajitas del calendario de adviento"></section>
 
     <footer class="board-footer">
@@ -1620,7 +1723,7 @@
   </main>
 
   <!-- =======================================================================
-       3. PÍLDORA FLOTANTE DE MODO PRUEBA (OCULTA POR DEFECTO)
+       3. PÍLDORA FLOTANTE DE MODO PRUEBA (OCULTA PARA AIRI POR DEFECTO)
        ======================================================================= -->
   <aside id="preview-pill-bar" class="preview-pill-bar" hidden aria-label="Modo Prueba activo">
     <span class="preview-pill-status">
@@ -1655,7 +1758,7 @@
   <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
 
   <!-- =======================================================================
-       JAVASCRIPT: CONFIGURACIÓN FÁCIL DE EDITAR EN GITHUB + LÓGICA COMPLETA
+       JAVASCRIPT: CONFIGURACIÓN DE LOS 24 DÍAS + LÓGICA INTERACTIVA
        ======================================================================= -->
   <script>
     /* =========================================================================
@@ -1666,158 +1769,286 @@
     };
 
     /* =========================================================================
-       CONTENIDO DE LOS 24 DÍAS (EDITA AQUÍ CADA DÍA EN GITHUB)
+       CONTENIDO DE LOS 24 DÍAS (FÁCIL DE EDITAR EN GITHUB)
        -------------------------------------------------------------------------
-       Tipos disponibles ('type'):
-         - 'photo_audio' : Foto Polaroid + Reproductor de audio MP3 real
-         - 'song'        : Disco de vinilo giratorio + mensaje + botón YouTube/Spotify
-         - 'voucher'     : Vale canjeable tipo ticket con sello "¡PROMETIDO!" y confeti
-         - 'letter'      : Carta romántica en papel crema con chincheta dorada
+       Plantillas disponibles ('type'):
+         - 'photo_audio' : Foto estilo Polaroid + Reproductor HTML5 de nota de voz + mensaje
+         - 'song'        : Disco de vinilo giratorio + dedicatoria + botón YouTube/Spotify
+         - 'voucher'     : Vale canjeable con sello "¡PROMETIDO!" y confeti
+         - 'letter'      : Carta en papel crema con chincheta dorada
+         - 'photo'       : Foto estilo Polaroid + mensaje de recuerdo
+         - 'audio'       : Tarjeta dedicada de nota de voz con reproductor HTML5 y ondas animadas
+         - 'day24'       : Celebración especial dorada de Nochebuena con lluvia de confeti
          - 'placeholder' : Tarjeta limpia de "Sorpresa en preparación..."
-         - 'finale'      : Celebración dorada especial del Día 24 con lluvia de confeti
        ========================================================================= */
     const DAYS_DATA = {
       1: {
         type: 'photo_audio',
-        title: 'El inicio de nuestra historia',
+        title: 'Donde todo comenzó',
         photoUrl: 'fotos/dia1.jpg',
         photoCaption: '30/05/2025 · Cuando toda nuestra historia inició',
         audioUrl: 'audios/dia1.mp3',
         audioLabel: 'Nota de voz · Día 1',
+        message: 'Bienvenida a tu calendario de adviento, mi amor. Cada mañana del 1 al 24 tendrás una pequeña sorpresa aquí. Dale play a mi nota de voz para inaugurar esto como se debe. 🤎',
         footerNote: 'Guarda este link, mañana se desbloquea la puerta 2 ✨'
       },
       2: {
         type: 'song',
-        title: 'Antídoto',
+        title: 'Nuestra melodía de hoy',
+        songTitle: 'Antídoto',
         artist: 'Alex Ponce',
-        message: 'Sin duda una canción que cada que la escucho no puedo evitar pensar en ti, mi amor.',
-        linkUrl: 'https://youtu.be/07VHD1xOA8s?si=crm5PHBI9X8DrBN5',
+        url: 'https://youtu.be/07VHD1xOA8s?si=crm5PHBI9X8DrBN5',
         buttonText: 'Escuchar en YouTube',
+        message: 'Sin duda una canción que cada que la escucho no puedo evitar no pensar en ti mi amor',
         footerNote: 'Mañana se desbloquea la puerta 3 ✨'
       },
       3: {
         type: 'voucher',
         title: 'Vale por un masaje',
-        subtitle: 'Sin fecha de vencimiento · Canjeable cuando tú quieras, donde tú quieras y por el tiempo que necesites.',
         code: 'VALE #03 · PARA AIRI',
+        description: 'Válido por un masaje relajante sin quejas, sin prisas y cuando tú decidas canjearlo. Solo muéstrame este ticket sellado.',
         buttonText: 'Canjear vale',
         extraNote: 'Tómale captura cuando lo canjees para cobrármelo ♥',
         footerNote: 'Guarda tu vale y vuelve mañana ✨'
       },
       4: {
         type: 'letter',
-        title: 'Para ti, mi amor',
+        title: 'Para recordártelo siempre',
         kicker: 'UNA CARTA PARA TI',
-        text: 'Te amo 3 millones, eres increíble y sin duda alguna te mereces todo lo bonito de este mundo, no hay cosa que no haría yo por ti. Porque no es que sin ti no quiera nada, sino que contigo lo quiero todo. 🤎',
+        message: 'Te amo 3 millones, eres increíble y sin duda alguna te mereces todo lo bonito de este mundo, no hay cosa que no haría yo por ti. Porque no es que sin ti no quiera nada, sino que contigo lo quiero todo. 🤎',
         signature: 'Tuyo siempre ♥',
         footerNote: 'Mañana te espera la puerta 5 ✨'
       },
       5: {
         type: 'photo',
-        title: 'Un recuerdo preciado',
+        title: 'Un día inolvidable',
         photoUrl: 'fotos/dia5.webp',
         photoCaption: 'Sorpresa en tu casa 🤎',
-        message: 'Este día es un recuerdo bastante preciado porque me encantó ver tu reacción ante el hecho de que, bueno, estaba en tu casa de total sorpresa y disfruté muchísimo ese día, qué bonito día de verdad jaja',
+        message: 'Este día es un recuerdo bastante preciado porque me encantó ver tu reacción ante el hecho de que estaba en tu casa de total sorpresa y disfruté muchísimo ese día, qué bonito día de verdad jaja',
         footerNote: 'Mañana te espera la puerta 6 ✨'
       },
+      6: {
+        type: 'audio',
+        title: 'Una nota para tu domingo',
+        audioUrl: 'audios/dia6.mp3',
+        audioLabel: 'Nota de voz · Día 6',
+        message: 'Ponte cómoda, dale play y escucha esto con calma, mi amor. Feliz domingo. 🤎',
+        footerNote: 'Mañana empieza la segunda semana · Puerta 7 ✨'
+      },
+      7: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 7',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      8: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 8',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      9: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 9',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      10: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 10',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      11: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 11',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      12: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 12',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      13: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 13',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      14: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 14',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      15: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 15',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      16: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 16',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      17: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 17',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      18: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 18',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      19: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 19',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      20: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 20',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      21: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 21',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      22: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 22',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
+      23: {
+        type: 'placeholder',
+        title: 'Sorpresa del día 23',
+        message: 'Sorpresa en camino para ti, mi amor ✨'
+      },
       24: {
-        type: 'finale',
-        kicker: '★ EL GRAN DÍA · 24 DE DICIEMBRE ★',
-        title: '¡Feliz Nochebuena, Airi!',
-        subtitle: 'Llegamos al final de nuestras 24 mañanas',
-        message: 'Sorpresa especial de Nochebuena en preparación... Aquí irá tu gran cierre del 24 de diciembre.',
+        type: 'day24',
+        kicker: '★ 24 DE DICIEMBRE · NOCHEBUENA ★',
+        title: '¡El Gran Día!',
+        subtitle: 'Feliz Nochebuena, mi Airi',
+        message: 'Has abierto las 24 mañanas de este calendario hecho solo para ti. Aquí irá tu gran sorpresa especial de Nochebuena.',
         signature: 'Gracias por ser mi persona favorita ♥',
         footerNote: '¡Feliz Nochebuena, Airi! ♥'
       }
     };
 
-    // Días 6 al 23: placeholders limpios listos para personalizar cuando quieras
-    for (let day = 6; day <= 23; day++) {
-      if (!DAYS_DATA[day]) {
-        DAYS_DATA[day] = {
-          type: 'placeholder',
-          title: `Sorpresa del día ${day}`,
-          message: 'Sorpresa en camino para ti, mi amor ✨',
-          footerNote: 'Vuelve mañana por otra sorpresa ✨'
-        };
-      }
-    }
-
     /* =========================================================================
-       CUADRÍCULA BENTO EXACTA (4 COLUMNAS × 8 FILAS · CERO HUECOS)
-       Orden desordenado con la Puerta 24 más grande (2×2) en dorado metálico
+       CUADRÍCULA BENTO EXACTA (4 COLUMNAS × 7 FILAS + FILA 8 PARA EL DÍA 24)
+       Cero huecos · Orden desordenado · Día 24 panorámico dorado al final
        ========================================================================= */
     const BENTO_LAYOUT = [
+      // Fila 1
       { day: 1,  col: '1 / span 2', row: '1',          theme: 'rojo',       heartBow: true },
       { day: 7,  col: '3',          row: '1',          theme: 'crema' },
       { day: 15, col: '4',          row: '1 / span 2', theme: 'negro-rojo' },
 
-      { day: 24, col: '1 / span 2', row: '2 / span 2', theme: 'dorado',     label: 'EL GRAN DÍA' },
-      { day: 22, col: '3',          row: '2',          theme: 'rubi' },
+      // Fila 2
+      { day: 11, col: '1',          row: '2',          theme: 'borgona' },
+      { day: 4,  col: '2',          row: '2',          theme: 'negro-oro' },
+      { day: 19, col: '3',          row: '2',          theme: 'rubi' },
 
-      { day: 10, col: '3',          row: '3',          theme: 'negro-oro' },
-      { day: 4,  col: '4',          row: '3',          theme: 'crema' },
+      // Fila 3
+      { day: 13, col: '1',          row: '3 / span 2', theme: 'crema' },
+      { day: 2,  col: '2 / span 2', row: '3',          theme: 'negro-rojo' },
+      { day: 21, col: '4',          row: '3',          theme: 'borgona' },
 
-      { day: 9,  col: '1',          row: '4',          theme: 'negro-oro' },
-      { day: 13, col: '2',          row: '4 / span 2', theme: 'crema' },
-      { day: 20, col: '3 / span 2', row: '4',          theme: 'rojo' },
+      // Fila 4
+      { day: 9,  col: '2',          row: '4',          theme: 'rojo' },
+      { day: 16, col: '3',          row: '4',          theme: 'crema' },
+      { day: 6,  col: '4',          row: '4',          theme: 'negro-oro' },
 
+      // Fila 5
       { day: 18, col: '1',          row: '5',          theme: 'rubi' },
-      { day: 2,  col: '3',          row: '5',          theme: 'negro-rojo' },
-      { day: 11, col: '4',          row: '5',          theme: 'borgona' },
+      { day: 5,  col: '2',          row: '5',          theme: 'negro-oro' },
+      { day: 22, col: '3',          row: '5',          theme: 'borgona' },
+      { day: 10, col: '4',          row: '5',          theme: 'crema' },
 
-      { day: 5,  col: '1',          row: '6',          theme: 'crema' },
-      { day: 16, col: '2',          row: '6',          theme: 'borgona' },
-      { day: 23, col: '3',          row: '6',          theme: 'negro-oro' },
-      { day: 3,  col: '4',          row: '6',          theme: 'rojo' },
+      // Fila 6
+      { day: 3,  col: '1 / span 2', row: '6',          theme: 'rojo' },
+      { day: 14, col: '3',          row: '6',          theme: 'negro-rojo' },
+      { day: 20, col: '4',          row: '6',          theme: 'rubi' },
 
-      { day: 8,  col: '1 / span 2', row: '7',          theme: 'negro-rojo' },
-      { day: 14, col: '3',          row: '7',          theme: 'crema' },
-      { day: 21, col: '4',          row: '7',          theme: 'borgona' },
+      // Fila 7
+      { day: 8,  col: '1',          row: '7',          theme: 'negro-oro' },
+      { day: 17, col: '2',          row: '7',          theme: 'crema' },
+      { day: 12, col: '3',          row: '7',          theme: 'borgona' },
+      { day: 23, col: '4',          row: '7',          theme: 'rojo' },
 
-      { day: 6,  col: '1',          row: '8',          theme: 'borgona' },
-      { day: 12, col: '2',          row: '8',          theme: 'crema' },
-      { day: 17, col: '3',          row: '8',          theme: 'rubi' },
-      { day: 19, col: '4',          row: '8',          theme: 'negro-oro' }
+      // Fila 8 (Panorámica completa para el Gran Día)
+      { day: 24, col: '1 / span 4', row: '8',          theme: 'dorado',     label: 'EL GRAN DÍA', subLabel: 'Nochebuena ♥' }
     ];
 
     /* =========================================================================
-       ESTADO GLOBAL Y CLAVES DE PERSISTENCIA (localStorage)
+       ESTADO GLOBAL, PERSISTENCIA Y HORA DE VENEZUELA (UTC-4)
        ========================================================================= */
     const TARGET_YEAR = 2026;
+    const VENEZUELA_OFFSET_MS = -4 * 60 * 60 * 1000; // America/Caracas (UTC-4 fijo, sin horario de verano)
     const STORAGE_OPENED_KEY = 'airi_adviento_2026_opened';
     const STORAGE_VOUCHERS_KEY = 'airi_adviento_2026_vouchers';
     const SHORT_WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
     let previewMode = false;
+    let serverTimeOffsetMs = 0;
     let openedDoors = new Set();
     let redeemedVouchers = new Set();
     let activeAudioEl = null;
     let toastTimeout = null;
     let secretTapTimestamps = [];
 
-    /* =========================================================================
-       BLOQUEO REAL POR FECHA (DICIEMBRE 2026) Y MODO PRUEBA SECRETO
-       ========================================================================= */
+    /**
+     * Obtiene la fecha actual en hora de Venezuela (UTC-4) usando el desfase
+     * verificado contra el servidor HTTP (o el reloj local si no hay red).
+     */
+    function getVenezuelaDateParts() {
+      const nowUtcMs = Date.now() + serverTimeOffsetMs;
+      const veDate = new Date(nowUtcMs + VENEZUELA_OFFSET_MS);
+      return {
+        year: veDate.getUTCFullYear(),
+        month: veDate.getUTCMonth(), // 11 = diciembre
+        day: veDate.getUTCDate()
+      };
+    }
+
+    /**
+     * Consulta silenciosamente la cabecera HTTP Date de la propia página
+     * en GitHub Pages para evitar trampas cambiando la fecha del dispositivo.
+     */
+    async function syncServerTime() {
+      if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+        return;
+      }
+      try {
+        const res = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+        const headerDate = res.headers.get('Date');
+        if (headerDate) {
+          const serverMs = Date.parse(headerDate);
+          if (!Number.isNaN(serverMs)) {
+            serverTimeOffsetMs = serverMs - Date.now();
+            renderBoard();
+          }
+        }
+      } catch (err) {
+        // Fallback silencioso a Date.now() local en vista previa o sin conexión
+      }
+    }
+
     function isDayUnlocked(day) {
       if (previewMode) return true;
-      const now = new Date();
-      const unlockDate = new Date(TARGET_YEAR, 11, day, 0, 0, 0, 0);
-      return now >= unlockDate;
+      const ve = getVenezuelaDateParts();
+      if (ve.year > TARGET_YEAR) return true;
+      if (ve.year < TARGET_YEAR) return false;
+      if (ve.month > 11) return true;
+      if (ve.month < 11) return false;
+      return ve.day >= day;
     }
 
     function isTodayDecemberDay(day) {
-      const now = new Date();
-      return (
-        now.getFullYear() === TARGET_YEAR &&
-        now.getMonth() === 11 &&
-        now.getDate() === day
-      );
+      const ve = getVenezuelaDateParts();
+      return ve.year === TARGET_YEAR && ve.month === 11 && ve.day === day;
     }
 
     function getDayDateBadge(day) {
-      const date = new Date(TARGET_YEAR, 11, day);
-      const weekday = SHORT_WEEKDAYS[date.getDay()];
+      const d = new Date(Date.UTC(TARGET_YEAR, 11, day, 12, 0, 0));
+      const weekday = SHORT_WEEKDAYS[d.getUTCDay()];
       return `Puerta ${day} · ${weekday} ${day} dic`;
     }
 
@@ -1848,7 +2079,7 @@
     }
 
     /**
-     * Atajo oculto: 5 toques rápidos (dentro de 2.5 s) sobre el título "Para Airi".
+     * Atajo secreto: 5 toques rápidos (dentro de 2.5 s) en "Para Airi".
      */
     function handleSecretTap() {
       const now = Date.now();
@@ -1914,7 +2145,7 @@
     }
 
     /* =========================================================================
-       PORTADA: CARGA DE FOTO REAL CON FALLBACK ELEGANTE
+       CARGA DE FOTO DE PORTADA CON FALLBACK ELEGANTE
        ========================================================================= */
     function initCoverPhoto() {
       const img = document.getElementById('cover-photo-img');
@@ -1941,23 +2172,25 @@
     }
 
     /* =========================================================================
-       RENDERIZADO DEL TABLERO BENTO DE 24 CAJAS
+       RENDERIZADO DEL TABLERO BENTO DE 24 REGALOS
        ========================================================================= */
     function getDateStatusLine() {
       if (previewMode) return 'Modo Prueba activo · Todas las cajitas desbloqueadas';
-      const now = new Date();
-      const dec1 = new Date(TARGET_YEAR, 11, 1, 0, 0, 0, 0);
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const ve = getVenezuelaDateParts();
 
-      if (todayMidnight < dec1) {
-        const diff = Math.ceil((dec1 - todayMidnight) / (1000 * 60 * 60 * 24));
+      if (ve.year < TARGET_YEAR || (ve.year === TARGET_YEAR && ve.month < 11)) {
+        const dec1Utc = Date.UTC(TARGET_YEAR, 11, 1);
+        const todayUtc = Date.UTC(ve.year, ve.month, ve.day);
+        const diff = Math.max(1, Math.round((dec1Utc - todayUtc) / 86400000));
         return diff === 1
           ? 'Falta 1 día para abrir la primera cajita'
           : `Faltan ${diff} días para el 1 de diciembre`;
       }
-      if (now.getFullYear() === TARGET_YEAR && now.getMonth() === 11 && now.getDate() <= 24) {
-        return `Hoy es ${now.getDate()} de diciembre · ¡Tienes sorpresa disponible!`;
+
+      if (ve.year === TARGET_YEAR && ve.month === 11 && ve.day <= 24) {
+        return `Hoy es ${ve.day} de diciembre · ¡Tienes sorpresa disponible!`;
       }
+
       return '¡Feliz Navidad! Las 24 puertas están desbloqueadas';
     }
 
@@ -1971,7 +2204,7 @@
           <rect x="27" y="27" width="10" height="10" rx="3.5" fill="var(--bow-main)" stroke="var(--bow-shade)" stroke-width="1.2"/>
           ${
             withHeart
-              ? '<path d="M32 35.3C32 35.3 27.2 32.3 27.2 29.5C27.2 28 28.4 27 29.7 27C30.7 27 31.5 27.6 32 28.4C32.5 27.6 33.3 27 34.3 27C35.6 27 36.8 28 36.8 29.5C36.8 32.3 32 35.3 32 35.3Z" fill="#780914"/>'
+              ? '<path d="M32 35.3C32 35.3 27.2 32.3 27.2 29.5C27.2 28 28.4 27 29.7 27C30.7 27 31.5 27.6 32 28.4C32.5 27.6 33.3 27 34.3 27C35.6 27 36.8 28 36.8 29.5C36.8 32.3 32 35.3 32 35.3Z" fill="#740B18"/>'
               : ''
           }
         </svg>
@@ -2001,7 +2234,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 1)) {
+        } else if (today || (previewMode && slot.day === 6)) {
           stateClass = 'is-available';
         }
 
@@ -2015,8 +2248,8 @@
         if (opened) {
           badgeHTML = `
             <span class="box-badge box-badge-opened" title="Puerta abierta" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
               </svg>
             </span>
           `;
@@ -2032,12 +2265,14 @@
         }
 
         const topLabelHTML = slot.label ? `<span class="box-top-label">${escapeHTML(slot.label)}</span>` : '';
+        const subLabelHTML = slot.subLabel ? `<span class="box-sub-label">${escapeHTML(slot.subLabel)}</span>` : '';
 
         btn.innerHTML = `
           <span class="ribbon-v" aria-hidden="true"></span>
           <span class="ribbon-h" aria-hidden="true"></span>
           ${createBowSVG(Boolean(slot.heartBow))}
           ${topLabelHTML}
+          ${subLabelHTML}
           ${badgeHTML}
           <span class="day-num">${slot.day}</span>
         `;
@@ -2069,10 +2304,10 @@
     }
 
     /* =========================================================================
-       PLANTILLAS DEL MODAL (PHOTO_AUDIO, SONG, VOUCHER, LETTER, PLACEHOLDER, FINALE)
+       PLANTILLAS DEL MODAL (photo_audio, song, voucher, letter, photo, audio, day24)
        ========================================================================= */
     function buildAudioPlayerHTML(data) {
-      const heights = [8, 16, 12, 20, 14, 10, 19, 22, 13, 17, 11, 20, 15, 9, 18, 14, 10, 16, 12, 8];
+      const heights = [8, 16, 12, 22, 14, 10, 20, 24, 13, 18, 11, 21, 15, 9, 19, 14, 10, 17, 12, 8];
       const barsHTML = heights
         .map((h, i) => `<span class="eq-bar" style="height:${h}px; animation-delay:${(i * 0.055).toFixed(2)}s"></span>`)
         .join('');
@@ -2082,10 +2317,10 @@
           <audio id="day-audio-el" src="${escapeHTML(data.audioUrl)}" preload="metadata" playsinline></audio>
           <div class="audio-player-row">
             <button id="audio-play-btn" type="button" class="audio-play-btn" aria-label="Reproducir o pausar nota de voz">
-              <svg id="audio-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px">
+              <svg id="audio-icon-play" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px">
                 <path d="M8 5.14v14l11-7-11-7z" />
               </svg>
-              <svg id="audio-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" hidden>
+              <svg id="audio-icon-pause" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" hidden>
                 <rect x="6" y="5" width="4" height="14" rx="1" />
                 <rect x="14" y="5" width="4" height="14" rx="1" />
               </svg>
@@ -2105,7 +2340,7 @@
                 step="0.1"
                 value="0"
                 class="audio-range"
-                aria-label="Progreso del audio"
+                aria-label="Progreso de la nota de voz"
               />
             </div>
           </div>
@@ -2115,7 +2350,7 @@
     }
 
     function buildModalBodyHTML(day, data) {
-      // 1. FOTO POLAROID + NOTA DE VOZ REAL (Día 1) O SOLO FOTO POLAROID (Día 5)
+      // 1 & 5. FOTO POLAROID + AUDIO (photo_audio) O SOLO FOTO POLAROID (photo)
       if (data.type === 'photo_audio' || data.type === 'photo') {
         return `
           <div class="modal-stack">
@@ -2132,12 +2367,12 @@
                     class="polaroid-img"
                   />
                   <div id="modal-polaroid-fallback" class="polaroid-fallback" hidden>
-                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:8px; color:#F2DA8E">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:8px; color:#F5E5B4">
                       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                       <circle cx="12" cy="13" r="4" />
                     </svg>
-                    <strong style="font-size:12px; color:#F2DA8E;">${escapeHTML(data.photoUrl)}</strong>
-                    <span style="font-size:10.5px; opacity:0.84; margin-top:3px;">Tu foto se cargará aquí en línea</span>
+                    <strong style="font-size:12px; color:#F5E5B4;">${escapeHTML(data.photoUrl)}</strong>
+                    <span style="font-size:10.5px; opacity:0.86; margin-top:3px;">Tu foto se cargará aquí en GitHub Pages</span>
                   </div>
                 </div>
                 <p class="polaroid-caption">${escapeHTML(data.photoCaption || '')}</p>
@@ -2151,27 +2386,58 @@
         `;
       }
 
-      // 2. CANCIÓN CON DISCO DE VINILO GIRATORIO (Día 2)
-      if (data.type === 'song') {
+      // 6. NOTA DE VOZ DEDICADA (audio)
+      if (data.type === 'audio') {
         return `
           <div class="modal-stack">
-            <div class="vinyl-card">
-              <svg id="vinyl-svg" class="vinyl-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="100" cy="100" r="96" fill="#121011" stroke="#30292D" stroke-width="2" />
-                <circle cx="100" cy="100" r="82" fill="none" stroke="#251F22" stroke-width="1" />
-                <circle cx="100" cy="100" r="70" fill="none" stroke="#1E181B" stroke-width="1.2" />
-                <circle cx="100" cy="100" r="58" fill="none" stroke="#282125" stroke-width="1" />
-                <path d="M32 32 A96 96 0 0 1 168 32 L126 74 A36 36 0 0 0 74 74 Z" fill="#FFFFFF" opacity="0.06" />
-                <circle cx="100" cy="100" r="35" fill="#9B1B26" stroke="#D4AF37" stroke-width="2.5" />
-                <circle cx="100" cy="100" r="27" fill="none" stroke="#F2DA8E" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75" />
-                <text x="100" y="92" text-anchor="middle" fill="#FAF5EE" font-size="8" font-family="Playfair Display, serif" font-style="italic">Para Airi</text>
-                <text x="100" y="114" text-anchor="middle" fill="#F2DA8E" font-size="7" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.4">♥ 2026</text>
-                <circle cx="100" cy="100" r="5.5" fill="#121011" stroke="#D4AF37" stroke-width="1.2" />
-              </svg>
-
-              <h3 id="modal-title-el" class="modal-title" style="margin-top:15px; font-size:23px;">
+            <div id="voice-hero-card" class="voice-hero-card">
+              <div class="voice-emblem-ring" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                  <line x1="8" y1="22" x2="16" y2="22" />
+                </svg>
+              </div>
+              <p class="voice-kicker">NOTA DE VOZ ESPECIAL</p>
+              <h3 id="modal-title-el" class="modal-title" style="font-size:24px; margin-bottom:16px;">
                 ${escapeHTML(data.title)}
               </h3>
+              ${buildAudioPlayerHTML(data)}
+            </div>
+
+            ${data.message ? `<div class="modal-message-box">${escapeHTML(data.message)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // 2. CANCIÓN CON DISCO DE VINILO GIRATORIO (song)
+      if (data.type === 'song') {
+        const songHeading = data.songTitle || data.title;
+        return `
+          <div class="modal-stack">
+            ${
+              data.songTitle && data.title
+                ? `<h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>`
+                : ''
+            }
+            <div class="vinyl-card">
+              <svg id="vinyl-svg" class="vinyl-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="100" cy="100" r="96" fill="#141214" stroke="#332B30" stroke-width="2" />
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#262024" stroke-width="1" />
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#1E191C" stroke-width="1.2" />
+                <circle cx="100" cy="100" r="58" fill="none" stroke="#292226" stroke-width="1" />
+                <path d="M32 32 A96 96 0 0 1 168 32 L126 74 A36 36 0 0 0 74 74 Z" fill="#FFFFFF" opacity="0.06" />
+                <circle cx="100" cy="100" r="35" fill="#9E1122" stroke="#C9A24D" stroke-width="2.5" />
+                <circle cx="100" cy="100" r="27" fill="none" stroke="#F5E5B4" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78" />
+                <text x="100" y="92" text-anchor="middle" fill="#FBF7F0" font-size="8" font-family="Playfair Display, serif" font-style="italic">Para Airi</text>
+                <text x="100" y="114" text-anchor="middle" fill="#F5E5B4" font-size="7" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.4">♥ 2026</text>
+                <circle cx="100" cy="100" r="5.5" fill="#141214" stroke="#C9A24D" stroke-width="1.2" />
+              </svg>
+
+              <p ${!data.songTitle ? 'id="modal-title-el"' : ''} class="vinyl-song-name">
+                ${escapeHTML(songHeading)}
+              </p>
               <p class="vinyl-artist">${escapeHTML(data.artist || '')}</p>
 
               <div>
@@ -2179,7 +2445,7 @@
               </div>
 
               <a
-                href="${escapeHTML(data.linkUrl || '#')}"
+                href="${escapeHTML(data.url || '#')}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-crimson-link"
@@ -2196,7 +2462,7 @@
         `;
       }
 
-      // 3. VALE CANJEABLE TIPO TICKET (Día 3)
+      // 3. VALE CANJEABLE TIPO TICKET (voucher)
       if (data.type === 'voucher') {
         const redeemed = redeemedVouchers.has(day);
         return `
@@ -2207,7 +2473,7 @@
 
               <span class="ticket-kicker">VALE ESPECIAL</span>
               <h3 id="modal-title-el" class="ticket-title">${escapeHTML(data.title)}</h3>
-              <p class="ticket-sub">${escapeHTML(data.subtitle || '')}</p>
+              <p class="ticket-sub">${escapeHTML(data.description || '')}</p>
               <p class="ticket-code">${escapeHTML(data.code || `VALE #0${day} · PARA AIRI`)}</p>
 
               <div id="voucher-stamp" class="voucher-stamp" ${redeemed ? '' : 'hidden'}>
@@ -2225,16 +2491,16 @@
 
             ${
               data.extraNote
-                ? `<p style="margin:0; text-align:center; font-size:11.5px; color:rgba(250,245,238,0.62);">${escapeHTML(data.extraNote)}</p>`
+                ? `<p style="margin:0; text-align:center; font-size:11.5px; color:rgba(251,247,240,0.64);">${escapeHTML(data.extraNote)}</p>`
                 : ''
             }
           </div>
         `;
       }
 
-      // 4. CARTA ROMÁNTICA EN PAPEL CREMA CON CHINCHETA DORADA (Día 4)
+      // 4. CARTA EN PAPEL CREMA CON CHINCHETA DORADA (letter)
       if (data.type === 'letter') {
-        const paragraphs = String(data.text || '')
+        const paragraphs = String(data.message || '')
           .split('\n\n')
           .map((p) => `<p>${escapeHTML(p)}</p>`)
           .join('');
@@ -2252,16 +2518,16 @@
         `;
       }
 
-      // 5. GRAN FINAL DORADO (Día 24)
-      if (data.type === 'finale') {
+      // 7. CELEBRACIÓN DORADA DEL DÍA 24 (day24)
+      if (data.type === 'day24') {
         return `
           <div class="modal-stack">
-            <div class="finale-modal-card">
-              <p class="finale-modal-kicker">${escapeHTML(data.kicker || 'EL GRAN DÍA')}</p>
-              <h3 id="modal-title-el" class="finale-modal-title">${escapeHTML(data.title)}</h3>
-              <p class="finale-modal-sub">${escapeHTML(data.subtitle || '')}</p>
-              <div class="finale-modal-body">${escapeHTML(data.message || '')}</div>
-              <p class="finale-modal-sign">${escapeHTML(data.signature || '')}</p>
+            <div class="day24-card">
+              <p class="day24-kicker">${escapeHTML(data.kicker || 'EL GRAN DÍA')}</p>
+              <h3 id="modal-title-el" class="day24-title">${escapeHTML(data.title)}</h3>
+              <p class="day24-sub">${escapeHTML(data.subtitle || '')}</p>
+              <div class="day24-body">${escapeHTML(data.message || '')}</div>
+              <p class="day24-sign">${escapeHTML(data.signature || '')}</p>
             </div>
             <button id="btn-confetti-again" type="button" class="btn-confetti-again">
               ✨ Lanzar confeti otra vez
@@ -2270,7 +2536,7 @@
         `;
       }
 
-      // 6. PLACEHOLDER LIMPIO (Días 5 al 23)
+      // PLACEHOLDER LIMPIO (Días 7–23)
       return `
         <div class="placeholder-card">
           <div class="placeholder-icon" aria-hidden="true">
@@ -2285,7 +2551,7 @@
           <h3 id="modal-title-el" class="modal-title" style="font-size:22px; margin-bottom:8px;">
             ${escapeHTML(data.title || `Puerta ${day}`)}
           </h3>
-          <p style="margin:0; font-size:13.5px; line-height:1.55; color:rgba(250,245,238,0.75);">
+          <p style="margin:0; font-size:13.5px; line-height:1.58; color:rgba(251,247,240,0.76);">
             ${escapeHTML(data.message || 'Sorpresa en preparación...')}
           </p>
         </div>
@@ -2293,7 +2559,7 @@
     }
 
     /* =========================================================================
-       APERTURA, CIERRE Y CONTROLES DEL MODAL
+       CONTROL DEL MODAL Y REPRODUCTOR HTML5 (iOS SAFARI & ANDROID CHROME)
        ========================================================================= */
     function stopActiveAudio() {
       if (activeAudioEl) {
@@ -2329,12 +2595,16 @@
 
       if (data.type === 'photo_audio' || data.type === 'photo') {
         wirePolaroidFallback();
-        if (data.type === 'photo_audio' && data.audioUrl) wireRealAudioPlayer(data.audioUrl);
+        if (data.type === 'photo_audio' && data.audioUrl) {
+          wireRealAudioPlayer(data.audioUrl);
+        }
+      } else if (data.type === 'audio' && data.audioUrl) {
+        wireRealAudioPlayer(data.audioUrl);
       } else if (data.type === 'song') {
         wireVinylToggle();
       } else if (data.type === 'voucher') {
         wireVoucherRedeem(day);
-      } else if (data.type === 'finale') {
+      } else if (data.type === 'day24') {
         launchConfetti(140);
         document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
       }
@@ -2364,6 +2634,7 @@
     function wireRealAudioPlayer(audioUrl) {
       const audioEl = document.getElementById('day-audio-el');
       const cardEl = document.getElementById('audio-player-card');
+      const heroEl = document.getElementById('voice-hero-card');
       const playBtn = document.getElementById('audio-play-btn');
       const iconPlay = document.getElementById('audio-icon-play');
       const iconPause = document.getElementById('audio-icon-pause');
@@ -2377,6 +2648,7 @@
 
       const setPlayingUI = (playing) => {
         cardEl.classList.toggle('is-playing', playing);
+        if (heroEl) heroEl.classList.toggle('is-playing', playing);
         iconPlay.hidden = playing;
         iconPause.hidden = !playing;
       };
@@ -2394,7 +2666,7 @@
         loadFailed = true;
         setPlayingUI(false);
         if (errorNoteEl) {
-          errorNoteEl.textContent = `No se pudo cargar ${audioUrl} en esta vista previa`;
+          errorNoteEl.textContent = `No se encontró ${audioUrl} en esta vista previa (se reproducirá al subirlo a GitHub Pages).`;
           errorNoteEl.hidden = false;
         }
       };
@@ -2416,15 +2688,16 @@
       });
       audioEl.addEventListener('error', handleAudioMissing);
 
+      // Disparar play() directamente dentro del evento click para compatibilidad total con iOS Safari y Android Chrome
       playBtn.addEventListener('click', () => {
         if (loadFailed) {
           handleAudioMissing();
           return;
         }
         if (audioEl.paused) {
-          const p = audioEl.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => handleAudioMissing());
+          const playPromise = audioEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => handleAudioMissing());
           }
         } else {
           audioEl.pause();
@@ -2467,13 +2740,13 @@
         stamp.hidden = false;
         btn.className = 'btn-voucher-redeemed';
         btn.textContent = '✓ Vale canjeado y prometido';
-        launchConfetti(95);
-        showToast('¡Vale canjeado! Tómale captura para cobrármelo ♥');
+        launchConfetti(105);
+        showToast('¡Vale canjeado! Muéstrame este ticket sellado ♥');
       });
     }
 
     /* =========================================================================
-       CANVAS AMBIENTAL (POLVO DORADO) Y CONFETI CELEBRATORIO
+       PARTÍCULAS AMBIENTALES (POLVO DORADO / NIEVE) Y CONFETI CELEBRATORIO
        ========================================================================= */
     function initAmbientCanvas() {
       const canvas = document.getElementById('ambient-canvas');
@@ -2491,20 +2764,20 @@
       resize();
       window.addEventListener('resize', resize);
 
-      const count = Math.min(44, Math.max(20, Math.floor(window.innerWidth / 22)));
+      const count = Math.min(46, Math.max(22, Math.floor(window.innerWidth / 22)));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.8 + 0.6,
+          r: Math.random() * 1.9 + 0.6,
           vy: Math.random() * 0.34 + 0.14,
           vx: (Math.random() - 0.5) * 0.22,
-          alpha: Math.random() * 0.44 + 0.14,
-          gold: Math.random() > 0.4
+          alpha: Math.random() * 0.44 + 0.15,
+          gold: Math.random() > 0.42
         });
       }
 
-      const loop = () => {
+      const animate = () => {
         ctx.clearRect(0, 0, w, h);
         for (const p of particles) {
           p.y += p.vy;
@@ -2516,14 +2789,14 @@
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.gold
-            ? `rgba(242, 218, 142, ${p.alpha})`
-            : `rgba(250, 245, 238, ${p.alpha * 0.85})`;
+            ? `rgba(223, 192, 112, ${p.alpha})`
+            : `rgba(251, 247, 240, ${p.alpha * 0.85})`;
           ctx.fill();
         }
-        requestAnimationFrame(loop);
+        requestAnimationFrame(animate);
       };
 
-      requestAnimationFrame(loop);
+      requestAnimationFrame(animate);
     }
 
     let confettiPieces = [];
@@ -2536,7 +2809,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ['#B91C1C', '#D4AF37', '#FAF5EE', '#F2DA8E', '#9B1B26'];
+      const colors = ['#B91C2E', '#C9A24D', '#FBF7F0', '#DFC070', '#9E1122'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 6.8 + 2.8;
@@ -2544,7 +2817,7 @@
           x: canvas.width / 2 + (Math.random() - 0.5) * 70,
           y: canvas.height * 0.44 + (Math.random() - 0.5) * 30,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 4.4,
+          vy: Math.sin(angle) * speed - 4.5,
           w: Math.random() * 8 + 4,
           h: Math.random() * 5 + 3,
           color: colors[Math.floor(Math.random() * colors.length)],
@@ -2601,16 +2874,19 @@
         renderBoard();
       }
 
+      // Verificación silenciosa de la hora real del servidor (anti-trampas en GitHub Pages)
+      syncServerTime();
+
       // Atajo oculto de 5 toques rápidos en ambos títulos "Para Airi"
       document.getElementById('cover-secret-title')?.addEventListener('click', handleSecretTap);
       document.getElementById('board-secret-title')?.addEventListener('click', handleSecretTap);
 
-      // Botón "Salir" del Modo Prueba
+      // Botón "Salir" de la píldora de Modo Prueba
       document.getElementById('btn-exit-preview')?.addEventListener('click', () => {
         setPreviewMode(false, true);
       });
 
-      // Navegación Portada <-> Tablero
+      // Transición Portada <-> Tablero
       const cover = document.getElementById('cover-screen');
       document.getElementById('btn-open-calendar')?.addEventListener('click', () => {
         cover.classList.add('is-hidden');
@@ -2625,7 +2901,7 @@
         cover.classList.remove('is-hidden');
       });
 
-      // Cierre del modal
+      // Cierre del modal (pausa y reinicia cualquier audio activo)
       const modal = document.getElementById('surprise-modal');
       document.getElementById('modal-close-btn')?.addEventListener('click', closeDayModal);
       document.getElementById('modal-done-btn')?.addEventListener('click', closeDayModal);
