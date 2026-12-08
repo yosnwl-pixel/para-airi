@@ -1990,9 +1990,13 @@
         footerNote: 'Mañana te espera la puerta 8 ✨'
       },
       8: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 8',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'song',
+        title: "Hecha Pa' Mí",
+        artist: 'Grupo Frontera',
+        url: 'https://youtu.be/IbE7peGTpmc?si=_Wbr13tUnlg3p2SD',
+        buttonText: 'Escuchar en YouTube',
+        message: 'Esta canción cada vez que la escucho pienso en ti, no hay nada que no hiciera por ti y tal como dice la canción, puede que no sea perfecto, pero, por ti lo intento. Te adoro mi niña preciosa',
+        footerNote: 'Mañana te espera la puerta 9 ✨'
       },
       9: {
         type: 'placeholder',
@@ -2196,7 +2200,9 @@
       }
 
       try {
-        const res = await fetch(window.location.href, {
+        const baseUrl = window.location.href.split('#')[0];
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${baseUrl}${sep}_t=${Date.now()}`, {
           method: 'HEAD',
           cache: 'no-store'
         });
@@ -2442,7 +2448,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 7)) {
+        } else if (today || (previewMode && slot.day === 8)) {
           stateClass = 'is-available';
         }
 
@@ -2988,7 +2994,7 @@
           }
         } else {
           audioEl.pause();
-          }
+        }
       });
 
       rangeEl.addEventListener('input', () => {
