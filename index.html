@@ -1604,7 +1604,7 @@
       color: var(--crimson);
     }
 
-    /* --- Video (video · listo para futuras puertas) --- */
+    /* --- Video (horizontal 16:9 y vertical 9:16 para Reels/CapCut) --- */
     .video-frame-box {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -1618,12 +1618,38 @@
       justify-content: center;
     }
 
+    .video-frame-box.is-vertical {
+      align-self: center;
+      width: min(100%, 33.75vh, 290px);
+      aspect-ratio: 9 / 16;
+      max-height: 60vh;
+      max-height: 60dvh;
+      border: 1.5px solid rgba(212, 175, 55, 0.56);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
     .video-frame-box iframe,
     .video-frame-box video {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    .video-frame-box video {
+      object-fit: contain;
+      background: #0D0B0D;
+    }
+
+    .video-error-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      font-size: 11.5px;
+      color: rgba(244, 227, 174, 0.9);
+      text-align: center;
     }
 
     /* --- Placeholder (Días 8–23) --- */
@@ -1999,9 +2025,12 @@
         footerNote: 'Mañana te espera la puerta 9 ✨'
       },
       9: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 9',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'video',
+        title: 'Un video especial para ti',
+        videoUrl: 'videos/dia9.mp4',
+        vertical: true,
+        message: 'Hice este video pensando en ti, mi amor. Dale play y disfrútalo 🤎',
+        footerNote: 'Mañana te espera la puerta 10 ✨'
       },
       10: {
         type: 'placeholder',
@@ -2138,6 +2167,7 @@
     let openedDoors = new Set();
     let redeemedVouchers = new Set();
     let activeAudioEl = null;
+    let activeVideoEl = null;
     let toastTimeout = null;
     let secretTapTimestamps = [];
 
@@ -2448,7 +2478,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 8)) {
+        } else if (today || (previewMode && slot.day === 9)) {
           stateClass = 'is-available';
         }
 
@@ -2778,8 +2808,9 @@
         `;
       }
 
-      // VIDEO (video · listo para futuras puertas)
+      // VIDEO (video · soporta MP4/WebM local vertical u horizontal y YouTube)
       if (data.type === 'video') {
+        const isLocalVideo = Boolean(data.videoUrl) && (data.videoUrl.endsWith('.mp4') || data.videoUrl.endsWith('.webm'));
         let videoContent = `
           <div style="padding:20px; text-align:center;">
             <p style="margin:0; font-size:13px; font-weight:600; color:#F4E3AE;">Espacio listo para tu video</p>
@@ -2788,8 +2819,8 @@
         `;
 
         if (data.videoUrl) {
-          if (data.videoUrl.endsWith('.mp4') || data.videoUrl.endsWith('.webm')) {
-            videoContent = `<video controls playsinline src="${escapeHTML(data.videoUrl)}"></video>`;
+          if (isLocalVideo) {
+            videoContent = `<video id="day-video-el" controls playsinline preload="metadata" src="${escapeHTML(data.videoUrl)}"></video>`;
           } else if (data.videoUrl.includes('youtube.com') || data.videoUrl.includes('youtu.be')) {
             const match = data.videoUrl.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
             if (match && match[1]) {
@@ -2798,12 +2829,15 @@
           }
         }
 
+        const showExternalLink = Boolean(data.videoUrl) && (!isLocalVideo || Boolean(data.buttonText));
+
         return `
           <div class="modal-stack">
             <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
-            <div class="video-frame-box">${videoContent}</div>
+            <div class="video-frame-box ${data.vertical ? 'is-vertical' : ''}">${videoContent}</div>
+            <p id="video-error-note" class="video-error-note" hidden></p>
             ${
-              data.videoUrl
+              showExternalLink
                 ? `<a href="${escapeHTML(data.videoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-crimson-link" style="margin-top:0;">${escapeHTML(data.buttonText || 'Abrir video')}</a>`
                 : ''
             }
@@ -2863,6 +2897,13 @@
         } catch (e) {}
         activeAudioEl = null;
       }
+      if (activeVideoEl) {
+        try {
+          activeVideoEl.pause();
+          activeVideoEl.currentTime = 0;
+        } catch (e) {}
+        activeVideoEl = null;
+      }
     }
 
     function openDayModal(day) {
@@ -2894,6 +2935,8 @@
         }
       } else if (data.type === 'audio' && data.audioUrl) {
         wireRealAudioPlayer(data.audioUrl);
+      } else if (data.type === 'video' && data.videoUrl) {
+        wireVideoPlayer(data.videoUrl);
       } else if (data.type === 'song') {
         wireVinylToggle();
       } else if (data.type === 'voucher') {
@@ -2923,6 +2966,25 @@
 
       img.addEventListener('error', onError);
       if (img.complete && img.naturalWidth === 0) onError();
+    }
+
+    function wireVideoPlayer(videoUrl) {
+      const videoEl = document.getElementById('day-video-el');
+      const errorNoteEl = document.getElementById('video-error-note');
+      if (!videoEl) return;
+
+      activeVideoEl = videoEl;
+
+      videoEl.addEventListener('error', () => {
+        if (errorNoteEl) {
+          errorNoteEl.textContent = `No se encontró ${videoUrl} en esta vista previa (se reproducirá al subirlo a GitHub Pages).`;
+          errorNoteEl.hidden = false;
+        }
+      });
+
+      videoEl.addEventListener('loadedmetadata', () => {
+        if (errorNoteEl) errorNoteEl.hidden = true;
+      });
     }
 
     function wireRealAudioPlayer(audioUrl) {
@@ -3210,4 +3272,4 @@
     });
   </script>
 </body>
-</html>
+  </html>
