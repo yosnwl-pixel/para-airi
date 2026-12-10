@@ -2027,8 +2027,9 @@
       9: {
         type: 'video',
         title: 'Un video especial para ti',
-        videoUrl: 'videos/dia9.mp4',
+        videoUrl: 'https://youtube.com/shorts/kaNMBKJ0U7w?si=J5TeGCrhs9hMicge',
         vertical: true,
+        buttonText: 'Ver en YouTube',
         message: 'Hice este video pensando en ti, mi amor. Dale play y disfrútalo 🤎',
         footerNote: 'Mañana te espera la puerta 10 ✨'
       },
@@ -2821,10 +2822,10 @@
         if (data.videoUrl) {
           if (isLocalVideo) {
             videoContent = `<video id="day-video-el" controls playsinline preload="metadata" src="${escapeHTML(data.videoUrl)}"></video>`;
-          } else if (data.videoUrl.includes('youtube.com') || data.videoUrl.includes('youtu.be')) {
-            const match = data.videoUrl.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+          } else if (data.videoUrl.toLowerCase().includes('youtube.com') || data.videoUrl.toLowerCase().includes('youtu.be')) {
+            const match = data.videoUrl.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/i);
             if (match && match[1]) {
-              videoContent = `<iframe src="https://www.youtube.com/embed/${match[1]}" title="${escapeHTML(data.title)}" allowfullscreen></iframe>`;
+              videoContent = `<iframe src="https://www.youtube.com/embed/${match[1]}?rel=0&playsinline=1" title="${escapeHTML(data.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
             }
           }
         }
@@ -2903,6 +2904,12 @@
           activeVideoEl.currentTime = 0;
         } catch (e) {}
         activeVideoEl = null;
+      }
+      const activeIframe = document.querySelector('#modal-body iframe');
+      if (activeIframe) {
+        try {
+          activeIframe.src = 'about:blank';
+        } catch (e) {}
       }
     }
 
@@ -3272,4 +3279,4 @@
     });
   </script>
 </body>
-  </html>
+</html>
