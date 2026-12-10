@@ -2034,9 +2034,13 @@
         footerNote: 'Mañana te espera la puerta 10 ✨'
       },
       10: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 10',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'voucher',
+        title: 'Vale por un postre hecho por mí',
+        code: 'VALE #10 · PARA AIRI',
+        description: 'Válido por un postre casero preparado especialmente por mí para ti. Tú eliges qué te provoca y el día que lo quieras canjear, solo muéstrame este ticket sellado.',
+        buttonText: 'Canjear vale',
+        extraNote: 'Tómale captura cuando lo canjees y dime cuál postre te provoca ♥',
+        footerNote: 'Guarda tu vale y vuelve mañana para la puerta 11 ✨'
       },
       11: {
         type: 'placeholder',
@@ -2479,7 +2483,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 9)) {
+        } else if (today || (previewMode && slot.day === 10)) {
           stateClass = 'is-available';
         }
 
