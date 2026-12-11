@@ -1796,7 +1796,7 @@
           <path d="M32 19C25.5 19 19.5 14.8 21.2 10.4C22.8 6.4 29 9.2 32 15.2C35 9.2 41.2 6.4 42.8 10.4C44.5 14.8 38.5 19 32 19Z" fill="#D4AF37" />
         </svg>
         <span class="cover-emblem-dot"></span>
-      </div>
+  </div>
 
       <p class="cover-eyebrow">CALENDARIO DE ADVIENTO · 2026</p>
 
@@ -2043,9 +2043,12 @@
         footerNote: 'Guarda tu vale y vuelve mañana para la puerta 11 ✨'
       },
       11: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 11',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'photo',
+        title: 'Prueba del delito 😏',
+        photoUrl: 'fotos/dia11.webp',
+        photoCaption: 'Sin arrepentimientos 🤎',
+        message: 'Agrego este recuerdo porque ese día usted señorita me corrompió JAJSJAJSJAKSJQ y si opinas lo contrario venga y me lo prueba',
+        footerNote: 'Mañana llegamos a la mitad · Puerta 12 ✨'
       },
       12: {
         type: 'placeholder',
@@ -2483,7 +2486,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 10)) {
+        } else if (today || (previewMode && slot.day === 11)) {
           stateClass = 'is-available';
         }
 
