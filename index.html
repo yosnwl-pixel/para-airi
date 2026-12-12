@@ -1854,6 +1854,165 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* --- Ruleta de Planes y Antojos (roulette · Día 14) --- */
+    .roulette-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    .roulette-pointer {
+      position: relative;
+      z-index: 6;
+      width: 34px;
+      height: 36px;
+      margin-bottom: -16px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+      transform-origin: 50% 6px;
+    }
+
+    .roulette-stage.is-spinning .roulette-pointer {
+      animation: pointerTick 0.16s ease-in-out infinite alternate;
+    }
+
+    @keyframes pointerTick {
+      0% { transform: rotate(-7deg); }
+      100% { transform: rotate(7deg); }
+    }
+
+    .roulette-rim {
+      position: relative;
+      width: min(100%, 306px);
+      aspect-ratio: 1 / 1;
+      padding: 8px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--gold-pale) 0%, var(--gold) 45%, #8C661A 100%);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.68),
+        0 0 0 2px rgba(244, 227, 174, 0.38),
+        inset 0 2px 4px rgba(255, 252, 234, 0.85);
+    }
+
+    .roulette-wheel-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--matte-black);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .roulette-wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      will-change: transform;
+      transform: rotate(0deg);
+    }
+
+    .roulette-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #FFF3C4 0%, var(--gold) 52%, #8C661A 100%);
+      border: 3px solid var(--cream);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--crimson-deep);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .roulette-result-card {
+      padding: 20px 16px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(155, 17, 30, 0.28) 0%, rgba(212, 175, 55, 0.16) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.68);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+      animation: puzzleReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .roulette-result-emoji {
+      font-size: 36px;
+      line-height: 1;
+      margin: 0 0 8px;
+    }
+
+    .roulette-result-kicker {
+      margin: 0 0 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .roulette-result-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1.2;
+    }
+
+    .roulette-result-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #F4EBE0;
+    }
+
+    .roulette-result-note {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.35);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-pale);
+    }
+
+    .roulette-options-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .roulette-option-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(253, 251, 247, 0.84);
+    }
+
+    .roulette-option-chip.is-winner {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-pale);
+      font-weight: 700;
+    }
+
     /* --- Placeholder (Días 8–23) --- */
     .placeholder-card {
       text-align: center;
@@ -2133,6 +2292,7 @@
          - 'audio'       : Nota de voz destacada con micrófono animado + HTML5 audio
          - 'video'       : Video incrustado (YouTube o MP4) + mensaje
          - 'puzzle'      : Rompecabezas interactivo 4×4 de tocar para intercambiar
+         - 'roulette'    : Ruleta interactiva de planes y antojos con premio guardado
          - 'day24'       : Celebración dorada especial de Nochebuena + confeti
          - 'placeholder' : Espacio limpio listo para editar en GitHub
        ========================================================================= */
@@ -2265,14 +2425,64 @@
         footerNote: '12 de 24 · ¡Ya llegamos a la mitad del calendario! ✨'
       },
       13: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 13',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'audio',
+        title: 'Nota de voz para tu domingo',
+        audioUrl: 'audios/dia13.mp3',
+        audioLabel: 'Nota de voz · Día 13',
+        message: 'Ponte cómoda, dale play y escucha este audio dominical hecho para ti, mi amor. Con esta puerta cerramos la segunda semana rumbo a Nochebuena. 🤎',
+        footerNote: 'Mañana empieza la tercera semana · Puerta 14 ✨'
       },
       14: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 14',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'roulette',
+        title: 'Ruleta de planes y antojos',
+        instruction: 'Gira la ruleta para descubrir qué premio te ganas hoy. El que caiga queda guardado para que me lo cobres ♥',
+        buttonText: 'Girar ruleta',
+        extraNote: 'Tómale captura a tu premio para cobrármelo cuando quieras ♥',
+        options: [
+          {
+            label: 'Chucherías',
+            emoji: '🍬',
+            title: 'Bolsa de chucherías',
+            description: 'Válido por una bolsa llena de tus chucherías y snacks favoritos para disfrutar cuando tú quieras.'
+          },
+          {
+            label: 'Helados',
+            emoji: '🍦',
+            title: 'Salida por helados',
+            description: 'Tú eliges el lugar y el sabor del helado; invito yo sin excusas.'
+          },
+          {
+            label: 'Maratón',
+            emoji: '🎬',
+            title: 'Maratón sin quejas',
+            description: 'Tarde o noche de películas o serie 100% elegida por ti, sin derecho a veto ni una sola queja.'
+          },
+          {
+            label: 'Juegos',
+            emoji: '🎮',
+            title: 'Noche de juegos',
+            description: 'Una noche de videojuegos, cartas o juegos de mesa juntos. ¡A ver quién gana!'
+          },
+          {
+            label: 'Fotos',
+            emoji: '📸',
+            title: 'Sesión de fotos',
+            description: 'Tarde dedicada a tomarnos fotos bonitas juntos sin protestar por posar.'
+          },
+          {
+            label: 'Mascarillas',
+            emoji: '✨',
+            title: 'Tarde de mascarillas',
+            description: 'Me dejo poner mascarilla y hacemos tarde de skincare juntos sin poner ni una queja.'
+          },
+          {
+            label: 'Besos 5+ min',
+            emoji: '💋',
+            title: 'Besos sin pausa (mín. 5 minutos)',
+            description: 'Cobrable apenas nos veamos: mínimo 5 minutos seguidos de besos sin pausas ni excusas.'
+          }
+        ],
+        footerNote: 'Guarda tu premio y vuelve mañana para la puerta 15 ✨'
       },
       15: {
         type: 'placeholder',
@@ -2376,6 +2586,7 @@
     const STORAGE_OPENED_KEY = 'airi_adviento_2026_opened';
     const STORAGE_VOUCHERS_KEY = 'airi_adviento_2026_vouchers';
     const STORAGE_PUZZLES_KEY = 'airi_adviento_2026_puzzles';
+    const STORAGE_ROULETTE_KEY = 'airi_adviento_2026_roulette';
     const SHORT_WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
     let previewMode = false;
@@ -2386,6 +2597,8 @@
     let redeemedVouchers = new Set();
     let solvedPuzzles = new Set();
     let activePuzzleHintTimeout = null;
+    let rouletteResults = {};
+    let activeRouletteTimeout = null;
     let activeAudioEl = null;
     let activeVideoEl = null;
     let toastTimeout = null;
@@ -2568,6 +2781,10 @@
         if (Array.isArray(rawVouchers)) redeemedVouchers = new Set(rawVouchers);
         const rawPuzzles = JSON.parse(localStorage.getItem(STORAGE_PUZZLES_KEY) || '[]');
         if (Array.isArray(rawPuzzles)) solvedPuzzles = new Set(rawPuzzles);
+        const rawRoulette = JSON.parse(localStorage.getItem(STORAGE_ROULETTE_KEY) || '{}');
+        if (rawRoulette && typeof rawRoulette === 'object' && !Array.isArray(rawRoulette)) {
+          rouletteResults = rawRoulette;
+        }
       } catch (e) {}
     }
 
@@ -2576,6 +2793,7 @@
         localStorage.setItem(STORAGE_OPENED_KEY, JSON.stringify(Array.from(openedDoors)));
         localStorage.setItem(STORAGE_VOUCHERS_KEY, JSON.stringify(Array.from(redeemedVouchers)));
         localStorage.setItem(STORAGE_PUZZLES_KEY, JSON.stringify(Array.from(solvedPuzzles)));
+        localStorage.setItem(STORAGE_ROULETTE_KEY, JSON.stringify(rouletteResults));
       } catch (e) {}
     }
 
@@ -2701,7 +2919,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 12)) {
+        } else if (today || (previewMode && (slot.day === 13 || slot.day === 14))) {
           stateClass = 'is-available';
         }
 
@@ -3123,6 +3341,85 @@
         `;
       }
 
+      // RULETA DE PLANES Y ANTOJOS (roulette · Día 14)
+      if (data.type === 'roulette') {
+        const options = Array.isArray(data.options) ? data.options : [];
+        const savedIdx = Object.prototype.hasOwnProperty.call(rouletteResults, String(day))
+          ? Number(rouletteResults[String(day)])
+          : null;
+        const hasSaved = savedIdx !== null && savedIdx >= 0 && savedIdx < options.length;
+        const winner = hasSaved ? options[savedIdx] : null;
+
+        const chipsHTML = options
+          .map(
+            (opt, idx) => `
+              <span class="roulette-option-chip ${hasSaved && idx === savedIdx ? 'is-winner' : ''}" data-opt-idx="${idx}">
+                <span>${escapeHTML(opt.emoji || '✨')}</span>
+                <span>${escapeHTML(opt.title || opt.label)}</span>
+              </span>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <p id="roulette-instruction" class="puzzle-header-copy" ${hasSaved ? 'hidden' : ''}>
+              ${escapeHTML(data.instruction || 'Gira la ruleta y descubre tu premio de hoy ♥')}
+            </p>
+
+            <div id="roulette-stage" class="roulette-stage">
+              <svg class="roulette-pointer" viewBox="0 0 36 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 36L4 10C2.6 7.4 4.5 4 7.5 4H28.5C31.5 4 33.4 7.4 32 10L18 36Z" fill="#D4AF37" stroke="#FDFBF7" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="18" cy="11" r="4" fill="#9B111E" stroke="#F4E3AE" stroke-width="1.5"/>
+              </svg>
+
+              <div class="roulette-rim">
+                <div class="roulette-wheel-wrap">
+                  <svg id="roulette-wheel-svg" class="roulette-wheel-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-label="Ruleta de premios"></svg>
+                </div>
+                <div class="roulette-hub" aria-hidden="true">♥</div>
+              </div>
+            </div>
+
+            <button
+              id="btn-spin-roulette"
+              type="button"
+              class="${hasSaved ? 'btn-voucher-redeemed' : 'btn-gold'}"
+              ${hasSaved ? 'disabled' : ''}
+            >
+              ${hasSaved ? '✓ Premio ganado y guardado' : escapeHTML(data.buttonText || 'Girar ruleta')}
+            </button>
+
+            <div id="roulette-result-card" class="roulette-result-card" ${hasSaved ? '' : 'hidden'}>
+              <p id="roulette-result-emoji" class="roulette-result-emoji">${winner ? escapeHTML(winner.emoji || '🎁') : '🎁'}</p>
+              <p class="roulette-result-kicker">★ TU PREMIO DE HOY ★</p>
+              <h4 id="roulette-result-title" class="roulette-result-title">${winner ? escapeHTML(winner.title) : ''}</h4>
+              <p id="roulette-result-desc" class="roulette-result-desc">${winner ? escapeHTML(winner.description) : ''}</p>
+              ${
+                data.extraNote
+                  ? `<p class="roulette-result-note">${escapeHTML(data.extraNote)}</p>`
+                  : ''
+              }
+            </div>
+
+            ${
+              previewMode
+                ? `<div class="puzzle-actions">
+                     <button id="btn-roulette-test-reset" type="button" class="btn-puzzle-secondary" ${hasSaved ? '' : 'hidden'}>
+                       ↻ Probar otro giro (Modo Prueba)
+                     </button>
+                   </div>`
+                : ''
+            }
+
+            <div id="roulette-options-list" class="roulette-options-list" aria-label="Opciones de la ruleta">
+              ${chipsHTML}
+            </div>
+          </div>
+        `;
+      }
+
       // CELEBRACIÓN DORADA DEL DÍA 24 (day24)
       if (data.type === 'day24') {
         return `
@@ -3191,6 +3488,10 @@
         clearTimeout(activePuzzleHintTimeout);
         activePuzzleHintTimeout = null;
       }
+      if (activeRouletteTimeout) {
+        clearTimeout(activeRouletteTimeout);
+        activeRouletteTimeout = null;
+      }
     }
 
     function openDayModal(day) {
@@ -3230,6 +3531,8 @@
         wireVoucherRedeem(day);
       } else if (data.type === 'puzzle') {
         wirePuzzleGame(day, data);
+      } else if (data.type === 'roulette') {
+        wireRouletteGame(day, data);
       } else if (data.type === 'day24') {
         launchConfetti(140);
         document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
@@ -3561,6 +3864,169 @@
         renderTiles();
       };
       probe.src = data.photoUrl;
+    }
+
+    function wireRouletteGame(day, data) {
+      const stageEl = document.getElementById('roulette-stage');
+      const wheelSvg = document.getElementById('roulette-wheel-svg');
+      const spinBtn = document.getElementById('btn-spin-roulette');
+      const instructionEl = document.getElementById('roulette-instruction');
+      const resultCard = document.getElementById('roulette-result-card');
+      const resultEmoji = document.getElementById('roulette-result-emoji');
+      const resultTitle = document.getElementById('roulette-result-title');
+      const resultDesc = document.getElementById('roulette-result-desc');
+      const optionsList = document.getElementById('roulette-options-list');
+      const testResetBtn = document.getElementById('btn-roulette-test-reset');
+      if (!wheelSvg || !spinBtn) return;
+
+      const options = Array.isArray(data.options) ? data.options : [];
+      const count = options.length;
+      if (count === 0) return;
+
+      // Paleta Navidad de Gala: 7 tonos alternados para alto contraste sin vecinos repetidos
+      const palette = [
+        { bg: '#9B111E', text: '#FDFBF7' },
+        { bg: '#1B1A1E', text: '#F4E3AE' },
+        { bg: '#F4EDE1', text: '#4A0E17' },
+        { bg: '#6E1320', text: '#FDFBF7' },
+        { bg: '#D4AF37', text: '#19090C' },
+        { bg: '#252428', text: '#F4E3AE' },
+        { bg: '#F4EDE1', text: '#4A0E17' }
+      ];
+
+      const cx = 160;
+      const cy = 160;
+      const r = 152;
+      const sliceDeg = 360 / count;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+
+      // Construcción precisa del SVG con los sectores partiendo de las 12 en punto (-90°)
+      let svgParts = [];
+      for (let i = 0; i < count; i++) {
+        const startDeg = -90 + i * sliceDeg;
+        const endDeg = startDeg + sliceDeg;
+        const midDeg = startDeg + sliceDeg / 2;
+
+        const x1 = cx + r * Math.cos(toRad(startDeg));
+        const y1 = cy + r * Math.sin(toRad(startDeg));
+        const x2 = cx + r * Math.cos(toRad(endDeg));
+        const y2 = cy + r * Math.sin(toRad(endDeg));
+        const largeArc = sliceDeg > 180 ? 1 : 0;
+
+        const color = palette[i % palette.length];
+        const opt = options[i];
+
+        svgParts.push(
+          `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${color.bg}" stroke="#D4AF37" stroke-width="1.6"/>`
+        );
+
+        svgParts.push(
+          `<g transform="rotate(${midDeg.toFixed(2)}, ${cx}, ${cy})">
+             <text x="234" y="160" fill="${color.text}" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">${escapeHTML(opt.label || opt.title)}</text>
+             <text x="288" y="160" font-size="17" text-anchor="middle" dominant-baseline="central" transform="rotate(90, 288, 160)">${escapeHTML(opt.emoji || '✨')}</text>
+           </g>`
+        );
+      }
+
+      // Luces doradas decorativas alrededor del aro interior
+      for (let k = 0; k < count * 2; k++) {
+        const dotDeg = -90 + k * (360 / (count * 2));
+        const dx = cx + 146 * Math.cos(toRad(dotDeg));
+        const dy = cy + 146 * Math.sin(toRad(dotDeg));
+        svgParts.push(
+          `<circle cx="${dx.toFixed(2)}" cy="${dy.toFixed(2)}" r="2.6" fill="#FFF7D6" opacity="0.88"/>`
+        );
+      }
+
+      wheelSvg.innerHTML = svgParts.join('');
+
+      const getTargetAngleForIndex = (idx) => {
+        const raw = 360 - (idx + 0.5) * sliceDeg;
+        return ((raw % 360) + 360) % 360;
+      };
+
+      let currentRotation = 0;
+      let isSpinning = false;
+
+      const highlightChip = (winIdx) => {
+        if (!optionsList) return;
+        optionsList.querySelectorAll('.roulette-option-chip').forEach((chip) => {
+          chip.classList.toggle('is-winner', Number(chip.dataset.optIdx) === winIdx);
+        });
+      };
+
+      const savedIdx = Object.prototype.hasOwnProperty.call(rouletteResults, String(day))
+        ? Number(rouletteResults[String(day)])
+        : null;
+      if (savedIdx !== null && savedIdx >= 0 && savedIdx < count) {
+        currentRotation = getTargetAngleForIndex(savedIdx);
+        wheelSvg.style.transition = 'none';
+        wheelSvg.style.transform = `rotate(${currentRotation.toFixed(2)}deg)`;
+      }
+
+      const startSpin = () => {
+        if (isSpinning) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+        spinBtn.textContent = 'Girando... ✨';
+        if (stageEl) stageEl.classList.add('is-spinning');
+        if (resultCard) resultCard.hidden = true;
+        if (testResetBtn) testResetBtn.hidden = true;
+
+        const winningIdx = Math.floor(Math.random() * count);
+        const targetMod = getTargetAngleForIndex(winningIdx);
+        const jitter = (Math.random() - 0.5) * sliceDeg * 0.44;
+        const currentMod = ((currentRotation % 360) + 360) % 360;
+        let delta = targetMod + jitter - currentMod;
+        while (delta < 0) delta += 360;
+        const extraTurns = (5 + Math.floor(Math.random() * 2)) * 360;
+        currentRotation = currentRotation + extraTurns + delta;
+
+        wheelSvg.style.transition = 'transform 4.6s cubic-bezier(0.14, 0.85, 0.22, 1)';
+        void wheelSvg.offsetWidth;
+        wheelSvg.style.transform = `rotate(${currentRotation.toFixed(2)}deg)`;
+
+        activeRouletteTimeout = setTimeout(() => {
+          activeRouletteTimeout = null;
+          isSpinning = false;
+          if (stageEl) stageEl.classList.remove('is-spinning');
+
+          const winner = options[winningIdx];
+          rouletteResults[String(day)] = winningIdx;
+          saveProgress();
+
+          if (instructionEl) instructionEl.hidden = true;
+          if (resultEmoji) resultEmoji.textContent = winner.emoji || '🎁';
+          if (resultTitle) resultTitle.textContent = winner.title || winner.label;
+          if (resultDesc) resultDesc.textContent = winner.description || '';
+          if (resultCard) resultCard.hidden = false;
+
+          spinBtn.className = 'btn-voucher-redeemed';
+          spinBtn.textContent = '✓ Premio ganado y guardado';
+          spinBtn.disabled = true;
+
+          highlightChip(winningIdx);
+          if (testResetBtn && previewMode) testResetBtn.hidden = false;
+
+          launchConfetti(140);
+          showToast(`¡Te ganaste: ${winner.title}! 🎉`);
+        }, 4700);
+      };
+
+      spinBtn.addEventListener('click', startSpin);
+
+      testResetBtn?.addEventListener('click', () => {
+        if (isSpinning) return;
+        delete rouletteResults[String(day)];
+        saveProgress();
+        if (resultCard) resultCard.hidden = true;
+        if (instructionEl) instructionEl.hidden = false;
+        testResetBtn.hidden = true;
+        highlightChip(-1);
+        spinBtn.className = 'btn-gold';
+        spinBtn.textContent = data.buttonText || 'Girar ruleta';
+        spinBtn.disabled = false;
+      });
     }
 
     function wireVoucherRedeem(day) {
