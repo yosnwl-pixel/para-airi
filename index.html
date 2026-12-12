@@ -1652,6 +1652,208 @@
       text-align: center;
     }
 
+    /* --- Rompecabezas 4×4 Interactivo (puzzle · Día 12) --- */
+    .puzzle-header-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(253, 251, 247, 0.78);
+      text-align: center;
+    }
+
+    .puzzle-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(253, 251, 247, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-pale);
+    }
+
+    .puzzle-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      padding: 6px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.34) 0%, rgba(74, 14, 23, 0.55) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.54);
+      transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .puzzle-frame.is-solved {
+      border-color: var(--gold-pale);
+      box-shadow: 0 18px 40px rgba(212, 175, 55, 0.34), 0 0 0 1px rgba(244, 227, 174, 0.55);
+    }
+
+    .puzzle-board {
+      position: relative;
+      display: grid;
+      width: 280px;
+      height: 280px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #170F12;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .puzzle-tile {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background-repeat: no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(18, 18, 20, 0.82), inset 0 0 0 1.5px rgba(212, 175, 55, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.25s ease, filter 0.16s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .puzzle-tile.is-selected {
+      z-index: 3;
+      transform: scale(0.92);
+      box-shadow: 0 0 0 2.5px var(--gold-pale), 0 0 14px rgba(212, 175, 55, 0.85);
+      filter: brightness(1.12);
+    }
+
+    .puzzle-tile.is-swapped {
+      animation: puzzlePop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes puzzlePop {
+      0% { transform: scale(0.88); }
+      65% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .puzzle-board.is-solved .puzzle-tile {
+      box-shadow: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .puzzle-hint-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: #121214;
+      cursor: pointer;
+      animation: puzzleFadeIn 0.2s ease;
+    }
+
+    .puzzle-hint-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .puzzle-hint-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(18, 18, 20, 0.84);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: var(--gold-pale);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .puzzle-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-puzzle-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold-pale);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-puzzle-secondary:hover { background: rgba(253, 251, 247, 0.15); }
+    .btn-puzzle-secondary:active { transform: scale(0.96); }
+
+    .puzzle-secret-card {
+      padding: 18px 16px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(155, 17, 30, 0.24) 0%, rgba(212, 175, 55, 0.14) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.62);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      animation: puzzleReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .puzzle-secret-kicker {
+      margin: 0 0 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .puzzle-secret-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1.22;
+    }
+
+    .puzzle-secret-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: #F4EBE0;
+    }
+
+    @keyframes puzzleFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes puzzleReveal {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* --- Placeholder (Días 8–23) --- */
     .placeholder-card {
       text-align: center;
@@ -1796,7 +1998,7 @@
           <path d="M32 19C25.5 19 19.5 14.8 21.2 10.4C22.8 6.4 29 9.2 32 15.2C35 9.2 41.2 6.4 42.8 10.4C44.5 14.8 38.5 19 32 19Z" fill="#D4AF37" />
         </svg>
         <span class="cover-emblem-dot"></span>
-  </div>
+      </div>
 
       <p class="cover-eyebrow">CALENDARIO DE ADVIENTO · 2026</p>
 
@@ -1930,6 +2132,7 @@
          - 'photo'       : Polaroid + recuerdo escrito
          - 'audio'       : Nota de voz destacada con micrófono animado + HTML5 audio
          - 'video'       : Video incrustado (YouTube o MP4) + mensaje
+         - 'puzzle'      : Rompecabezas interactivo 4×4 de tocar para intercambiar
          - 'day24'       : Celebración dorada especial de Nochebuena + confeti
          - 'placeholder' : Espacio limpio listo para editar en GitHub
        ========================================================================= */
@@ -2051,9 +2254,15 @@
         footerNote: 'Mañana llegamos a la mitad · Puerta 12 ✨'
       },
       12: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 12',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'puzzle',
+        title: 'Mitad del camino · 12 de 24',
+        photoUrl: 'fotos/dia12.webp',
+        gridSize: 4,
+        instruction: 'Toca dos piezas para intercambiarlas y arma la foto para desbloquear tu mensaje de mitad del calendario.',
+        secretKicker: '★ 12 DE 24 · MITAD DEL CALENDARIO ★',
+        secretTitle: '¡Ya vamos por la mitad, mi amor! ✨',
+        message: '12 cajitas abiertas y todavía nos quedan 12 sorpresas más rumbo a Nochebuena. Gracias por disfrutar conmigo cada una de estas mañanas, mi niña. Así como encajan estas piezas, tú encajas perfecto en mi vida. ¡Lo mejor de diciembre apenas viene! 🤎',
+        footerNote: '12 de 24 · ¡Ya llegamos a la mitad del calendario! ✨'
       },
       13: {
         type: 'placeholder',
@@ -2166,6 +2375,7 @@
     const VENEZUELA_OFFSET_MS = -4 * 60 * 60 * 1000; // America/Caracas (UTC-4 fijo)
     const STORAGE_OPENED_KEY = 'airi_adviento_2026_opened';
     const STORAGE_VOUCHERS_KEY = 'airi_adviento_2026_vouchers';
+    const STORAGE_PUZZLES_KEY = 'airi_adviento_2026_puzzles';
     const SHORT_WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
     let previewMode = false;
@@ -2174,6 +2384,8 @@
     let dateVerificationState = 'verifying';
     let openedDoors = new Set();
     let redeemedVouchers = new Set();
+    let solvedPuzzles = new Set();
+    let activePuzzleHintTimeout = null;
     let activeAudioEl = null;
     let activeVideoEl = null;
     let toastTimeout = null;
@@ -2354,6 +2566,8 @@
         if (Array.isArray(rawOpened)) openedDoors = new Set(rawOpened);
         const rawVouchers = JSON.parse(localStorage.getItem(STORAGE_VOUCHERS_KEY) || '[]');
         if (Array.isArray(rawVouchers)) redeemedVouchers = new Set(rawVouchers);
+        const rawPuzzles = JSON.parse(localStorage.getItem(STORAGE_PUZZLES_KEY) || '[]');
+        if (Array.isArray(rawPuzzles)) solvedPuzzles = new Set(rawPuzzles);
       } catch (e) {}
     }
 
@@ -2361,6 +2575,7 @@
       try {
         localStorage.setItem(STORAGE_OPENED_KEY, JSON.stringify(Array.from(openedDoors)));
         localStorage.setItem(STORAGE_VOUCHERS_KEY, JSON.stringify(Array.from(redeemedVouchers)));
+        localStorage.setItem(STORAGE_PUZZLES_KEY, JSON.stringify(Array.from(solvedPuzzles)));
       } catch (e) {}
     }
 
@@ -2486,7 +2701,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 11)) {
+        } else if (today || (previewMode && slot.day === 12)) {
           stateClass = 'is-available';
         }
 
@@ -2854,6 +3069,60 @@
         `;
       }
 
+      // ROMPECABEZAS INTERACTIVO 4×4 (puzzle · Día 12)
+      if (data.type === 'puzzle') {
+        const size = Number(data.gridSize) || 4;
+        const totalTiles = size * size;
+        const alreadySolved = solvedPuzzles.has(day);
+
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <p id="puzzle-instruction" class="puzzle-header-copy" ${alreadySolved ? 'hidden' : ''}>
+              ${escapeHTML(data.instruction || 'Toca dos piezas para intercambiarlas hasta completar la foto.')}
+            </p>
+
+            <div class="puzzle-stats-bar">
+              <span id="puzzle-moves-label">Movimientos: 0</span>
+              <span id="puzzle-correct-label">${alreadySolved ? `¡Completado! ${totalTiles}/${totalTiles}` : `En su sitio: 0/${totalTiles}`}</span>
+            </div>
+
+            <div id="puzzle-stage" class="puzzle-stage">
+              <div id="puzzle-frame" class="puzzle-frame ${alreadySolved ? 'is-solved' : ''}">
+                <div
+                  id="puzzle-board"
+                  class="puzzle-board ${alreadySolved ? 'is-solved' : ''}"
+                  style="grid-template-columns: repeat(${size}, 1fr); grid-template-rows: repeat(${size}, 1fr);"
+                  aria-label="Rompecabezas de ${size} por ${size}"
+                ></div>
+
+                <div id="puzzle-hint-overlay" class="puzzle-hint-overlay" hidden>
+                  <img src="${escapeHTML(data.photoUrl)}" alt="Pista del rompecabezas" />
+                  <span class="puzzle-hint-pill">Vista previa · toca para cerrar</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="puzzle-error-note" class="video-error-note" hidden></p>
+
+            <div class="puzzle-actions">
+              <button id="btn-puzzle-hint" type="button" class="btn-puzzle-secondary" ${alreadySolved ? 'hidden' : ''}>
+                👁 Ver pista
+              </button>
+              <button id="btn-puzzle-shuffle" type="button" class="btn-puzzle-secondary">
+                ${alreadySolved ? '↻ Armar de nuevo' : '↻ Mezclar'}
+              </button>
+            </div>
+
+            <div id="puzzle-secret-card" class="puzzle-secret-card" ${alreadySolved ? '' : 'hidden'}>
+              <p class="puzzle-secret-kicker">${escapeHTML(data.secretKicker || 'MENSAJE DESBLOQUEADO')}</p>
+              <h4 class="puzzle-secret-title">${escapeHTML(data.secretTitle || '¡Lo lograste! ✨')}</h4>
+              <p class="puzzle-secret-text">${escapeHTML(data.message || '')}</p>
+            </div>
+          </div>
+        `;
+      }
+
       // CELEBRACIÓN DORADA DEL DÍA 24 (day24)
       if (data.type === 'day24') {
         return `
@@ -2918,6 +3187,10 @@
           activeIframe.src = 'about:blank';
         } catch (e) {}
       }
+      if (activePuzzleHintTimeout) {
+        clearTimeout(activePuzzleHintTimeout);
+        activePuzzleHintTimeout = null;
+      }
     }
 
     function openDayModal(day) {
@@ -2955,6 +3228,8 @@
         wireVinylToggle();
       } else if (data.type === 'voucher') {
         wireVoucherRedeem(day);
+      } else if (data.type === 'puzzle') {
+        wirePuzzleGame(day, data);
       } else if (data.type === 'day24') {
         launchConfetti(140);
         document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
@@ -3092,6 +3367,200 @@
         const paused = vinyl.classList.toggle('is-paused');
         btn.textContent = paused ? 'Reanudar vinilo' : 'Pausar vinilo';
       });
+    }
+
+    function wirePuzzleGame(day, data) {
+      const stageEl = document.getElementById('puzzle-stage');
+      const frameEl = document.getElementById('puzzle-frame');
+      const boardEl = document.getElementById('puzzle-board');
+      const hintOverlay = document.getElementById('puzzle-hint-overlay');
+      const hintBtn = document.getElementById('btn-puzzle-hint');
+      const shuffleBtn = document.getElementById('btn-puzzle-shuffle');
+      const movesLabel = document.getElementById('puzzle-moves-label');
+      const correctLabel = document.getElementById('puzzle-correct-label');
+      const instructionEl = document.getElementById('puzzle-instruction');
+      const secretCard = document.getElementById('puzzle-secret-card');
+      const errorNote = document.getElementById('puzzle-error-note');
+      if (!stageEl || !frameEl || !boardEl) return;
+
+      const size = Number(data.gridSize) || 4;
+      const total = size * size;
+      let isSolved = solvedPuzzles.has(day);
+      let selectedPos = null;
+      let moves = 0;
+      let board = Array.from({ length: total }, (_, i) => i);
+
+      const countCorrect = () => {
+        let ok = 0;
+        for (let i = 0; i < total; i++) {
+          if (board[i] === i) ok++;
+        }
+        return ok;
+      };
+
+      const shuffleBoard = () => {
+        board = Array.from({ length: total }, (_, i) => i);
+        let attempts = 0;
+        do {
+          for (let i = total - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = board[i];
+            board[i] = board[j];
+            board[j] = tmp;
+          }
+          attempts++;
+        } while (countCorrect() > Math.max(2, Math.floor(total / 5)) && attempts < 20);
+        if (countCorrect() === total) {
+          const tmp = board[0];
+          board[0] = board[1];
+          board[1] = tmp;
+        }
+      };
+
+      const updateStats = () => {
+        const ok = countCorrect();
+        if (movesLabel) movesLabel.textContent = `Movimientos: ${moves}`;
+        if (correctLabel) {
+          correctLabel.textContent = isSolved
+            ? `¡Completado! ${total}/${total}`
+            : `En su sitio: ${ok}/${total}`;
+        }
+      };
+
+      const renderTiles = (swappedPositions = []) => {
+        boardEl.innerHTML = '';
+        board.forEach((pieceIdx, pos) => {
+          const origRow = Math.floor(pieceIdx / size);
+          const origCol = pieceIdx % size;
+          const posX = size > 1 ? (origCol / (size - 1)) * 100 : 0;
+          const posY = size > 1 ? (origRow / (size - 1)) * 100 : 0;
+
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'puzzle-tile';
+          if (selectedPos === pos) tile.classList.add('is-selected');
+          if (swappedPositions.includes(pos)) tile.classList.add('is-swapped');
+          tile.style.backgroundImage = `url("${data.photoUrl}")`;
+          tile.style.backgroundSize = `${size * 100}% ${size * 100}%`;
+          tile.style.backgroundPosition = `${posX}% ${posY}%`;
+          tile.setAttribute('aria-label', `Pieza en posición ${pos + 1}`);
+          tile.addEventListener('click', () => handleTileTap(pos));
+          boardEl.appendChild(tile);
+        });
+        updateStats();
+      };
+
+      const hideHint = () => {
+        if (activePuzzleHintTimeout) {
+          clearTimeout(activePuzzleHintTimeout);
+          activePuzzleHintTimeout = null;
+        }
+        if (hintOverlay) hintOverlay.hidden = true;
+      };
+
+      const handleVictory = () => {
+        isSolved = true;
+        selectedPos = null;
+        hideHint();
+        frameEl.classList.add('is-solved');
+        boardEl.classList.add('is-solved');
+        if (instructionEl) instructionEl.hidden = true;
+        if (hintBtn) hintBtn.hidden = true;
+        if (shuffleBtn) shuffleBtn.textContent = '↻ Armar de nuevo';
+        if (secretCard) secretCard.hidden = false;
+
+        solvedPuzzles.add(day);
+        saveProgress();
+        renderTiles();
+        launchConfetti(140);
+        showToast('¡Lo lograste, mi amor! Ya vamos por la mitad ✨');
+      };
+
+      const handleTileTap = (pos) => {
+        if (isSolved) return;
+        if (selectedPos === null) {
+          selectedPos = pos;
+          renderTiles();
+          return;
+        }
+        if (selectedPos === pos) {
+          selectedPos = null;
+          renderTiles();
+          return;
+        }
+
+        const first = selectedPos;
+        const tmp = board[first];
+        board[first] = board[pos];
+        board[pos] = tmp;
+        selectedPos = null;
+        moves++;
+
+        if (countCorrect() === total) {
+          handleVictory();
+        } else {
+          renderTiles([first, pos]);
+        }
+      };
+
+      const sizeBoardFromImage = (natW, natH) => {
+        const ratio = natW > 0 && natH > 0 ? natW / natH : 1;
+        const availW = Math.min(stageEl.clientWidth - 16 || 320, 344);
+        const maxH = Math.min(window.innerHeight * 0.48, 370);
+        let boardW = Math.max(220, availW);
+        let boardH = boardW / ratio;
+        if (boardH > maxH) {
+          boardH = maxH;
+          boardW = boardH * ratio;
+        }
+        boardEl.style.width = `${Math.round(boardW)}px`;
+        boardEl.style.height = `${Math.round(boardH)}px`;
+      };
+
+      hintBtn?.addEventListener('click', () => {
+        if (isSolved || !hintOverlay) return;
+        hideHint();
+        hintOverlay.hidden = false;
+        activePuzzleHintTimeout = setTimeout(() => {
+          hintOverlay.hidden = true;
+          activePuzzleHintTimeout = null;
+        }, 2500);
+      });
+
+      hintOverlay?.addEventListener('click', hideHint);
+
+      shuffleBtn?.addEventListener('click', () => {
+        hideHint();
+        isSolved = false;
+        selectedPos = null;
+        moves = 0;
+        frameEl.classList.remove('is-solved');
+        boardEl.classList.remove('is-solved');
+        if (instructionEl) instructionEl.hidden = false;
+        if (hintBtn) hintBtn.hidden = false;
+        shuffleBtn.textContent = '↻ Mezclar';
+        if (secretCard && !solvedPuzzles.has(day)) secretCard.hidden = true;
+        shuffleBoard();
+        renderTiles();
+      });
+
+      const probe = new Image();
+      probe.onload = () => {
+        if (errorNote) errorNote.hidden = true;
+        sizeBoardFromImage(probe.naturalWidth, probe.naturalHeight);
+        if (!isSolved) shuffleBoard();
+        renderTiles();
+      };
+      probe.onerror = () => {
+        if (errorNote) {
+          errorNote.textContent = `No se encontró ${data.photoUrl} en esta vista previa (cargará automáticamente al subirlo a GitHub Pages).`;
+          errorNote.hidden = false;
+        }
+        sizeBoardFromImage(1, 1);
+        if (!isSolved) shuffleBoard();
+        renderTiles();
+      };
+      probe.src = data.photoUrl;
     }
 
     function wireVoucherRedeem(day) {
