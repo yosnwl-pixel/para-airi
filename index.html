@@ -2485,9 +2485,13 @@
         footerNote: 'Guarda tu premio y vuelve mañana para la puerta 15 ✨'
       },
       15: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 15',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'song',
+        title: 'TUYO',
+        artist: 'Mora',
+        url: 'https://youtu.be/guXD3jFW9jQ?si=cyupi-SPico1C2tN',
+        buttonText: 'Escuchar en YouTube',
+        message: 'Sé que es tu canción favorita, y también me gusta mucho y es inevitable pensar en ti cuando la escucho, obviamente debía incluirla aquí. Te amo 🤎',
+        footerNote: 'Mañana te espera la puerta 16 ✨'
       },
       16: {
         type: 'placeholder',
@@ -2919,7 +2923,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && (slot.day === 13 || slot.day === 14))) {
+        } else if (today || (previewMode && slot.day === 15)) {
           stateClass = 'is-available';
         }
 
