@@ -2013,6 +2013,251 @@
       font-weight: 700;
     }
 
+    /* --- Raspa y Gana Dorado (scratch · Día 16) --- */
+    .scratch-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(253, 251, 247, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-pale);
+    }
+
+    .scratch-card-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52);
+      background: linear-gradient(160deg, #FFFFFF 0%, #F4E9D6 100%);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-prize-layer {
+      position: relative;
+      padding: 26px 20px 22px;
+      text-align: center;
+      color: #241217;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scratch-prize-emoji {
+      font-size: 32px;
+      line-height: 1;
+      margin: 0 0 8px;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+
+    .scratch-canvas.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* --- Quiz "Nosotros" (quiz · Día 17) --- */
+    .quiz-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-pale);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson-bright) 0%, var(--gold) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-card {
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(18, 18, 20, 0.72) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.44);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-question-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .quiz-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(253, 251, 247, 0.07);
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      color: var(--cream);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.35;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: rgba(253, 251, 247, 0.13);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .quiz-option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-pale);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: lowercase;
+    }
+
+    .quiz-option-btn.is-correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #4ADE80;
+      color: #F0FDF4;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.22);
+    }
+
+    .quiz-option-btn.is-correct .quiz-opt-letter {
+      background: #22C55E;
+      border-color: #86EFAC;
+      color: #052E16;
+    }
+
+    .quiz-option-btn.is-wrong {
+      background: rgba(185, 28, 28, 0.28);
+      border-color: #F87171;
+      color: #FEF2F2;
+    }
+
+    .quiz-option-btn.is-wrong .quiz-opt-letter {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+
+    .quiz-option-btn.is-hint-correct {
+      border-color: rgba(212, 175, 55, 0.85);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .quiz-feedback-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+      animation: puzzleReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-feedback-box.is-correct {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.52);
+      color: #DCFCE7;
+    }
+
+    .quiz-feedback-box.is-wrong {
+      background: rgba(155, 17, 30, 0.26);
+      border: 1px solid rgba(244, 227, 174, 0.45);
+      color: #FDE8E8;
+    }
+
+    .quiz-result-card {
+      padding: 24px 18px;
+      border-radius: 20px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(155, 17, 30, 0.28) 0%, rgba(212, 175, 55, 0.16) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.68);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+      animation: puzzleReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-score-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(18, 18, 20, 0.68);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-pale);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
     /* --- Placeholder (Días 8–23) --- */
     .placeholder-card {
       text-align: center;
@@ -2293,6 +2538,8 @@
          - 'video'       : Video incrustado (YouTube o MP4) + mensaje
          - 'puzzle'      : Rompecabezas interactivo 4×4 de tocar para intercambiar
          - 'roulette'    : Ruleta interactiva de planes y antojos con premio guardado
+         - 'scratch'     : Tarjeta raspa y gana dorada con premio oculto
+         - 'quiz'        : Quiz interactivo paso a paso con mensajes personalizados
          - 'day24'       : Celebración dorada especial de Nochebuena + confeti
          - 'placeholder' : Espacio limpio listo para editar en GitHub
        ========================================================================= */
@@ -2494,14 +2741,60 @@
         footerNote: 'Mañana te espera la puerta 16 ✨'
       },
       16: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 16',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'scratch',
+        title: 'Raspa y gana dorado',
+        instruction: 'Raspa la lámina dorada con tu dedo para descubrir el premio sorpresa de hoy ✨',
+        prizeKicker: 'VALE PARA LOS DOS',
+        prizeEmoji: '📸🎄',
+        prizeTitle: 'Sesión de fotos navideñas juntos',
+        prizeDescription: 'Válido para ambos: una tarde para arreglarnos bonitos y hacernos nuestras fotos juntos de estas Navidades, sin excusas y disfrutando cada foto.',
+        prizeCode: 'VALE #16 · NAVIDAD 2026 ♥',
+        extraNote: 'Tómale captura a tu vale descubierto para cuadrar nuestras fotos de Navidad ♥',
+        footerNote: 'Guarda tu vale y vuelve mañana para la puerta 17 ✨'
       },
       17: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 17',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'quiz',
+        title: 'Quiz: Nosotros ♥',
+        instruction: 'Vamos a ver qué tanto te sabes nuestra historia, mi amor 😏',
+        questions: [
+          {
+            question: 'Usualmente cuando salimos, ¿qué solemos comer?',
+            options: ['Perros calientes', 'Arroz chino', 'Empanadas', 'Ramen'],
+            correctIndices: [0],
+            correctMessage: 'Obviamente los perritos',
+            wrongMessage: '¿Qué es vale, tú no sabe qué es lo que más comemos?'
+          },
+          {
+            question: '¿Quién le gustó a quién primero?',
+            options: ['Josnel a Airi', 'Airi a Josnel', 'Ambos a la vez'],
+            correctIndices: [0],
+            correctMessage: 'Obvio tú estabas loquita por mí',
+            wrongMessage: 'Aaaachaaaa si tú estabas loquita por mí de hace tiempo ya'
+          },
+          {
+            question: '¿Cuándo fue que te sorprendí por primera vez?',
+            options: ['30 de Mayo', '30 de Diciembre', '21 de Septiembre'],
+            correctIndices: [0],
+            correctMessage: 'Dicho por ti misma "me sorprendió me acompañaras hasta que me fuera" (en el terminal)',
+            wrongMessage: 'Pues ovvio fue el 30 de mayo ya que dicho por ti misma "me sorprendió me acompañaras hasta que me fuera" (en el terminal)'
+          },
+          {
+            question: '¿Fecha de noviazgo?',
+            options: ['30 de Mayo 2025', '5 de junio 2025', 'No tenemos', '22 de septiembre 2025'],
+            correctIndices: [1],
+            correctMessage: 'Yuuupiitiiiiii',
+            wrongMessage: 'Arajo amor por Dios'
+          },
+          {
+            question: '¿Quién ama más a quién?',
+            options: ['Tú a mí', 'Yo a ti', 'Te amo', 'Te amo 3 millones'],
+            correctIndices: [0, 1, 2, 3],
+            correctMessage: 'OVVIO LOS DOS NOS AMAAMOOOOSSSS 🤎 (aunque yo más a ti)',
+            wrongMessage: 'OVVIO LOS DOS NOS AMAAMOOOOSSSS 🤎 (aunque yo más a ti)'
+          }
+        ],
+        closingMessage: 'Gracias por cada recuerdo, cada salida y por hacerme tan feliz. Te amo 3 millones, mi niña preciosa 🤎',
+        footerNote: '¡Solo falta una semana para Nochebuena! Puerta 18 mañana ✨'
       },
       18: {
         type: 'placeholder',
@@ -2591,6 +2884,8 @@
     const STORAGE_VOUCHERS_KEY = 'airi_adviento_2026_vouchers';
     const STORAGE_PUZZLES_KEY = 'airi_adviento_2026_puzzles';
     const STORAGE_ROULETTE_KEY = 'airi_adviento_2026_roulette';
+    const STORAGE_SCRATCH_KEY = 'airi_adviento_2026_scratches';
+    const STORAGE_QUIZ_KEY = 'airi_adviento_2026_quiz';
     const SHORT_WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
     let previewMode = false;
@@ -2603,6 +2898,9 @@
     let activePuzzleHintTimeout = null;
     let rouletteResults = {};
     let activeRouletteTimeout = null;
+    let revealedScratches = new Set();
+    let quizScores = {};
+    let activeScratchCleanup = null;
     let activeAudioEl = null;
     let activeVideoEl = null;
     let toastTimeout = null;
@@ -2789,6 +3087,12 @@
         if (rawRoulette && typeof rawRoulette === 'object' && !Array.isArray(rawRoulette)) {
           rouletteResults = rawRoulette;
         }
+        const rawScratches = JSON.parse(localStorage.getItem(STORAGE_SCRATCH_KEY) || '[]');
+        if (Array.isArray(rawScratches)) revealedScratches = new Set(rawScratches);
+        const rawQuiz = JSON.parse(localStorage.getItem(STORAGE_QUIZ_KEY) || '{}');
+        if (rawQuiz && typeof rawQuiz === 'object' && !Array.isArray(rawQuiz)) {
+          quizScores = rawQuiz;
+        }
       } catch (e) {}
     }
 
@@ -2798,6 +3102,8 @@
         localStorage.setItem(STORAGE_VOUCHERS_KEY, JSON.stringify(Array.from(redeemedVouchers)));
         localStorage.setItem(STORAGE_PUZZLES_KEY, JSON.stringify(Array.from(solvedPuzzles)));
         localStorage.setItem(STORAGE_ROULETTE_KEY, JSON.stringify(rouletteResults));
+        localStorage.setItem(STORAGE_SCRATCH_KEY, JSON.stringify(Array.from(revealedScratches)));
+        localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(quizScores));
       } catch (e) {}
     }
 
@@ -2923,7 +3229,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 15)) {
+        } else if (today || (previewMode && (slot.day === 16 || slot.day === 17))) {
           stateClass = 'is-available';
         }
 
@@ -3424,6 +3730,99 @@
         `;
       }
 
+      // RASPA Y GANA DORADO (scratch · Día 16)
+      if (data.type === 'scratch') {
+        const alreadyRevealed = revealedScratches.has(day);
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <p id="scratch-instruction" class="puzzle-header-copy" ${alreadyRevealed ? 'hidden' : ''}>
+              ${escapeHTML(data.instruction || 'Raspa la lámina dorada con tu dedo para revelar tu sorpresa ✨')}
+            </p>
+
+            <div class="scratch-meta-bar">
+              <span id="scratch-status-label">${alreadyRevealed ? '✨ ¡Premio descubierto!' : '🪙 Raspa la lámina dorada'}</span>
+              <span id="scratch-pct-label">${alreadyRevealed ? '100%' : '0%'}</span>
+            </div>
+
+            <div id="scratch-card-wrap" class="scratch-card-wrap">
+              <span class="ticket-notch ticket-notch-l" aria-hidden="true"></span>
+              <span class="ticket-notch ticket-notch-r" aria-hidden="true"></span>
+
+              <div class="scratch-prize-layer">
+                <span class="ticket-kicker">${escapeHTML(data.prizeKicker || 'VALE SORPRESA')}</span>
+                <p class="scratch-prize-emoji" aria-hidden="true">${escapeHTML(data.prizeEmoji || '🎁')}</p>
+                <h4 class="ticket-title" style="font-size:25px;">${escapeHTML(data.prizeTitle || '')}</h4>
+                <p class="ticket-sub">${escapeHTML(data.prizeDescription || '')}</p>
+                <p class="ticket-code">${escapeHTML(data.prizeCode || `VALE #${day} · PARA AIRI`)}</p>
+
+                <div id="scratch-stamp" class="voucher-stamp" ${alreadyRevealed ? '' : 'hidden'}>
+                  ¡GANADO!
+                </div>
+              </div>
+
+              <canvas
+                id="scratch-canvas"
+                class="scratch-canvas ${alreadyRevealed ? 'is-revealed' : ''}"
+                aria-label="Área dorada para raspar"
+              ></canvas>
+            </div>
+
+            <div class="puzzle-actions">
+              <button id="btn-scratch-reveal" type="button" class="btn-puzzle-secondary" ${alreadyRevealed ? 'hidden' : ''}>
+                ✨ Revelar todo
+              </button>
+              ${
+                previewMode
+                  ? `<button id="btn-scratch-reset" type="button" class="btn-puzzle-secondary" ${alreadyRevealed ? '' : 'hidden'}>
+                       ↻ Raspar de nuevo (Modo Prueba)
+                     </button>`
+                  : ''
+              }
+            </div>
+
+            <p id="scratch-extra-note" style="margin:0; text-align:center; font-size:12px; color:rgba(244,227,174,0.88);" ${alreadyRevealed ? '' : 'hidden'}>
+              ${escapeHTML(data.extraNote || 'Tómale captura a tu premio para cobrarlo ♥')}
+            </p>
+          </div>
+        `;
+      }
+
+      // QUIZ "NOSOTROS" (quiz · Día 17)
+      if (data.type === 'quiz') {
+        const questions = Array.isArray(data.questions) ? data.questions : [];
+        const savedScore = Object.prototype.hasOwnProperty.call(quizScores, String(day))
+          ? Number(quizScores[String(day)])
+          : null;
+
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <p id="quiz-instruction" class="puzzle-header-copy">
+              ${escapeHTML(data.instruction || 'Responde las preguntas y descubre tu puntaje ♥')}
+            </p>
+
+            <div id="quiz-progress-wrap" class="quiz-progress-wrap">
+              <div class="quiz-progress-meta">
+                <span id="quiz-step-label">Pregunta 1 de ${questions.length}</span>
+                <span id="quiz-score-live">Aciertos: 0</span>
+              </div>
+              <div class="quiz-progress-track">
+                <div id="quiz-progress-fill" class="quiz-progress-fill" style="width:${questions.length ? (100 / questions.length).toFixed(1) : 0}%;"></div>
+              </div>
+            </div>
+
+            <div id="quiz-stage"></div>
+
+            ${
+              savedScore !== null
+                ? `<p id="quiz-prev-score" style="margin:0; text-align:center; font-size:11px; color:rgba(253,251,247,0.58);">Tu último resultado guardado: ${savedScore} / ${questions.length}</p>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
       // CELEBRACIÓN DORADA DEL DÍA 24 (day24)
       if (data.type === 'day24') {
         return `
@@ -3496,6 +3895,10 @@
         clearTimeout(activeRouletteTimeout);
         activeRouletteTimeout = null;
       }
+      if (activeScratchCleanup) {
+        try { activeScratchCleanup(); } catch (e) {}
+        activeScratchCleanup = null;
+      }
     }
 
     function openDayModal(day) {
@@ -3537,6 +3940,10 @@
         wirePuzzleGame(day, data);
       } else if (data.type === 'roulette') {
         wireRouletteGame(day, data);
+      } else if (data.type === 'scratch') {
+        wireScratchCard(day, data);
+      } else if (data.type === 'quiz') {
+        wireQuizGame(day, data);
       } else if (data.type === 'day24') {
         launchConfetti(140);
         document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
@@ -4031,6 +4438,368 @@
         spinBtn.textContent = data.buttonText || 'Girar ruleta';
         spinBtn.disabled = false;
       });
+    }
+
+    function wireScratchCard(day, data) {
+      const wrapEl = document.getElementById('scratch-card-wrap');
+      const canvas = document.getElementById('scratch-canvas');
+      const pctLabel = document.getElementById('scratch-pct-label');
+      const statusLabel = document.getElementById('scratch-status-label');
+      const instructionEl = document.getElementById('scratch-instruction');
+      const stampEl = document.getElementById('scratch-stamp');
+      const revealBtn = document.getElementById('btn-scratch-reveal');
+      const resetBtn = document.getElementById('btn-scratch-reset');
+      const extraNote = document.getElementById('scratch-extra-note');
+      if (!wrapEl || !canvas) return;
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      let isRevealed = revealedScratches.has(day);
+      let isDrawing = false;
+      let lastPoint = null;
+      let moveCounter = 0;
+
+      const drawGoldFoil = () => {
+        const w = Math.max(240, Math.round(wrapEl.offsetWidth));
+        const h = Math.max(220, Math.round(wrapEl.offsetHeight));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Fondo metálico dorado
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#F6E6B2');
+        grad.addColorStop(0.28, '#D4AF37');
+        grad.addColorStop(0.55, '#B58B27');
+        grad.addColorStop(0.78, '#E9CE7A');
+        grad.addColorStop(1, '#9E7620');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Textura sutil de brillo cepillado
+        ctx.strokeStyle = 'rgba(255, 252, 234, 0.22)';
+        ctx.lineWidth = 1.2;
+        for (let y = -h; y < w + h; y += 14) {
+          ctx.beginPath();
+          ctx.moveTo(y, 0);
+          ctx.lineTo(y - h * 0.45, h);
+          ctx.stroke();
+        }
+
+        // Marco decorativo interno
+        ctx.strokeStyle = 'rgba(74, 14, 23, 0.42)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+        ctx.setLineDash([]);
+
+        // Estrellitas sutiles en las esquinas
+        ctx.fillStyle = 'rgba(255, 253, 240, 0.72)';
+        ctx.font = '600 16px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✦', 30, 30);
+        ctx.fillText('✦', w - 30, 30);
+        ctx.fillText('✦', 30, h - 30);
+        ctx.fillText('✦', w - 30, h - 30);
+
+        // Texto central sobre la lámina dorada
+        ctx.fillStyle = '#3B0A13';
+        ctx.font = 'italic 700 25px Playfair Display, Georgia, serif';
+        ctx.fillText('✨ Raspa aquí ✨', w / 2, h / 2 - 12);
+        ctx.fillStyle = 'rgba(59, 10, 19, 0.8)';
+        ctx.font = '700 11.5px Plus Jakarta Sans, sans-serif';
+        ctx.fillText('DESLIZA TU DEDO PARA DESCUBRIR', w / 2, h / 2 + 18);
+      };
+
+      const getPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      };
+
+      const scratchAt = (pt) => {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 44;
+
+        ctx.beginPath();
+        if (lastPoint) {
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        lastPoint = pt;
+      };
+
+      const computeScratchedPercent = () => {
+        try {
+          const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          let sampled = 0;
+          const step = 4 * 16;
+          for (let i = 3; i < pixels.length; i += step) {
+            sampled++;
+            if (pixels[i] < 128) cleared++;
+          }
+          return sampled > 0 ? Math.round((cleared / sampled) * 100) : 0;
+        } catch (e) {
+          return 0;
+        }
+      };
+
+      const completeReveal = () => {
+        if (isRevealed) return;
+        isRevealed = true;
+        isDrawing = false;
+        lastPoint = null;
+        canvas.classList.add('is-revealed');
+        if (pctLabel) pctLabel.textContent = '100%';
+        if (statusLabel) statusLabel.textContent = '✨ ¡Premio descubierto!';
+        if (instructionEl) instructionEl.hidden = true;
+        if (stampEl) stampEl.hidden = false;
+        if (revealBtn) revealBtn.hidden = true;
+        if (resetBtn && previewMode) resetBtn.hidden = false;
+        if (extraNote) extraNote.hidden = false;
+
+        revealedScratches.add(day);
+        saveProgress();
+        launchConfetti(135);
+        showToast('¡Premio descubierto! Sesión de fotos navideñas juntos 📸🎄');
+      };
+
+      const checkProgress = () => {
+        if (isRevealed) return;
+        const pct = computeScratchedPercent();
+        if (pctLabel) pctLabel.textContent = `${Math.min(100, pct)}%`;
+        if (pct >= 48) {
+          completeReveal();
+        }
+      };
+
+      const onDown = (e) => {
+        if (isRevealed) return;
+        e.preventDefault();
+        isDrawing = true;
+        lastPoint = null;
+        scratchAt(getPoint(e));
+        moveCounter = 0;
+      };
+
+      const onMove = (e) => {
+        if (!isDrawing || isRevealed) return;
+        e.preventDefault();
+        scratchAt(getPoint(e));
+        moveCounter++;
+        if (moveCounter % 6 === 0) checkProgress();
+      };
+
+      const onUp = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPoint = null;
+        checkProgress();
+      };
+
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+      activeScratchCleanup = () => {
+        window.removeEventListener('pointerup', onUp);
+      };
+      canvas.addEventListener('touchstart', (e) => { if (!isRevealed) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { if (!isRevealed) e.preventDefault(); }, { passive: false });
+
+      revealBtn?.addEventListener('click', completeReveal);
+
+      resetBtn?.addEventListener('click', () => {
+        revealedScratches.delete(day);
+        saveProgress();
+        isRevealed = false;
+        canvas.classList.remove('is-revealed');
+        if (pctLabel) pctLabel.textContent = '0%';
+        if (statusLabel) statusLabel.textContent = '🪙 Raspa la lámina dorada';
+        if (instructionEl) instructionEl.hidden = false;
+        if (stampEl) stampEl.hidden = true;
+        if (revealBtn) revealBtn.hidden = false;
+        resetBtn.hidden = true;
+        if (extraNote) extraNote.hidden = true;
+        drawGoldFoil();
+      });
+
+      if (!isRevealed) {
+        requestAnimationFrame(drawGoldFoil);
+      }
+    }
+
+    function wireQuizGame(day, data) {
+      const stageEl = document.getElementById('quiz-stage');
+      const progressWrap = document.getElementById('quiz-progress-wrap');
+      const stepLabel = document.getElementById('quiz-step-label');
+      const scoreLive = document.getElementById('quiz-score-live');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const instructionEl = document.getElementById('quiz-instruction');
+      const prevScoreEl = document.getElementById('quiz-prev-score');
+      if (!stageEl) return;
+
+      const questions = Array.isArray(data.questions) ? data.questions : [];
+      const total = questions.length;
+      if (total === 0) return;
+
+      const letters = ['a', 'b', 'c', 'd', 'e'];
+      let currentIdx = 0;
+      let score = 0;
+      let answeredCurrent = false;
+
+      const updateProgress = () => {
+        if (stepLabel) stepLabel.textContent = `Pregunta ${Math.min(currentIdx + 1, total)} de ${total}`;
+        if (scoreLive) scoreLive.textContent = `Aciertos: ${score}`;
+        if (progressFill) {
+          const pct = ((currentIdx + (answeredCurrent ? 1 : 0)) / total) * 100;
+          progressFill.style.width = `${Math.min(100, Math.max(100 / total, pct)).toFixed(1)}%`;
+        }
+      };
+
+      const renderResult = () => {
+        if (progressWrap) progressWrap.hidden = true;
+        if (instructionEl) instructionEl.hidden = true;
+        if (prevScoreEl) prevScoreEl.hidden = true;
+
+        quizScores[String(day)] = score;
+        saveProgress();
+
+        let verdictEmoji = '🏆🤎';
+        let verdictTitle = '¡Novia nivel experta! 🤎';
+        if (score === total) {
+          verdictEmoji = '👑🤎';
+          verdictTitle = '¡Puntaje perfecto, mi amor! 🤎';
+        } else if (score >= total - 1) {
+          verdictEmoji = '✨🤎';
+          verdictTitle = '¡Casi perfecto, mi niña! ✨';
+        } else if (score >= 3) {
+          verdictEmoji = '😏🤎';
+          verdictTitle = 'Pasaste la prueba por poquito 😏';
+        } else {
+          verdictEmoji = '😂🤎';
+          verdictTitle = 'Jajaja toca repasar nuestra historia 😂';
+        }
+
+        stageEl.innerHTML = `
+          <div class="quiz-result-card">
+            <p class="roulette-result-emoji">${verdictEmoji}</p>
+            <span class="quiz-score-badge">Puntaje: ${score} / ${total}</span>
+            <h4 class="roulette-result-title">${escapeHTML(verdictTitle)}</h4>
+            <p class="roulette-result-desc">${escapeHTML(data.closingMessage || 'Gracias por jugar conmigo, mi amor 🤎')}</p>
+            <div class="puzzle-actions" style="margin-top:16px;">
+              <button id="btn-quiz-replay" type="button" class="btn-puzzle-secondary">
+                ↻ Jugar otra vez
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-replay')?.addEventListener('click', () => {
+          currentIdx = 0;
+          score = 0;
+          answeredCurrent = false;
+          if (progressWrap) progressWrap.hidden = false;
+          if (instructionEl) instructionEl.hidden = false;
+          renderQuestion();
+        });
+
+        launchConfetti(140);
+        showToast(`¡Terminaste el quiz con ${score}/${total} aciertos! 🤎`);
+      };
+
+      const renderQuestion = () => {
+        answeredCurrent = false;
+        const q = questions[currentIdx];
+        updateProgress();
+
+        const optionsHTML = q.options
+          .map(
+            (opt, idx) => `
+              <button type="button" class="quiz-option-btn" data-opt-idx="${idx}">
+                <span class="quiz-opt-letter">${letters[idx] || idx + 1}</span>
+                <span>${escapeHTML(opt)}</span>
+              </button>
+            `
+          )
+          .join('');
+
+        stageEl.innerHTML = `
+          <div class="quiz-card">
+            <h4 class="quiz-question-text">${escapeHTML(q.question)}</h4>
+            <div id="quiz-options-col" class="quiz-options-col">
+              ${optionsHTML}
+            </div>
+            <div id="quiz-feedback-box" class="quiz-feedback-box" hidden></div>
+            <button id="btn-quiz-next" type="button" class="btn-gold" hidden>
+              ${currentIdx === total - 1 ? 'Ver mi resultado ✨' : 'Siguiente pregunta →'}
+            </button>
+          </div>
+        `;
+
+        const optionsCol = document.getElementById('quiz-options-col');
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        const nextBtn = document.getElementById('btn-quiz-next');
+
+        optionsCol?.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const chosenIdx = Number(btn.dataset.optIdx);
+            const correctList = Array.isArray(q.correctIndices) ? q.correctIndices : [0];
+            const isCorrect = correctList.includes(chosenIdx);
+
+            if (isCorrect) score++;
+
+            optionsCol.querySelectorAll('.quiz-option-btn').forEach((otherBtn) => {
+              const oIdx = Number(otherBtn.dataset.optIdx);
+              otherBtn.disabled = true;
+              if (oIdx === chosenIdx) {
+                otherBtn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+              } else if (!isCorrect && correctList.includes(oIdx)) {
+                otherBtn.classList.add('is-hint-correct');
+              }
+            });
+
+            if (feedbackBox) {
+              feedbackBox.className = `quiz-feedback-box ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+              feedbackBox.textContent = isCorrect
+                ? (q.correctMessage || '¡Correcto! ✨')
+                : (q.wrongMessage || '¡Ups! Casi 😜');
+              feedbackBox.hidden = false;
+            }
+
+            if (nextBtn) nextBtn.hidden = false;
+            updateProgress();
+          });
+        });
+
+        nextBtn?.addEventListener('click', () => {
+          if (currentIdx < total - 1) {
+            currentIdx++;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+      };
+
+      renderQuestion();
     }
 
     function wireVoucherRedeem(day) {
