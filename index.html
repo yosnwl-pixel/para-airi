@@ -2996,9 +2996,13 @@
         footerNote: '¡Solo faltan 5 puertas para Nochebuena! Puerta 20 mañana ✨'
       },
       20: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 20',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'song',
+        title: 'I Wanna Be Yours',
+        artist: 'Arctic Monkeys',
+        url: 'https://youtu.be/dFMu3ulTd-w?si=wANhjIGquWQTCCmz',
+        buttonText: 'Escuchar en YouTube',
+        message: 'I wanna be yours my love',
+        footerNote: '¡Solo faltan 4 puertas para Nochebuena! Puerta 21 mañana ✨'
       },
       21: {
         type: 'placeholder',
@@ -3424,7 +3428,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && (slot.day === 18 || slot.day === 19))) {
+        } else if (today || (previewMode && slot.day === 20)) {
           stateClass = 'is-available';
         }
 
