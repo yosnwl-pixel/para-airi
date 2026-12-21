@@ -3005,9 +3005,14 @@
         footerNote: '¡Solo faltan 4 puertas para Nochebuena! Puerta 21 mañana ✨'
       },
       21: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 21',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'voucher',
+        kicker: 'ACTIVIDAD PARA LOS DOS',
+        title: 'Hacer nuestro mini vision board para este 2027',
+        code: 'VALE #21 · JUNTOS EN 2027 ♥',
+        description: 'Un vale especial para los dos: sentarnos juntos, recortar o elegir nuestras metas, sueños, viajes y planes bonitos para armar nuestro mini vision board de este 2027.',
+        buttonText: 'Aceptar plan para los dos',
+        extraNote: 'Tómale captura cuando lo canjees para cuadrar nuestra tarde de vision board ✨',
+        footerNote: '¡Solo faltan 3 puertas para Nochebuena! Puerta 22 mañana ✨'
       },
       22: {
         type: 'placeholder',
@@ -3428,7 +3433,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 20)) {
+        } else if (today || (previewMode && slot.day === 21)) {
           stateClass = 'is-available';
         }
 
@@ -3643,7 +3648,7 @@
               <span class="ticket-notch ticket-notch-l" aria-hidden="true"></span>
               <span class="ticket-notch ticket-notch-r" aria-hidden="true"></span>
 
-              <span class="ticket-kicker">VALE ESPECIAL</span>
+              <span class="ticket-kicker">${escapeHTML(data.kicker || 'VALE ESPECIAL')}</span>
               <h3 id="modal-title-el" class="ticket-title">${escapeHTML(data.title)}</h3>
               <p class="ticket-sub">${escapeHTML(data.description || '')}</p>
               <p class="ticket-code">${escapeHTML(data.code || `VALE #0${day} · PARA AIRI`)}</p>
