@@ -3015,9 +3015,12 @@
         footerNote: '¡Solo faltan 3 puertas para Nochebuena! Puerta 22 mañana ✨'
       },
       22: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 22',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'photo',
+        title: 'Un recuerdito más 🤎',
+        photoUrl: 'fotos/dia22.png',
+        photoCaption: 'Nosotros ✨',
+        message: 'Que linda nos quedó la fotito verda? Jajajaaj te amo',
+        footerNote: '¡Solo faltan 2 puertas para Nochebuena! Puerta 23 mañana ✨'
       },
       23: {
         type: 'placeholder',
@@ -3433,7 +3436,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 21)) {
+        } else if (today || (previewMode && slot.day === 22)) {
           stateClass = 'is-available';
         }
 
