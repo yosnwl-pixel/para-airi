@@ -3175,7 +3175,7 @@
         type: 'catch',
         title: 'Atrapa los regalos 🎁',
         instruction: 'Toca rápido los regalos y corazones que caen antes de que se acabe el tiempo. ¡Evita el carbón!',
-        targetScore: 15,
+        targetScore: 40,
         durationSec: 20,
         secretKicker: '★ 23 DE 24 · PENÚLTIMO DÍA ★',
         secretTitle: '¡Lo lograste, mi amor! 🎁🤎',
@@ -4268,7 +4268,7 @@
               <span class="catch-legend-pill">🎁 +1</span>
               <span class="catch-legend-pill">🤎 +2</span>
               <span class="catch-legend-pill">⭐ +3</span>
-              <span class="catch-legend-pill">🪨 -2</span>
+              <span class="catch-legend-pill">🪨 -4</span>
             </div>
 
             <div id="catch-secret-card" class="puzzle-secret-card" ${alreadySolved ? '' : 'hidden'}>
@@ -5569,14 +5569,14 @@
         const w = Math.max(220, stageEl.clientWidth || 300);
         const roll = Math.random();
         let kind;
-        if (roll < 0.48) {
-          kind = { emoji: '🎁', pts: 1, speed: 108 + Math.random() * 48, cls: 'is-good', coal: false };
-        } else if (roll < 0.74) {
-          kind = { emoji: '🤎', pts: 2, speed: 132 + Math.random() * 52, cls: 'is-good', coal: false };
-        } else if (roll < 0.85) {
-          kind = { emoji: '⭐', pts: 3, speed: 158 + Math.random() * 55, cls: 'is-bonus', coal: false };
+        if (roll < 0.36) {
+          kind = { emoji: '🎁', pts: 1, speed: 175 + Math.random() * 65, cls: 'is-good', coal: false };
+        } else if (roll < 0.60) {
+          kind = { emoji: '🤎', pts: 2, speed: 205 + Math.random() * 70, cls: 'is-good', coal: false };
+        } else if (roll < 0.72) {
+          kind = { emoji: '⭐', pts: 3, speed: 235 + Math.random() * 75, cls: 'is-bonus', coal: false };
         } else {
-          kind = { emoji: '🪨', pts: -2, speed: 122 + Math.random() * 48, cls: 'is-bad', coal: true };
+          kind = { emoji: '🪨', pts: -4, speed: 195 + Math.random() * 70, cls: 'is-bad', coal: true };
         }
 
         const el = document.createElement('button');
@@ -5625,7 +5625,7 @@
         lastFrameTime = ts;
 
         spawnAccumulator += dt;
-        if (spawnAccumulator >= 0.44) {
+        if (spawnAccumulator >= 0.26) {
           spawnAccumulator = 0;
           spawnItem();
         }
