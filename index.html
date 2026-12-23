@@ -2421,6 +2421,154 @@
       display: flex;
     }
 
+    /* --- Atrapa los Regalos (catch · Día 23) --- */
+    .catch-stage {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(155, 17, 30, 0.36) 0%, rgba(28, 12, 16, 0.94) 68%, #121013 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.62);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.56),
+        inset 0 0 28px rgba(0, 0, 0, 0.5);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .catch-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(244, 227, 174, 0.22) 1.2px, transparent 1.6px),
+        radial-gradient(circle at 76% 30%, rgba(253, 251, 247, 0.2) 1px, transparent 1.5px),
+        radial-gradient(circle at 42% 68%, rgba(212, 175, 55, 0.18) 1.3px, transparent 1.8px),
+        radial-gradient(circle at 84% 78%, rgba(253, 251, 247, 0.18) 1px, transparent 1.5px);
+      pointer-events: none;
+    }
+
+    .catch-items-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .catch-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0) 72%);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .catch-item.is-coal {
+      background: radial-gradient(circle, rgba(185, 28, 28, 0.24) 0%, rgba(185, 28, 28, 0) 72%);
+    }
+
+    .catch-item.is-popping {
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+      opacity: 0;
+    }
+
+    .catch-float-score {
+      position: absolute;
+      z-index: 5;
+      font-size: 16px;
+      font-weight: 800;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.78);
+      animation: catchFloatUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .catch-float-score.is-good { color: var(--gold-pale); }
+    .catch-float-score.is-bonus { color: #FDE047; font-size: 18px; }
+    .catch-float-score.is-bad { color: #F87171; }
+
+    @keyframes catchFloatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      35% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -42px) scale(0.95); }
+    }
+
+    .catch-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(16, 8, 11, 0.84);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .catch-overlay-emoji {
+      font-size: 38px;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .catch-overlay-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1.2;
+    }
+
+    .catch-overlay-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(253, 251, 247, 0.84);
+      max-width: 260px;
+    }
+
+    .catch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .catch-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(253, 251, 247, 0.85);
+    }
+
     /* --- Placeholder (Días 8–23) --- */
     .placeholder-card {
       text-align: center;
@@ -2704,6 +2852,7 @@
          - 'scratch'     : Tarjeta raspa y gana dorada con premio oculto
          - 'quiz'        : Quiz interactivo paso a paso con mensajes personalizados
          - 'memory'      : Juego de memoria navideña de 30 cartas (15 parejas)
+         - 'catch'       : Minijuego arcade de 20s atrapando regalos y corazones
          - 'day24'       : Celebración dorada especial de Nochebuena + confeti
          - 'placeholder' : Espacio limpio listo para editar en GitHub
        ========================================================================= */
@@ -3023,9 +3172,15 @@
         footerNote: '¡Solo faltan 2 puertas para Nochebuena! Puerta 23 mañana ✨'
       },
       23: {
-        type: 'placeholder',
-        title: 'Sorpresa del día 23',
-        message: 'Sorpresa en preparación para ti, mi amor ✨'
+        type: 'catch',
+        title: 'Atrapa los regalos 🎁',
+        instruction: 'Toca rápido los regalos y corazones que caen antes de que se acabe el tiempo. ¡Evita el carbón!',
+        targetScore: 15,
+        durationSec: 20,
+        secretKicker: '★ 23 DE 24 · PENÚLTIMO DÍA ★',
+        secretTitle: '¡Lo lograste, mi amor! 🎁🤎',
+        message: 'Te amo mi amor, ya el penúltimo día de este calendario hecho con mucho amor quizá no ha sido lo mejor del mundo, pero sin duda lo he hecho con muchisisisisisimo cariño para ti',
+        footerNote: '¡Mañana es Nochebuena! Solo falta la gran puerta 24 ✨'
       },
       24: {
         type: 'day24',
@@ -3088,6 +3243,7 @@
     const STORAGE_SCRATCH_KEY = 'airi_adviento_2026_scratches';
     const STORAGE_QUIZ_KEY = 'airi_adviento_2026_quiz';
     const STORAGE_MEMORY_KEY = 'airi_adviento_2026_memory';
+    const STORAGE_CATCH_KEY = 'airi_adviento_2026_catch';
     const SHORT_WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
     let previewMode = false;
@@ -3105,6 +3261,8 @@
     let activeScratchCleanup = null;
     let solvedMemory = new Set();
     let activeMemoryTimeout = null;
+    let solvedCatch = new Set();
+    let activeCatchCleanup = null;
     let activeAudioEl = null;
     let activeVideoEl = null;
     let toastTimeout = null;
@@ -3299,6 +3457,8 @@
         }
         const rawMemory = JSON.parse(localStorage.getItem(STORAGE_MEMORY_KEY) || '[]');
         if (Array.isArray(rawMemory)) solvedMemory = new Set(rawMemory);
+        const rawCatch = JSON.parse(localStorage.getItem(STORAGE_CATCH_KEY) || '[]');
+        if (Array.isArray(rawCatch)) solvedCatch = new Set(rawCatch);
       } catch (e) {}
     }
 
@@ -3311,6 +3471,7 @@
         localStorage.setItem(STORAGE_SCRATCH_KEY, JSON.stringify(Array.from(revealedScratches)));
         localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(quizScores));
         localStorage.setItem(STORAGE_MEMORY_KEY, JSON.stringify(Array.from(solvedMemory)));
+        localStorage.setItem(STORAGE_CATCH_KEY, JSON.stringify(Array.from(solvedCatch)));
       } catch (e) {}
     }
 
@@ -3436,7 +3597,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 22)) {
+        } else if (today || (previewMode && slot.day === 23)) {
           stateClass = 'is-available';
         }
 
@@ -4068,6 +4229,57 @@
         `;
       }
 
+      // ATRAPA LOS REGALOS (catch · Día 23)
+      if (data.type === 'catch') {
+        const target = Number(data.targetScore) || 15;
+        const duration = Number(data.durationSec) || 20;
+        const alreadySolved = solvedCatch.has(day);
+
+        return `
+          <div class="modal-stack">
+            <h3 id="modal-title-el" class="modal-title">${escapeHTML(data.title)}</h3>
+            <p id="catch-instruction" class="puzzle-header-copy" ${alreadySolved ? 'hidden' : ''}>
+              ${escapeHTML(data.instruction || `Junta ${target} puntos en ${duration} segundos para desbloquear tu sorpresa ✨`)}
+            </p>
+
+            <div class="puzzle-stats-bar">
+              <span id="catch-score-label">${alreadySolved ? `¡Completado! ${target}/${target}` : `Puntos: 0/${target}`}</span>
+              <span id="catch-time-label">Tiempo: ${duration}s</span>
+            </div>
+
+            <div id="catch-stage" class="catch-stage" aria-label="Juego atrapa los regalos">
+              <div id="catch-items-layer" class="catch-items-layer"></div>
+
+              <div id="catch-overlay" class="catch-overlay">
+                <p id="catch-overlay-emoji" class="catch-overlay-emoji">${alreadySolved ? '🏆🎁' : '🎁🤎'}</p>
+                <h4 id="catch-overlay-title" class="catch-overlay-title">
+                  ${alreadySolved ? '¡Reto superado!' : '¿Lista para atrapar regalos?'}
+                </h4>
+                <p id="catch-overlay-copy" class="catch-overlay-copy">
+                  ${alreadySolved ? 'Ya desbloqueaste tu mensaje secreto, pero puedes volver a jugar cuando quieras.' : `Junta ${target} puntos en ${duration} segundos tocando los regalos y corazones.`}
+                </p>
+                <button id="btn-catch-start" type="button" class="btn-gold" style="max-width:220px; min-height:46px; padding:12px 18px;">
+                  ${alreadySolved ? '↻ Jugar de nuevo' : '¡Jugar ahora!'}
+                </button>
+              </div>
+            </div>
+
+            <div class="catch-legend" aria-label="Valores de los objetos">
+              <span class="catch-legend-pill">🎁 +1</span>
+              <span class="catch-legend-pill">🤎 +2</span>
+              <span class="catch-legend-pill">⭐ +3</span>
+              <span class="catch-legend-pill">🪨 -2</span>
+            </div>
+
+            <div id="catch-secret-card" class="puzzle-secret-card" ${alreadySolved ? '' : 'hidden'}>
+              <p class="puzzle-secret-kicker">${escapeHTML(data.secretKicker || 'MENSAJE DESBLOQUEADO')}</p>
+              <h4 class="puzzle-secret-title">${escapeHTML(data.secretTitle || '¡Lo lograste! 🎁')}</h4>
+              <p class="puzzle-secret-text">${escapeHTML(data.message || '')}</p>
+            </div>
+          </div>
+        `;
+      }
+
       // CELEBRACIÓN DORADA DEL DÍA 24 (day24)
       if (data.type === 'day24') {
         return `
@@ -4148,6 +4360,10 @@
         clearTimeout(activeMemoryTimeout);
         activeMemoryTimeout = null;
       }
+      if (activeCatchCleanup) {
+        try { activeCatchCleanup(); } catch (e) {}
+        activeCatchCleanup = null;
+      }
     }
 
     function openDayModal(day) {
@@ -4195,6 +4411,8 @@
         wireQuizGame(day, data);
       } else if (data.type === 'memory') {
         wireMemoryGame(day, data);
+      } else if (data.type === 'catch') {
+        wireCatchGame(day, data);
       } else if (data.type === 'day24') {
         launchConfetti(140);
         document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
@@ -5264,6 +5482,193 @@
         deck = buildDeck(true);
       }
       renderDeck();
+    }
+
+    function wireCatchGame(day, data) {
+      const stageEl = document.getElementById('catch-stage');
+      const itemsLayer = document.getElementById('catch-items-layer');
+      const overlayEl = document.getElementById('catch-overlay');
+      const overlayEmoji = document.getElementById('catch-overlay-emoji');
+      const overlayTitle = document.getElementById('catch-overlay-title');
+      const overlayCopy = document.getElementById('catch-overlay-copy');
+      const startBtn = document.getElementById('btn-catch-start');
+      const scoreLabel = document.getElementById('catch-score-label');
+      const timeLabel = document.getElementById('catch-time-label');
+      const instructionEl = document.getElementById('catch-instruction');
+      const secretCard = document.getElementById('catch-secret-card');
+      if (!stageEl || !itemsLayer || !overlayEl || !startBtn) return;
+
+      const targetScore = Number(data.targetScore) || 15;
+      const durationSec = Number(data.durationSec) || 20;
+
+      let running = false;
+      let score = 0;
+      let timeLeft = durationSec;
+      let items = [];
+      let rafId = null;
+      let lastFrameTime = 0;
+      let spawnAccumulator = 0;
+      let countdownInterval = null;
+
+      const updateHud = () => {
+        if (scoreLabel) scoreLabel.textContent = `Puntos: ${score}/${targetScore}`;
+        if (timeLabel) timeLabel.textContent = `Tiempo: ${timeLeft}s`;
+      };
+
+      const stopLoop = () => {
+        running = false;
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (countdownInterval !== null) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        items.forEach((it) => it.el.remove());
+        items = [];
+      };
+
+      activeCatchCleanup = stopLoop;
+
+      const showFloat = (x, y, text, cls) => {
+        const pop = document.createElement('span');
+        pop.className = `catch-float-score ${cls}`;
+        pop.textContent = text;
+        pop.style.left = `${x}px`;
+        pop.style.top = `${y}px`;
+        stageEl.appendChild(pop);
+        setTimeout(() => pop.remove(), 640);
+      };
+
+      const finishGame = (won) => {
+        stopLoop();
+        if (won) {
+          solvedCatch.add(day);
+          saveProgress();
+          if (instructionEl) instructionEl.hidden = true;
+          if (secretCard) secretCard.hidden = false;
+          if (scoreLabel) scoreLabel.textContent = `¡Completado! ${score}/${targetScore}`;
+          if (overlayEmoji) overlayEmoji.textContent = '🎉🎁';
+          if (overlayTitle) overlayTitle.textContent = '¡Lo lograste, mi amor!';
+          if (overlayCopy) overlayCopy.textContent = `Atrapaste ${score} puntos · Lee tu mensaje secreto abajo 🤎`;
+          startBtn.textContent = '↻ Jugar de nuevo';
+          overlayEl.hidden = false;
+          launchConfetti(145);
+          showToast('¡Lo lograste! Desbloqueaste el mensaje del penúltimo día 🎁🤎');
+        } else {
+          if (overlayEmoji) overlayEmoji.textContent = '😜🎁';
+          if (overlayTitle) overlayTitle.textContent = '¡Casi lo logras!';
+          if (overlayCopy) overlayCopy.textContent = `Hiciste ${score} de ${targetScore} puntos. ¡Inténtalo otra vez, mi amor!`;
+          startBtn.textContent = '↻ Volver a intentar';
+          overlayEl.hidden = false;
+        }
+      };
+
+      const spawnItem = () => {
+        const w = Math.max(220, stageEl.clientWidth || 300);
+        const roll = Math.random();
+        let kind;
+        if (roll < 0.48) {
+          kind = { emoji: '🎁', pts: 1, speed: 108 + Math.random() * 48, cls: 'is-good', coal: false };
+        } else if (roll < 0.74) {
+          kind = { emoji: '🤎', pts: 2, speed: 132 + Math.random() * 52, cls: 'is-good', coal: false };
+        } else if (roll < 0.85) {
+          kind = { emoji: '⭐', pts: 3, speed: 158 + Math.random() * 55, cls: 'is-bonus', coal: false };
+        } else {
+          kind = { emoji: '🪨', pts: -2, speed: 122 + Math.random() * 48, cls: 'is-bad', coal: true };
+        }
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = `catch-item${kind.coal ? ' is-coal' : ''}`;
+        el.textContent = kind.emoji;
+        el.setAttribute('aria-label', kind.coal ? 'Carbón' : 'Regalo');
+
+        const margin = 10;
+        const x = margin + Math.random() * Math.max(20, w - 54 - margin * 2);
+        const item = {
+          el,
+          x,
+          y: -52,
+          speed: kind.speed,
+          pts: kind.pts,
+          cls: kind.cls,
+          caught: false
+        };
+
+        el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0)`;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (!running || item.caught) return;
+          item.caught = true;
+          el.classList.add('is-popping');
+          score = Math.max(0, score + item.pts);
+          updateHud();
+          const label = item.pts > 0 ? `+${item.pts}` : `${item.pts}`;
+          showFloat(item.x + 27, Math.max(26, item.y + 18), label, item.cls);
+          setTimeout(() => el.remove(), 170);
+          if (score >= targetScore) {
+            finishGame(true);
+          }
+        });
+
+        itemsLayer.appendChild(el);
+        items.push(item);
+      };
+
+      const step = (ts) => {
+        if (!running) return;
+        if (!lastFrameTime) lastFrameTime = ts;
+        const dt = Math.min(0.05, (ts - lastFrameTime) / 1000);
+        lastFrameTime = ts;
+
+        spawnAccumulator += dt;
+        if (spawnAccumulator >= 0.44) {
+          spawnAccumulator = 0;
+          spawnItem();
+        }
+
+        const stageH = stageEl.clientHeight || 300;
+        const remaining = [];
+        for (const it of items) {
+          if (it.caught) continue;
+          it.y += it.speed * dt;
+          if (it.y > stageH + 12) {
+            it.el.remove();
+          } else {
+            it.el.style.transform = `translate3d(${it.x.toFixed(1)}px, ${it.y.toFixed(1)}px, 0)`;
+            remaining.push(it);
+          }
+        }
+        items = remaining;
+        rafId = requestAnimationFrame(step);
+      };
+
+      const startGame = () => {
+        stopLoop();
+        score = 0;
+        timeLeft = durationSec;
+        lastFrameTime = 0;
+        spawnAccumulator = 0.32;
+        running = true;
+        overlayEl.hidden = true;
+        updateHud();
+
+        countdownInterval = setInterval(() => {
+          if (!running) return;
+          timeLeft--;
+          updateHud();
+          if (timeLeft <= 0) {
+            finishGame(score >= targetScore);
+          }
+        }, 1000);
+
+        rafId = requestAnimationFrame(step);
+      };
+
+      startBtn.addEventListener('click', startGame);
     }
 
     function wireVoucherRedeem(day) {
