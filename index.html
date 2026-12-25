@@ -2591,6 +2591,282 @@
       justify-content: center;
     }
 
+    /* --- Día 24: Experiencia Final Multi-Pantalla (day24) --- */
+    .d24-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+
+    .d24-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.28s ease;
+    }
+
+    .d24-dot.is-active {
+      width: 22px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-pale) 100%);
+      border-color: var(--gold-pale);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+    }
+
+    .d24-dot.is-done {
+      background: rgba(212, 175, 55, 0.65);
+      border-color: var(--gold);
+    }
+
+    .d24-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: puzzleReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .d24-black-stage {
+      padding: 26px 14px 22px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.14) 0%, rgba(8, 7, 9, 0.98) 72%),
+        #070709;
+      border: 1.5px solid rgba(212, 175, 55, 0.44);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.78),
+        inset 0 0 32px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .d24-stage-kicker {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .d24-stage-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: rgba(253, 251, 247, 0.74);
+      max-width: 280px;
+    }
+
+    .d24-phrase-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 6px 0;
+    }
+
+    .d24-phrase-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    .d24-letter-btn {
+      position: relative;
+      width: clamp(32px, 9.8vw, 42px);
+      height: clamp(42px, 12.2vw, 52px);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px dashed rgba(212, 175, 55, 0.42);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 6vw, 26px);
+      font-weight: 800;
+      color: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+
+    .d24-letter-btn::before {
+      content: attr(data-char);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      -webkit-text-stroke: 1.1px rgba(212, 175, 55, 0.34);
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .d24-letter-btn:active:not(.is-lit) {
+      transform: scale(0.92);
+    }
+
+    .d24-letter-btn.is-lit {
+      background: linear-gradient(155deg, rgba(244, 227, 174, 0.24) 0%, rgba(212, 175, 55, 0.14) 100%);
+      border: 1.5px solid var(--gold-pale);
+      color: var(--gold-pale);
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.85);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.36);
+      cursor: default;
+      animation: puzzlePop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .d24-letter-btn.is-lit::before {
+      opacity: 0;
+    }
+
+    .d24-dedication-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(155, 17, 30, 0.26) 0%, rgba(212, 175, 55, 0.14) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.62);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.62;
+      color: #FDF7EC;
+      text-align: center;
+      animation: puzzleReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .d24-photos-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .d24-photos-pair .polaroid-wrap {
+      margin-top: 4px;
+    }
+
+    .d24-photos-pair .polaroid-wrap:nth-child(even) .polaroid-card {
+      transform: rotate(1.1deg);
+    }
+
+    /* --- Candado Secreto de 4 dígitos (Día 24 · Etapa 3) --- */
+    .d24-lock-card {
+      padding: 22px 16px 20px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(155, 17, 30, 0.34) 0%, rgba(18, 16, 19, 0.96) 72%);
+      border: 1.5px solid rgba(212, 175, 55, 0.56);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.54);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .d24-lock-dials {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .d24-dial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .d24-dial-btn {
+      width: 100%;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(253, 251, 247, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      color: var(--gold-pale);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .d24-dial-btn:active {
+      transform: scale(0.93);
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .d24-dial-num {
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #100D10 0%, #24171C 50%, #100D10 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold-pale);
+    }
+
+    .d24-lock-card.is-shaking {
+      animation: shakeLocked 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .d24-lock-error {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FCA5A5;
+    }
+
+    .d24-final-screen {
+      padding: 34px 20px 30px;
+      border-radius: 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(244, 227, 174, 0.22) 0%, transparent 62%),
+        linear-gradient(145deg, #2D0910 0%, #14090C 62%, #0B0A0C 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 28px rgba(212, 175, 55, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .d24-final-quote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--gold-pale);
+      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
+    }
+
     /* --- Día 24: Celebración Dorada (day24) --- */
     .day24-card {
       padding: 26px 20px;
@@ -3184,12 +3460,21 @@
       },
       24: {
         type: 'day24',
-        kicker: '★ 24 DE DICIEMBRE · NOCHEBUENA ★',
-        title: '¡El Gran Día!',
-        subtitle: 'Feliz Nochebuena, mi Airi',
-        message: 'Has abierto las 24 mañanas de este calendario hecho solo para ti. Aquí irá tu gran sorpresa especial de Nochebuena.',
-        signature: 'Gracias por ser mi persona favorita ♥',
-        footerNote: '¡Feliz Nochebuena, Airi! ♥'
+        kicker: '★ 24 DE DICIEMBRE · EL GRAN DÍA ★',
+        title: '¡Feliz Navidad!',
+        phraseLines: ['¡Feliz', 'Navidad!'],
+        step1Message: 'Feliz navidad mi amor, eres lo más especial en mi vida y no dejaré de agradecer tenerte en mi vida porque tú llenas de luz mi vida, tú conformas mi vida entera',
+        photosPair: [
+          { baseUrl: 'fotos/dia241', caption: 'Nuestra primera Navidad ♥' },
+          { baseUrl: 'fotos/dia242', caption: 'Tú y yo · 2026 ✨' }
+        ],
+        pairMessage: 'Nuestra primera navidad juntos. Te amo',
+        secretCode: '0506',
+        lockHint: 'Pista: Nuestra fecha especial ♥ (4 dígitos: día y mes)',
+        finalPhoto: { baseUrl: 'fotos/dia243', caption: '24 de Diciembre 2026 · Primer 24 juntos 🤎' },
+        finalPhotoMessage: 'Hace un año, estuvimos hablando por llamada y me partiste el corazón al escucharte llorando y deseando que estuviéramos juntos, sin duda compartí cada sentimiento que expresaste. Pero hoy, 24 de Diciembre de 2026 exactamente 1 año después de eso, estuvimos juntos quizá no como esperaría yo o hubiese planificado yo, pero, sin duda para este último día del calendario quiero recordarte este bueno, recuerdo jaja y haciéndote saber que este año ese deseo fue realidad y estuvimos juntos, primer 24 de Diciembre juntos... primero de muchos 🤎.',
+        closingQuote: 'Por más navidades juntos mi amor. Te amo mi niña',
+        footerNote: '¡Feliz Navidad, Airi! ♥ · 24 de 24'
       }
     };
 
@@ -3597,7 +3882,7 @@
           stateClass = 'is-opened';
         } else if (!unlocked) {
           stateClass = 'is-locked';
-        } else if (today || (previewMode && slot.day === 23)) {
+        } else if (today || (previewMode && slot.day === 24)) {
           stateClass = 'is-available';
         }
 
@@ -4280,20 +4565,19 @@
         `;
       }
 
-      // CELEBRACIÓN DORADA DEL DÍA 24 (day24)
+      // CELEBRACIÓN DORADA DEL DÍA 24 (day24 · Experiencia interactiva de 5 etapas)
       if (data.type === 'day24') {
         return `
           <div class="modal-stack">
-            <div class="day24-card">
-              <p class="day24-kicker">${escapeHTML(data.kicker || 'EL GRAN DÍA')}</p>
-              <h3 id="modal-title-el" class="day24-title">${escapeHTML(data.title)}</h3>
-              <p class="day24-sub">${escapeHTML(data.subtitle || '')}</p>
-              <div class="day24-body">${escapeHTML(data.message || '')}</div>
-              <p class="day24-sign">${escapeHTML(data.signature || '')}</p>
+            <h3 id="modal-title-el" class="modal-title" hidden>${escapeHTML(data.title || '¡Feliz Navidad!')}</h3>
+            <div id="d24-dots" class="d24-dots" aria-label="Progreso del Día 24">
+              <span class="d24-dot is-active" data-step="0"></span>
+              <span class="d24-dot" data-step="1"></span>
+              <span class="d24-dot" data-step="2"></span>
+              <span class="d24-dot" data-step="3"></span>
+              <span class="d24-dot" data-step="4"></span>
             </div>
-            <button id="btn-confetti-again" type="button" class="btn-confetti-again">
-              ✨ Lanzar confeti otra vez
-            </button>
+            <div id="d24-stage"></div>
           </div>
         `;
       }
@@ -4414,8 +4698,7 @@
       } else if (data.type === 'catch') {
         wireCatchGame(day, data);
       } else if (data.type === 'day24') {
-        launchConfetti(140);
-        document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(120));
+        wireDay24Experience(day, data);
       }
     }
 
@@ -5669,6 +5952,329 @@
       };
 
       startBtn.addEventListener('click', startGame);
+    }
+
+    function wireSmartPhoto(imgEl, fallbackEl, baseUrl) {
+      if (!imgEl || !fallbackEl) return;
+      const exts = ['.jpg', '.png', '.webp', '.jpeg'];
+      let idx = 0;
+
+      const tryNext = () => {
+        if (idx < exts.length) {
+          imgEl.src = `${baseUrl}${exts[idx++]}`;
+        } else {
+          imgEl.hidden = true;
+          fallbackEl.hidden = false;
+        }
+      };
+
+      imgEl.addEventListener('error', tryNext);
+      imgEl.addEventListener('load', () => {
+        if (imgEl.naturalWidth > 0) {
+          imgEl.hidden = false;
+          fallbackEl.hidden = true;
+        }
+      });
+
+      tryNext();
+    }
+
+    function wireDay24Experience(day, data) {
+      const stageEl = document.getElementById('d24-stage');
+      const dotsWrap = document.getElementById('d24-dots');
+      const modalBody = document.getElementById('modal-body');
+      if (!stageEl) return;
+
+      const updateDots = (stepIdx) => {
+        if (!dotsWrap) return;
+        dotsWrap.querySelectorAll('.d24-dot').forEach((dot) => {
+          const idx = Number(dot.dataset.step);
+          dot.classList.toggle('is-active', idx === stepIdx);
+          dot.classList.toggle('is-done', idx < stepIdx);
+        });
+      };
+
+      const scrollTop = () => {
+        if (modalBody) modalBody.scrollTop = 0;
+      };
+
+      // ETAPA 1: Pantalla en negro tocando siluetas de letras hasta formar "¡Feliz Navidad!"
+      const renderStep1 = () => {
+        updateDots(0);
+        scrollTop();
+        const lines = Array.isArray(data.phraseLines) ? data.phraseLines : ['¡Feliz', 'Navidad!'];
+        let totalLetters = 0;
+        let litCount = 0;
+
+        const rowsHTML = lines
+          .map((line) => {
+            const chars = Array.from(line);
+            const btns = chars
+              .map((ch) => {
+                totalLetters++;
+                return `<button type="button" class="d24-letter-btn" data-char="${escapeHTML(ch)}" aria-label="Silueta de letra">${escapeHTML(ch)}</button>`;
+              })
+              .join('');
+            return `<div class="d24-phrase-row">${btns}</div>`;
+          })
+          .join('');
+
+        stageEl.innerHTML = `
+          <div class="d24-screen">
+            <div class="d24-black-stage">
+              <p class="d24-stage-kicker">${escapeHTML(data.kicker || '★ 24 DE DICIEMBRE · EL GRAN DÍA ★')}</p>
+              <p id="d24-s1-hint" class="d24-stage-hint">
+                Toca todas las siluetas de letras para iluminar el mensaje de hoy ✨
+              </p>
+
+              <div id="d24-phrase-rows" class="d24-phrase-rows">
+                ${rowsHTML}
+              </div>
+
+              <p id="d24-s1-counter" style="margin:0; font-size:11.5px; font-weight:700; color:rgba(244,227,174,0.82);">
+                0 / ${totalLetters} letras iluminadas
+              </p>
+            </div>
+
+            <div id="d24-s1-dedication" class="d24-dedication-box" hidden>
+              ${escapeHTML(data.step1Message || '')}
+            </div>
+
+            <button id="d24-btn-to-s2" type="button" class="btn-gold" hidden>
+              Ver nuestras fotos ✨
+            </button>
+          </div>
+        `;
+
+        const counterEl = document.getElementById('d24-s1-counter');
+        const hintEl = document.getElementById('d24-s1-hint');
+        const dedicationEl = document.getElementById('d24-s1-dedication');
+        const nextBtn = document.getElementById('d24-btn-to-s2');
+
+        stageEl.querySelectorAll('.d24-letter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.classList.contains('is-lit')) return;
+            btn.classList.add('is-lit');
+            litCount++;
+            if (counterEl) {
+              counterEl.textContent = litCount === totalLetters
+                ? '✨ ¡Feliz Navidad, mi amor! ✨'
+                : `${litCount} / ${totalLetters} letras iluminadas`;
+            }
+
+            if (litCount === totalLetters) {
+              if (hintEl) hintEl.hidden = true;
+              if (dedicationEl) dedicationEl.hidden = false;
+              if (nextBtn) nextBtn.hidden = false;
+              launchConfetti(180);
+              setTimeout(() => launchConfetti(120), 650);
+              showToast('¡Feliz Navidad, mi amor! 🎄✨');
+            }
+          });
+        });
+
+        nextBtn?.addEventListener('click', renderStep2);
+      };
+
+      // ETAPA 2: Primeras 2 fotos (dia241 y dia242) + dedicatoria
+      const renderStep2 = () => {
+        updateDots(1);
+        scrollTop();
+        const photos = Array.isArray(data.photosPair) ? data.photosPair : [];
+
+        const cardsHTML = photos
+          .map(
+            (p, i) => `
+              <div class="polaroid-wrap">
+                <span class="polaroid-tape" aria-hidden="true"></span>
+                <div class="polaroid-card">
+                  <div class="polaroid-frame">
+                    <img id="d24-pair-img-${i}" alt="${escapeHTML(p.caption)}" class="polaroid-img" />
+                    <div id="d24-pair-fb-${i}" class="polaroid-fallback" hidden>
+                      <strong style="font-size:12px; color:#F4E3AE;">${escapeHTML(p.baseUrl)}</strong>
+                      <span style="font-size:10.5px; opacity:0.86; margin-top:3px;">Cargará al subir la foto a GitHub</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">${escapeHTML(p.caption)}</p>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        stageEl.innerHTML = `
+          <div class="d24-screen">
+            <div class="d24-photos-pair">
+              ${cardsHTML}
+            </div>
+
+            <div class="d24-dedication-box">
+              ${escapeHTML(data.pairMessage || 'Nuestra primera navidad juntos. Te amo')}
+            </div>
+
+            <button id="d24-btn-to-s3" type="button" class="btn-gold">
+              Desbloquear última sorpresa 🔐
+            </button>
+          </div>
+        `;
+
+        photos.forEach((p, i) => {
+          wireSmartPhoto(
+            document.getElementById(`d24-pair-img-${i}`),
+            document.getElementById(`d24-pair-fb-${i}`),
+            p.baseUrl
+          );
+        });
+
+        document.getElementById('d24-btn-to-s3')?.addEventListener('click', renderStep3);
+      };
+
+      // ETAPA 3: Minijuego del código secreto (0506)
+      const renderStep3 = () => {
+        updateDots(2);
+        scrollTop();
+        const targetCode = String(data.secretCode || '0506');
+        const digits = [0, 0, 0, 0];
+
+        const dialsHTML = digits
+          .map(
+            (d, i) => `
+              <div class="d24-dial">
+                <button type="button" class="d24-dial-btn" data-dial="${i}" data-dir="1" aria-label="Subir dígito ${i + 1}">▲</button>
+                <div id="d24-digit-${i}" class="d24-dial-num">${d}</div>
+                <button type="button" class="d24-dial-btn" data-dial="${i}" data-dir="-1" aria-label="Bajar dígito ${i + 1}">▼</button>
+              </div>
+            `
+          )
+          .join('');
+
+        stageEl.innerHTML = `
+          <div class="d24-screen">
+            <div id="d24-lock-card" class="d24-lock-card">
+              <p class="d24-stage-kicker">🔐 CÓDIGO SECRETO 🔐</p>
+              <h4 class="modal-title" style="font-size:22px;">Desbloquea la última foto</h4>
+              <p class="d24-stage-hint">${escapeHTML(data.lockHint || 'Ingresa nuestra fecha especial (4 dígitos)')}</p>
+
+              <div class="d24-lock-dials">
+                ${dialsHTML}
+              </div>
+
+              <p id="d24-lock-error" class="d24-lock-error" hidden>
+                Mmm... ese no es el código, mi amor 😉 ¡Intenta otra vez!
+              </p>
+
+              <button id="d24-btn-unlock" type="button" class="btn-gold">
+                Desbloquear ✨
+              </button>
+            </div>
+          </div>
+        `;
+
+        const lockCard = document.getElementById('d24-lock-card');
+        const errorEl = document.getElementById('d24-lock-error');
+
+        stageEl.querySelectorAll('.d24-dial-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.dial);
+            const dir = Number(btn.dataset.dir);
+            digits[idx] = (digits[idx] + dir + 10) % 10;
+            const numEl = document.getElementById(`d24-digit-${idx}`);
+            if (numEl) numEl.textContent = String(digits[idx]);
+            if (errorEl) errorEl.hidden = true;
+          });
+        });
+
+        document.getElementById('d24-btn-unlock')?.addEventListener('click', () => {
+          const entered = digits.join('');
+          if (entered === targetCode) {
+            launchConfetti(140);
+            showToast('¡Código correcto! 05/06 ♥');
+            renderStep4();
+          } else {
+            if (errorEl) errorEl.hidden = false;
+            if (lockCard) {
+              lockCard.classList.remove('is-shaking');
+              void lockCard.offsetWidth;
+              lockCard.classList.add('is-shaking');
+            }
+          }
+        });
+      };
+
+      // ETAPA 4: Última foto (dia243) + dedicatoria emotiva
+      const renderStep4 = () => {
+        updateDots(3);
+        scrollTop();
+        const fp = data.finalPhoto || { baseUrl: 'fotos/dia243', caption: 'Primer 24 juntos 🤎' };
+
+        stageEl.innerHTML = `
+          <div class="d24-screen">
+            <div class="polaroid-wrap">
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <div class="polaroid-card">
+                <div class="polaroid-frame">
+                  <img id="d24-final-img" alt="${escapeHTML(fp.caption)}" class="polaroid-img" />
+                  <div id="d24-final-fb" class="polaroid-fallback" hidden>
+                    <strong style="font-size:12px; color:#F4E3AE;">${escapeHTML(fp.baseUrl)}</strong>
+                    <span style="font-size:10.5px; opacity:0.86; margin-top:3px;">Cargará al subir la foto a GitHub</span>
+                  </div>
+                </div>
+                <p class="polaroid-caption">${escapeHTML(fp.caption)}</p>
+              </div>
+            </div>
+
+            <div class="modal-message-box" style="text-align:left; font-size:13.8px; line-height:1.7;">
+              ${escapeHTML(data.finalPhotoMessage || '')}
+            </div>
+
+            <button id="d24-btn-to-s5" type="button" class="btn-gold">
+              Ver mensaje final ✨
+            </button>
+          </div>
+        `;
+
+        wireSmartPhoto(
+          document.getElementById('d24-final-img'),
+          document.getElementById('d24-final-fb'),
+          fp.baseUrl
+        );
+
+        document.getElementById('d24-btn-to-s5')?.addEventListener('click', renderStep5);
+      };
+
+      // ETAPA 5: Pantalla final emotiva + confeti
+      const renderStep5 = () => {
+        updateDots(4);
+        scrollTop();
+        launchConfetti(180);
+
+        stageEl.innerHTML = `
+          <div class="d24-screen">
+            <div class="d24-final-screen">
+              <p style="font-size:38px; line-height:1; margin:0;">🎄🤎✨</p>
+              <p class="d24-stage-kicker">★ 24 DE 24 · NAVIDAD 2026 ★</p>
+              <h4 class="d24-final-quote">${escapeHTML(data.closingQuote || 'Por más navidades juntos mi amor. Te amo mi niña')}</h4>
+              <p style="margin:0; font-size:12.5px; color:rgba(253,251,247,0.72);">
+                Gracias por abrir cada una de las 24 mañanas conmigo ♥
+              </p>
+            </div>
+
+            <div class="puzzle-actions">
+              <button id="btn-confetti-again" type="button" class="btn-confetti-again">
+                ✨ Lanzar confeti otra vez
+              </button>
+              <button id="btn-d24-replay" type="button" class="btn-puzzle-secondary">
+                ↻ Volver a vivir el Día 24
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-confetti-again')?.addEventListener('click', () => launchConfetti(140));
+        document.getElementById('btn-d24-replay')?.addEventListener('click', renderStep1);
+      };
+
+      renderStep1();
     }
 
     function wireVoucherRedeem(day) {
